@@ -1,0 +1,37 @@
+# Portfolio
+
+Personal portfolio and engineering notebook, in French and in English.
+
+**Status: under construction.** The repository holds only its foundations for now. Nothing here is published yet.
+
+## Decisions taken
+
+| Topic | Choice |
+|---|---|
+| Framework | Next.js 16, static export (`output: 'export'`), React 19 |
+| Language | TypeScript, strict |
+| Styling | Tailwind CSS 4, design tokens in one file |
+| Hosting | Cloudflare, static files (to be confirmed when set up) |
+| Languages | French and English, one route segment per language |
+
+Colours, page structure and content are not decided yet.
+
+## Typography
+
+| Role | Font | Licence | In this repository |
+|---|---|---|---|
+| Titles and labels | Geist Mono | SIL OFL 1.1 | yes |
+| Reading text | Satoshi | ITF Free Font License 2.0 | **no**, fetched at build |
+| Announcements and quotes | Zodiak | ITF Free Font License 2.0 | **no**, fetched at build |
+
+The ITF licence allows a site to serve these fonts from its own server. It does not allow publishing the font files in a public repository, so they are never committed. A script will download them from the official source, check their checksum and place them in `fonts/itf/`, which git ignores. A CI check will fail if one of these files ever enters the tree.
+
+## Working rules
+
+- `main` is protected: changes arrive by pull request, as merge commits, with the full history kept.
+- Commits and pull request titles follow [Conventional Commits](https://www.conventionalcommits.org/), in English.
+- Merge with `.github/scripts/merge-pr.sh <number>`, which keeps the merge commit body neutral.
+
+## Licence
+
+Code: MIT, see `LICENSE`. Texts, images and identity: all rights reserved, see `LICENSE-CONTENT.md`. Fonts keep their own licences.
