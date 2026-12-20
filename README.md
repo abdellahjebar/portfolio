@@ -50,7 +50,7 @@ Node 22 or later (CI uses the version in `.nvmrc`) and npm.
 | `npm run format` | Checks formatting (`npm run format:write` fixes it) |
 | `npm test` | Unit tests (Vitest) |
 | `npm run build` | Static export to `out/` |
-| `npm run check:size` | Fails if a page of `out/` needs more than 200 KB of JavaScript (gzip) |
+| `npm run check:size` | Fails if a page of `out/` can load more than 200 KB of JavaScript (gzip), lazily loaded chunks included, or if a JavaScript file is reached by no page; warns above 170 KB |
 
 Every dependency is pinned to the newest version published more than seven days earlier ([decision 0012](docs/decisions/0012-framework-and-rendering.md)).
 
