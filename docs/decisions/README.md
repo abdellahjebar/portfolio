@@ -11,3 +11,4 @@ Each significant choice is recorded once: the context, the options compared, the
 | [0005](0005-corners.md) | Corners: sharp | design | Accepted (provisional) |
 | [0006](0006-dark-theme.md) | Dark theme: automatic, same warm hue | design | Accepted (provisional) |
 | [0007](0007-base-unit.md) | Base unit and rhythm: 4 px, 18 on 28, from 320 to 1440 px | design | Accepted |
+| [0008](0008-type-scale.md) | Type scale: fluid major third, calm titles | design | Proposed |
