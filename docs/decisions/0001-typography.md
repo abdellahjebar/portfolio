@@ -1,6 +1,6 @@
 # 0001. Typography: Geist Mono, Satoshi and Zodiak
 
-- Status: Accepted
+- Status: Accepted, amended by [0004](0004-typography-roles.md) (title role)
 - Date: 2026-12-19
 - Category: design
 - Revisit when: the page structure (grid, spacing and type scale) is decided, or a font fails a real-page test

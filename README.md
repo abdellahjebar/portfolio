@@ -13,7 +13,7 @@ Personal portfolio and engineering notebook, in French and in English.
 | Styling | Tailwind CSS 4, design tokens in one file |
 | Hosting | Cloudflare, static files (to be confirmed when set up) |
 | Languages | French and English, one route segment per language |
-| Typography | Geist Mono, Satoshi and Zodiak, see [decision 0001](docs/decisions/0001-typography.md) |
+| Typography | Geist Mono, Satoshi and Zodiak, one role each, see decisions [0001](docs/decisions/0001-typography.md) and [0004](docs/decisions/0004-typography-roles.md) |
 | Colour | Papier clair `#F4F1E8` with a single Klein blue accent `#002FA7`, provisional, see [decision 0002](docs/decisions/0002-colour.md) |
 | Icons | Phosphor, weight chosen by size, provisional, see [decision 0003](docs/decisions/0003-icons.md) |
 
@@ -23,8 +23,8 @@ Page structure and content are not decided yet. Every decision is recorded in [`
 
 | Role | Font | Licence | In this repository |
 |---|---|---|---|
-| Titles and labels | Geist Mono | SIL OFL 1.1 | yes |
-| Reading text | Satoshi | ITF Free Font License 2.0 | **no**, fetched at build |
+| Data: numbers, dates, labels, navigation, code | Geist Mono | SIL OFL 1.1 | yes |
+| Titles and reading text | Satoshi | ITF Free Font License 2.0 | **no**, fetched at build |
 | Announcements and quotes | Zodiak | ITF Free Font License 2.0 | **no**, fetched at build |
 
 The ITF licence allows a site to serve these fonts from its own server. It does not allow publishing the font files in a public repository, so they are never committed. A script will download them from the official source, check their checksum and place them in `fonts/itf/`, which git ignores. A CI check will fail if one of these files ever enters the tree.

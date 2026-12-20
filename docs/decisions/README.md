@@ -1,9 +1,10 @@
 # Decision records
 
-Each significant choice is recorded once: the context, the options compared, the criteria, the decision and its consequences. A record is never rewritten to change its decision. A new record supersedes it, so the reasoning stays visible over time.
+Each significant choice is recorded once: the context, the options compared, the criteria, the decision and its consequences. A record is never rewritten to change its decision. A new record supersedes it, or amends part of it, so the reasoning stays visible over time. Only the status line of the older record changes, to point to the newer one.
 
 | No. | Decision | Category | Status |
 |---|---|---|---|
-| [0001](0001-typography.md) | Typography: Geist Mono, Satoshi and Zodiak | design | Accepted |
+| [0001](0001-typography.md) | Typography: Geist Mono, Satoshi and Zodiak | design | Accepted, amended by 0004 |
 | [0002](0002-colour.md) | Colour: Papier clair background with a single Klein blue accent | design | Accepted (provisional) |
 | [0003](0003-icons.md) | Icons: Phosphor, weight chosen by size | design | Accepted (provisional) |
+| [0004](0004-typography-roles.md) | Typography roles: one voice per family | design | Accepted |
