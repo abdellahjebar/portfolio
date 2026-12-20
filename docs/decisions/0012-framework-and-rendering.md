@@ -53,7 +53,7 @@ F2 is stronger on criteria 3 and on content (built-in collections, MDX, i18n rou
 
 ## Consequences
 
-- Languages are handled by hand with an `app/[lang]` segment: see decision 0013 (issue #29).
+- Languages are handled by hand with an `app/[lang]` segment: see [0013](0013-languages-and-urls.md).
 - Images are optimised at build time or by a custom loader, not by Next.js at request time.
 - New Next.js features that need a server will not apply until this decision is revisited.
 - A CI job checks types, lint, format, tests, the build and the size of `out/`.

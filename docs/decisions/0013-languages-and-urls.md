@@ -1,6 +1,6 @@
 # 0013. Languages and URLs: `/fr/` and `/en/`, the browser's language at `/`
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-20
 - Category: technical
 - Revisit when: the host is chosen and can redirect by language on the server, a third language is added, or pages need translated addresses

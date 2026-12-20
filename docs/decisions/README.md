@@ -16,4 +16,4 @@ Each significant choice is recorded once: the context, the options compared, the
 | [0010](0010-grid-layout.md) | Grid and layout: twelve columns on the line | design | Accepted |
 | [0011](0011-responsive-and-input.md) | Screens and input: two widths, visible navigation, 44 px targets | design | Accepted |
 | [0012](0012-framework-and-rendering.md) | Framework and rendering: Next.js 16 as a static export | technical | Accepted |
-| [0013](0013-languages-and-urls.md) | Languages and URLs: `/fr/` and `/en/`, the browser's language at `/` | technical | Proposed |
+| [0013](0013-languages-and-urls.md) | Languages and URLs: `/fr/` and `/en/`, the browser's language at `/` | technical | Accepted |
