@@ -1,6 +1,6 @@
 # 0005. Corners: sharp
 
-- Status: Proposed
+- Status: Accepted (provisional)
 - Date: 2026-12-20
 - Category: design
 - Revisit when: the page structure (grid, spacing and type scale) is decided, or a real page shows a component that needs a curve

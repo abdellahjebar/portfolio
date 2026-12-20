@@ -16,6 +16,7 @@ Personal portfolio and engineering notebook, in French and in English.
 | Typography | Geist Mono, Satoshi and Zodiak, one role each, see decisions [0001](docs/decisions/0001-typography.md) and [0004](docs/decisions/0004-typography-roles.md) |
 | Colour | Papier clair `#F4F1E8` with a single Klein blue accent `#002FA7`, provisional, see [decision 0002](docs/decisions/0002-colour.md) |
 | Icons | Phosphor, weight chosen by size, provisional, see [decision 0003](docs/decisions/0003-icons.md) |
+| Corners | Sharp (0 px) everywhere, except shapes round by nature, provisional, see [decision 0005](docs/decisions/0005-corners.md) |
 
 Page structure and content are not decided yet. Every decision is recorded in [`docs/decisions`](docs/decisions/README.md).
 
