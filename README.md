@@ -17,6 +17,7 @@ Personal portfolio and engineering notebook, in French and in English.
 | Colour | Papier clair `#F4F1E8` with a single Klein blue accent `#002FA7`, provisional, see [decision 0002](docs/decisions/0002-colour.md) |
 | Icons | Phosphor, weight chosen by size, provisional, see [decision 0003](docs/decisions/0003-icons.md) |
 | Corners | Sharp (0 px) everywhere, except shapes round by nature, provisional, see [decision 0005](docs/decisions/0005-corners.md) |
+| Dark theme | Automatic, follows the system setting, same warm hue, lightened Klein for text, provisional, see [decision 0006](docs/decisions/0006-dark-theme.md) |
 
 Page structure and content are not decided yet. Every decision is recorded in [`docs/decisions`](docs/decisions/README.md).
 
