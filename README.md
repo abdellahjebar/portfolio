@@ -23,6 +23,7 @@ Personal portfolio and engineering notebook, in French and in English.
 | Spacing scale | 4 px steps inside components, 28 px line between blocks and paragraphs, 56 to 112 px between sections, see [decision 0009](docs/decisions/0009-spacing-scale.md) |
 | Grid and layout | 4, 8 then 12 columns with a 28 px gutter, margins 20 to 56 px, content at most 1328 px, running text at most 30 rem, see [decision 0010](docs/decisions/0010-grid-layout.md) |
 | Screens and input | Breakpoints at 640 and 1280 px wide and 480 px high, navigation always visible, targets at least 44 px, hover for mice only, see [decision 0011](docs/decisions/0011-responsive-and-input.md) |
+| Motion | Quiet for frequent gestures, calm for rare moments, nothing tied to scroll; durations from 0 to 600 ms, no bounce, CSS and view transitions only, provisional, see [decision 0014](docs/decisions/0014-motion.md) |
 
 Page structure and content are not decided yet. Every decision is recorded in [`docs/decisions`](docs/decisions/README.md).
 
