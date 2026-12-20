@@ -20,6 +20,7 @@ Personal portfolio and engineering notebook, in French and in English.
 | Dark theme | Automatic, follows the system setting, same warm hue, lightened Klein for text, provisional, see [decision 0006](docs/decisions/0006-dark-theme.md) |
 | Base unit and rhythm | 4 px unit, reading text 18 px on a 28 px line on every screen, designed for 320 to 1440 px, see [decision 0007](docs/decisions/0007-base-unit.md) |
 | Type scale | Fluid major third (1.2 at 320 px to 1.25 at 1440 px), four title levels, data 14 px, labels 12 px, see [decision 0008](docs/decisions/0008-type-scale.md) |
+| Spacing scale | 4 px steps inside components, 28 px line between blocks and paragraphs, 56 to 112 px between sections, see [decision 0009](docs/decisions/0009-spacing-scale.md) |
 
 Page structure and content are not decided yet. Every decision is recorded in [`docs/decisions`](docs/decisions/README.md).
 
