@@ -1,6 +1,6 @@
 # 0011. Screens and input: two widths, visible navigation, 44 px targets
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-20
 - Category: design
 - Revisit when: the navigation gains more than five entries, a component needs a breakpoint of its own that the rules below do not cover, or tests on a real device contradict the screenshots

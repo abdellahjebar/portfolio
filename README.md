@@ -22,6 +22,7 @@ Personal portfolio and engineering notebook, in French and in English.
 | Type scale | Fluid major third (1.2 at 320 px to 1.25 at 1440 px), four title levels, data 14 px, labels 12 px, see [decision 0008](docs/decisions/0008-type-scale.md) |
 | Spacing scale | 4 px steps inside components, 28 px line between blocks and paragraphs, 56 to 112 px between sections, see [decision 0009](docs/decisions/0009-spacing-scale.md) |
 | Grid and layout | 4, 8 then 12 columns with a 28 px gutter, margins 20 to 56 px, content at most 1328 px, running text at most 30 rem, see [decision 0010](docs/decisions/0010-grid-layout.md) |
+| Screens and input | Breakpoints at 640 and 1280 px wide and 480 px high, navigation always visible, targets at least 44 px, hover for mice only, see [decision 0011](docs/decisions/0011-responsive-and-input.md) |
 
 Page structure and content are not decided yet. Every decision is recorded in [`docs/decisions`](docs/decisions/README.md).
 
