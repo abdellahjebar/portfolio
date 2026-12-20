@@ -21,6 +21,14 @@ updates:
       day: monday
     cooldown:
       default-days: 7
+    # Major versions of these two packages are a decision, not a routine update (decision 0012):
+    # - typescript stays on 6 until typescript-eslint and eslint-config-next accept TypeScript 7;
+    # - @types/node follows the Node version used in CI (.nvmrc, Node 24), not the newest Node.
+    ignore:
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
     # Minor and patch updates of the lint, format and test tools arrive together, to keep the number of pull
     # requests low. Framework updates (Next.js, React, TypeScript, Tailwind) come one by one.
     groups:
