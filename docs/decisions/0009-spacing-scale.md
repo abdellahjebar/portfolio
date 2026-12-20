@@ -1,6 +1,6 @@
 # 0009. Spacing scale: the unit inside, the rhythm between
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-20
 - Category: design
 - Revisit when: real pages need a space the scale does not have, when the grid is decided ([#20](https://github.com/abdellahjebar/portfolio/issues/20)), or when the responsive behaviour is decided ([#21](https://github.com/abdellahjebar/portfolio/issues/21))
