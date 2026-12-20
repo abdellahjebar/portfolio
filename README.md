@@ -18,6 +18,7 @@ Personal portfolio and engineering notebook, in French and in English.
 | Icons | Phosphor, weight chosen by size, provisional, see [decision 0003](docs/decisions/0003-icons.md) |
 | Corners | Sharp (0 px) everywhere, except shapes round by nature, provisional, see [decision 0005](docs/decisions/0005-corners.md) |
 | Dark theme | Automatic, follows the system setting, same warm hue, lightened Klein for text, provisional, see [decision 0006](docs/decisions/0006-dark-theme.md) |
+| Base unit and rhythm | 4 px unit, reading text 18 px on a 28 px line on every screen, designed for 320 to 1440 px, see [decision 0007](docs/decisions/0007-base-unit.md) |
 
 Page structure and content are not decided yet. Every decision is recorded in [`docs/decisions`](docs/decisions/README.md).
 
