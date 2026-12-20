@@ -1,8 +1,8 @@
 # Automatic update proposals. Each one is a pull request that goes through the same CI as any change.
 #
-# A new version is proposed only after it has been public for 14 days: a malicious release is usually
-# discovered and withdrawn within days, so waiting costs little and avoids most of that risk.
-# The npm ecosystem is added with the site, in the pull request that brings its package manifest.
+# A new version is proposed only after a waiting period: a malicious release is usually discovered and withdrawn
+# within days, so waiting costs little and avoids most of that risk. GitHub Actions wait 14 days. npm packages
+# wait 7 days, the rule of decision 0012 (each dependency pinned to the newest version older than seven days).
 
 version: 2
 updates:
@@ -13,3 +13,18 @@ updates:
       day: monday
     cooldown:
       default-days: 14
+
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 7
+    # Minor and patch updates of the lint, format and test tools arrive together, to keep the number of pull
+    # requests low. Framework updates (Next.js, React, TypeScript, Tailwind) come one by one.
+    groups:
+      dev-tools:
+        dependency-type: development
+        update-types: [minor, patch]
+        exclude-patterns: [typescript, tailwindcss, '@tailwindcss/*', eslint-config-next]
