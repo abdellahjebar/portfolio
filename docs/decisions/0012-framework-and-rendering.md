@@ -1,6 +1,6 @@
 # 0012. Framework and rendering: Next.js 16 as a static export
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-20
 - Category: technical
 - Revisit when: Next.js drops or breaks `output: 'export'`, a feature needs a server (forms, protected pages), or `typescript-eslint` and `eslint-config-next` accept TypeScript 7

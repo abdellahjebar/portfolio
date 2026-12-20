@@ -8,9 +8,9 @@ Personal portfolio and engineering notebook, in French and in English.
 
 | Topic | Choice |
 |---|---|
-| Framework | Next.js 16, static export (`output: 'export'`), React 19 |
-| Language | TypeScript, strict |
-| Styling | Tailwind CSS 4, design tokens in one file |
+| Framework | Next.js 16, static export (`output: 'export'`), React 19.3, see [decision 0012](docs/decisions/0012-framework-and-rendering.md) |
+| Language | TypeScript 6.0.3, strict, each dependency pinned to the newest version older than seven days, see [decision 0012](docs/decisions/0012-framework-and-rendering.md) |
+| Styling | Tailwind CSS 4.3, design tokens in one file, see [decision 0012](docs/decisions/0012-framework-and-rendering.md) |
 | Hosting | Cloudflare, static files (to be confirmed when set up) |
 | Languages | French and English, one route segment per language |
 | Typography | Geist Mono, Satoshi and Zodiak, one role each, see decisions [0001](docs/decisions/0001-typography.md) and [0004](docs/decisions/0004-typography-roles.md) |

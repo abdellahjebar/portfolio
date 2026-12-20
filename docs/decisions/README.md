@@ -15,4 +15,4 @@ Each significant choice is recorded once: the context, the options compared, the
 | [0009](0009-spacing-scale.md) | Spacing scale: the unit inside, the rhythm between | design | Accepted |
 | [0010](0010-grid-layout.md) | Grid and layout: twelve columns on the line | design | Accepted |
 | [0011](0011-responsive-and-input.md) | Screens and input: two widths, visible navigation, 44 px targets | design | Accepted |
-| [0012](0012-framework-and-rendering.md) | Framework and rendering: Next.js 16 as a static export | technical | Proposed |
+| [0012](0012-framework-and-rendering.md) | Framework and rendering: Next.js 16 as a static export | technical | Accepted |
