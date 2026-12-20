@@ -1,6 +1,6 @@
 # 0010. Grid and layout: twelve columns on the line
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-20
 - Category: design
 - Revisit when: real pages need a composition the grid cannot express, when the responsive behaviour is decided ([#21](https://github.com/abdellahjebar/portfolio/issues/21)), or if the reading measure proves too narrow or too wide on real texts
