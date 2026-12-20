@@ -1,6 +1,6 @@
 # 0008. Type scale: fluid major third, calm titles
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-20
 - Category: design
 - Revisit when: real pages show a level is missing or unused, when the navigation is decided ([#21](https://github.com/abdellahjebar/portfolio/issues/21)), or if a stricter reading of WCAG 1.4.4 becomes the rule
