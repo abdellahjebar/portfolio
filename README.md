@@ -2,7 +2,7 @@
 
 Personal portfolio and engineering notebook, in French and in English.
 
-**Status: under construction.** The repository holds only its foundations for now. Nothing here is published yet.
+**Status: under construction.** The repository holds the site skeleton: tooling and one empty page per language, no content yet. Nothing here is published yet.
 
 ## Decisions taken
 
@@ -35,6 +35,25 @@ Page structure and content are not decided yet. Every decision is recorded in [`
 | Announcements and quotes | Zodiak | ITF Free Font License 2.0 | **no**, fetched at build |
 
 The ITF licence allows a site to serve these fonts from its own server. It does not allow publishing the font files in a public repository, so they are never committed. A script will download them from the official source, check their checksum and place them in `fonts/itf/`, which git ignores. A CI check will fail if one of these files ever enters the tree.
+
+## Develop
+
+Node 22 or later (CI uses the version in `.nvmrc`) and npm.
+
+| Command | What it does |
+|---|---|
+| `npm ci` | Installs the exact versions of `package-lock.json` |
+| `npm run dev` | Starts the development server |
+| `npm run typecheck` | Generates the route types, then checks types |
+| `npm run lint` | ESLint with the Next.js, React, Hooks and accessibility rules |
+| `npm run format` | Checks formatting (`npm run format:write` fixes it) |
+| `npm test` | Unit tests (Vitest) |
+| `npm run build` | Static export to `out/` |
+| `npm run check:size` | Fails if a page of `out/` needs more than 200 KB of JavaScript (gzip) |
+
+Every dependency is pinned to the newest version published more than seven days earlier ([decision 0012](docs/decisions/0012-framework-and-rendering.md)).
+
+`package.json` overrides the ESLint version accepted by three plugins of `eslint-config-next` (`eslint-plugin-react`, `eslint-plugin-import`, `eslint-plugin-jsx-a11y`). They still declare ESLint 9 at most, and ESLint 9 reached end of life on 6 August 2026; they were checked to report their rules on ESLint 10. The overrides go once these plugins declare ESLint 10.
 
 ## Working rules
 

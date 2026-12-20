@@ -1,0 +1,15 @@
+# Build output and dependencies
+.next/
+out/
+node_modules/
+package-lock.json
+next-env.d.ts
+
+# Prose and project files are written by hand and reviewed as text
+*.md
+.github/
+docs/
+LICENSE
+
+# Private notes, never committed
+research_notes/
