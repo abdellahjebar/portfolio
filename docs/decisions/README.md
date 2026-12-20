@@ -17,4 +17,4 @@ Each significant choice is recorded once: the context, the options compared, the
 | [0011](0011-responsive-and-input.md) | Screens and input: two widths, visible navigation, 44 px targets | design | Accepted |
 | [0012](0012-framework-and-rendering.md) | Framework and rendering: Next.js 16 as a static export | technical | Accepted |
 | [0013](0013-languages-and-urls.md) | Languages and URLs: `/fr/` and `/en/`, the browser's language at `/` | technical | Accepted |
-| [0014](0014-motion.md) | Motion: quiet when frequent, calm when rare | design | Proposed |
+| [0014](0014-motion.md) | Motion: quiet when frequent, calm when rare | design | Accepted |

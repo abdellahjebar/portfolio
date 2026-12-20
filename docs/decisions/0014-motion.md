@@ -1,6 +1,6 @@
 # 0014. Motion: quiet when frequent, calm when rare
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-20
 - Category: design
 - Revisit when: the site is used on real devices and a gesture feels slow or abrupt, a component needs a motion the rules below do not cover, or a library becomes necessary
