@@ -1,6 +1,6 @@
 # 0007. Base unit and rhythm: 4 px, 18 on 28, from 320 to 1440 px
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-20
 - Category: design
 - Revisit when: the type scale ([#18](https://github.com/abdellahjebar/portfolio/issues/18)) or the spacing scale ([#19](https://github.com/abdellahjebar/portfolio/issues/19)) shows that a value cannot derive from this unit, or when real pages are tested on real phones
