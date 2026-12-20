@@ -9,4 +9,4 @@ Each significant choice is recorded once: the context, the options compared, the
 | [0003](0003-icons.md) | Icons: Phosphor, weight chosen by size | design | Accepted (provisional) |
 | [0004](0004-typography-roles.md) | Typography roles: one voice per family | design | Accepted |
 | [0005](0005-corners.md) | Corners: sharp | design | Accepted (provisional) |
-| [0006](0006-dark-theme.md) | Dark theme: automatic, same warm hue | design | Proposed |
+| [0006](0006-dark-theme.md) | Dark theme: automatic, same warm hue | design | Accepted (provisional) |

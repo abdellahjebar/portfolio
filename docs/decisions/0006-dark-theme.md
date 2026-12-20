@@ -1,6 +1,6 @@
 # 0006. Dark theme: automatic, same warm hue
 
-- Status: Proposed
+- Status: Accepted (provisional)
 - Date: 2026-12-20
 - Category: design
 - Revisit when: the page structure is decided, when real pages with screenshots exist, or if readers ask for a manual switch
