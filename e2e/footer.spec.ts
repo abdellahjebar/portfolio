@@ -16,11 +16,11 @@ async function toBottom(page: Page) {
     .toBeGreaterThanOrEqual(-1);
 }
 
-/** What the reader sees just above the bottom edge: the page above, or the footer behind it. The height is the
- *  page's own: on a phone it can differ from the viewport Playwright sets. */
+/** What the reader sees just above the bottom edge: the page above, or the footer behind it. */
 async function seenAtBottom(page: Page) {
   const seen = await page.evaluate(() => {
-    const hit = document.elementFromPoint(20, innerHeight - 10);
+    // The visible area: on a phone WebKit, it can end above innerHeight.
+    const hit = document.elementFromPoint(20, (visualViewport?.height ?? innerHeight) - 10);
     const box = (selector: string) => {
       const rect = document.querySelector(selector)?.getBoundingClientRect();
       return rect ? `${Math.round(rect.top)}–${Math.round(rect.bottom)}` : 'none';
