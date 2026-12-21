@@ -6,22 +6,25 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { resolveRequest, serveFolder } from './serve-out.mjs';
 
+// A private temporary folder holds the served folder and, beside it, a file the server must never reach.
+let outside: string;
 let root: string;
 
 beforeAll(() => {
-  root = mkdtempSync(join(tmpdir(), 'serve-out-'));
+  outside = mkdtempSync(join(tmpdir(), 'serve-out-'));
+  root = join(outside, 'out');
+  mkdirSync(root);
   mkdirSync(join(root, 'fr'));
   mkdirSync(join(root, 'empty'));
   writeFileSync(join(root, 'index.html'), '<p>root</p>');
   writeFileSync(join(root, '404.html'), '<p>missing</p>');
   writeFileSync(join(root, 'fr', 'index.html'), '<p>fr</p>');
   writeFileSync(join(root, 'site.css'), 'p{}');
-  writeFileSync(join(tmpdir(), 'serve-out-secret.txt'), 'secret');
+  writeFileSync(join(outside, 'serve-out-secret.txt'), 'secret');
 });
 
 afterAll(() => {
-  rmSync(root, { recursive: true, force: true });
-  rmSync(join(tmpdir(), 'serve-out-secret.txt'), { force: true });
+  rmSync(outside, { recursive: true, force: true });
 });
 
 describe('resolveRequest', () => {
