@@ -23,3 +23,4 @@ Each significant choice is recorded once: the context, the options compared, the
 | [0017](0017-navigation.md) | Navigation: a fixed one-line header, a curtain footer, FR / EN at the top | design | Accepted |
 | [0018](0018-site-defaults.md) | Site defaults: no bounce, Klein selection, a drawn scrollbar, a steady layout | design | Accepted |
 | [0019](0019-browser-tests.md) | Browser tests: Playwright Test on the built site, in three engines | technical | Accepted |
+| [0020](0020-default-language-and-addresses.md) | Default language and addresses: English at `/`, page addresses in each language | technical | Accepted |

@@ -14,7 +14,7 @@ Personal portfolio and engineering notebook, in French and in English.
 | Design tokens and fonts | Tokens as CSS variables named after the records, no Tailwind defaults beside them; Satoshi and Zodiak downloaded from Fontshare at build and checked by checksum, never stored in the repository, see [decision 0015](docs/decisions/0015-design-tokens-and-fonts.md) |
 | Code structure | Five layers under `src/` (`app`, `sections`, `components`, `content`, `lib`), each importing only the layers below, checked by lint, see [decision 0016](docs/decisions/0016-code-structure.md) |
 | Hosting | Cloudflare, static files (to be confirmed when set up) |
-| Languages | French and English under `/fr/` and `/en/`, the root sends to the browser's language, one typed text file per language, see [decision 0013](docs/decisions/0013-languages-and-urls.md) |
+| Languages | French and English under `/fr/` and `/en/`, one typed text file per language, see [decision 0013](docs/decisions/0013-languages-and-urls.md); the root sends to English, see [decision 0020](docs/decisions/0020-default-language-and-addresses.md) |
 | Typography | Geist Mono, Satoshi and Zodiak, one role each, see decisions [0001](docs/decisions/0001-typography.md) and [0004](docs/decisions/0004-typography-roles.md) |
 | Colour | Papier clair `#F4F1E8` with a single Klein blue accent `#002FA7`, provisional, see [decision 0002](docs/decisions/0002-colour.md) |
 | Icons | Phosphor, weight chosen by size, provisional, see [decision 0003](docs/decisions/0003-icons.md) |
@@ -29,6 +29,7 @@ Personal portfolio and engineering notebook, in French and in English.
 | Navigation | One header line on every page (name, Projets, Écrits, Pratiques, À propos, FR / EN), fixed and released below 480 px of height; a curtain footer in Klein blue with the site map and the name set large, CSS only, see [decision 0017](docs/decisions/0017-navigation.md) |
 | Site defaults | No overscroll bounce, Klein selection, a drawn 12 px scrollbar with sharp corners that takes the footer colour beside the curtain footer, reserved scrollbar space, no tap flash, balanced line breaks, see [decision 0018](docs/decisions/0018-site-defaults.md) |
 | Browser tests | Playwright Test 1.66.0 on the built site, in Chromium, Firefox and WebKit, tests in `e2e/*.spec.ts` beside the Vitest unit tests, no screenshot comparison for now, see [decision 0019](docs/decisions/0019-browser-tests.md) |
+| Default language and addresses | `/` sends every visitor to the English site; each page has an address in each language (`/en/projects/`, `/fr/projets/`), see [decision 0020](docs/decisions/0020-default-language-and-addresses.md) |
 
 Page structure and content are not decided yet. Every decision is recorded in [`docs/decisions`](docs/decisions/README.md).
 
