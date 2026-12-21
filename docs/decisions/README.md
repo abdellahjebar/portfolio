@@ -22,3 +22,4 @@ Each significant choice is recorded once: the context, the options compared, the
 | [0016](0016-code-structure.md) | Code structure: five layers under `src/`, imports checked by lint | technical | Accepted |
 | [0017](0017-navigation.md) | Navigation: a fixed one-line header, a curtain footer, FR / EN at the top | design | Accepted |
 | [0018](0018-site-defaults.md) | Site defaults: no bounce, Klein selection, a drawn scrollbar, a steady layout | design | Accepted |
+| [0019](0019-browser-tests.md) | Browser tests: Playwright Test on the built site, in three engines | technical | Proposed |
