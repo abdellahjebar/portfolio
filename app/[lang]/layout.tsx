@@ -1,6 +1,7 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { notFound } from 'next/navigation';
 import { getDictionary } from '@/lib/dictionaries';
+import { fontVariables } from '@/lib/fonts';
 import { isLocale, locales } from '@/lib/i18n';
 import '../globals.css';
 
@@ -10,6 +11,9 @@ export const dynamicParams = false;
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
 }
+
+// The page may extend under a notch; the grid keeps content inside the safe area (decision 0010).
+export const viewport: Viewport = { viewportFit: 'cover' };
 
 export async function generateMetadata({ params }: LayoutProps<'/[lang]'>): Promise<Metadata> {
   const { lang } = await params;
@@ -22,7 +26,7 @@ export default async function LanguageLayout({ children, params }: LayoutProps<'
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   return (
-    <html lang={lang}>
+    <html lang={lang} className={fontVariables}>
       <body>{children}</body>
     </html>
   );

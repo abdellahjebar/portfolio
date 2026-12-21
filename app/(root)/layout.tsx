@@ -1,5 +1,6 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
+import { fontVariables } from '@/lib/fonts';
 import '../globals.css';
 
 // Root layout of `/` only. The language pages have their own root layout in app/[lang], so that <html lang>
@@ -8,10 +9,13 @@ export const metadata: Metadata = {
   title: 'Abdellah Jebar',
 };
 
+// The page may extend under a notch; the grid keeps content inside the safe area (decision 0010).
+export const viewport: Viewport = { viewportFit: 'cover' };
+
 export default function ChoiceLayout({ children }: { children: ReactNode }) {
   return (
     // The page holds one link per language, each with its own lang attribute.
-    <html lang="fr">
+    <html lang="fr" className={fontVariables}>
       <body>{children}</body>
     </html>
   );
