@@ -27,6 +27,7 @@ Personal portfolio and engineering notebook, in French and in English.
 | Screens and input | Breakpoints at 640 and 1280 px wide and 480 px high, navigation always visible, targets at least 44 px, hover for mice only, see [decision 0011](docs/decisions/0011-responsive-and-input.md) |
 | Motion | Quiet for frequent gestures, calm for rare moments, nothing tied to scroll; durations from 0 to 600 ms, no bounce, CSS and view transitions only, provisional, see [decision 0014](docs/decisions/0014-motion.md) |
 | Navigation | One header line on every page (name, Projets, Écrits, Pratiques, À propos, FR / EN), fixed and released below 480 px of height; a curtain footer in Klein blue with the site map and the name set large, CSS only, see [decision 0017](docs/decisions/0017-navigation.md) |
+| Site defaults | No overscroll bounce, Klein selection, a drawn 12 px scrollbar with sharp corners that takes the footer colour beside the curtain footer, reserved scrollbar space, no tap flash, balanced line breaks, see [decision 0018](docs/decisions/0018-site-defaults.md) |
 
 Page structure and content are not decided yet. Every decision is recorded in [`docs/decisions`](docs/decisions/README.md).
 
