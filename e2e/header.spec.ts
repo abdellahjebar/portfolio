@@ -56,9 +56,22 @@ test.describe('at every width', () => {
           for (const entry of menu)
             expect(entry.top).toBeGreaterThanOrEqual((name?.top ?? 0) + 44 - 1);
         } else {
-          // One row.
+          // One row, the menu in the middle of the space between the name and the language.
           for (const link of rest)
             expect(Math.abs(link.middle - (name?.middle ?? 0)), link.text).toBeLessThan(1);
+          const space = await page.evaluate(() => {
+            const right = (selector: string) =>
+              document.querySelector(selector)?.getBoundingClientRect().right ?? 0;
+            const left = (selector: string) =>
+              document.querySelector(selector)?.getBoundingClientRect().left ?? 0;
+            return {
+              before: left('header nav li:first-child a') - right('header a'),
+              after: left('header nav + div') - right('header nav li:last-child a'),
+            };
+          });
+          expect(Math.abs(space.before - space.after), JSON.stringify(space)).toBeLessThanOrEqual(
+            1,
+          );
         }
 
         const overflow = await page.evaluate(

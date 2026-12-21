@@ -91,7 +91,8 @@ What the test showed:
 ### Header
 
 - **One line on every page:** the name (link to the home page), the menu **Projets, Écrits, Pratiques, À propos**, and **FR / EN**. Four entries, under the limit of five of 0011.
-- **Set on the grid** of [0010](0010-grid-layout.md): the name at the start, the menu from the middle column on 12 columns (column 7) and from the content line of [0010](0010-grid-layout.md) on 8 (column 3: from column 5, three columns were too narrow for the four entries on one row, as the browser tests showed), the language at the end. Under 40 rem, two rows: the name and the language, then the menu; it wraps, it never overflows.
+- **Set on the grid** of [0010](0010-grid-layout.md): the name at the start of the columns, the language at their end, and **the menu in the middle of the space between them**, the same space on both sides at every width. Under 40 rem, two rows: the name and the language, then the menu; it wraps, it never overflows.
+- **Why the menu leaves the column lines:** it first started on one (column 7 on 12, column 3 on 8). Since the name and the language are not the same width, the space on each side then changed with the screen: 192 px on the left and 487 on the right at 1229 px, so the menu leaned toward the name, and 577 and 297 at 1440 px, so it leaned the other way. Four placements were compared on a test page: that one, from the middle column, the most balanced column at each width, and centred. Only the centred one gives equal space everywhere (339 / 339 px at 1229, 437 / 437 at 1440). The name, the language and the rule keep the grid's edges.
 - **Geist Mono in small capitals**, the `data` role of [0001](0001-typography.md). The current page is underlined and marked `aria-current="page"`. Klein blue is not used here: the accent stays rare.
 - **A 1 px rule** under the header, on the grid columns, not across the page margins.
 - **Targets of 44 px** for every link, by finger and by mouse ([0011](0011-responsive-and-input.md)). The header is one row of 44 px targets above its rule, two rows under 40 rem.
@@ -127,7 +128,7 @@ What the test showed:
 - **The footer repeats the menu.** This follows the footer guidance: the top navigation and the footer site map complement each other.
 - **Anything that stacks above the page** (a dialog, a menu) must sit above both `main` and the footer.
 - **The scrollbar track beside the footer** and the selection colours belong to the site's default behaviours (issue [#58](https://github.com/abdellahjebar/portfolio/issues/58)), not to this decision.
-- **Tests** check, at every width of 0011, that the header holds on one row (two under 40 rem), that no target is under 44 px, that nothing scrolls sideways, that the keyboard order is skip link, name, menu, language, and that each page's language link points to its pair.
+- **Tests** check, at every width of 0011, that the header holds on one row (two under 40 rem) with the same space on both sides of the menu, that no target is under 44 px, that nothing scrolls sideways, that the keyboard order is skip link, name, menu, language, and that each page's language link points to its pair.
 
 ## Sources
 
