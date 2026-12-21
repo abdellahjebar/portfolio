@@ -6,6 +6,8 @@ export const fr = {
   },
   // Header (0017): the skip link and the name of the menu for screen readers.
   nav: { skip: 'Aller au contenu', label: 'Navigation principale' },
+  // Footer (0017): the line naming the fonts, and the titles of its two lists.
+  footer: { fonts: 'Composé en Satoshi, Zodiak et Geist Mono', pages: 'Pages', site: 'Le site' },
   // Page names (0017); descriptions and body are placeholders until the content is decided.
   pages: {
     projects: { title: 'Projets', description: 'Lorem ipsum dolor sit amet.' },

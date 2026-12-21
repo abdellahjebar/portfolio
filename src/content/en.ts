@@ -7,6 +7,7 @@ export const en: Dictionary = {
     description: 'Portfolio and engineering notebook.',
   },
   nav: { skip: 'Skip to content', label: 'Main navigation' },
+  footer: { fonts: 'Set in Satoshi, Zodiak and Geist Mono', pages: 'Pages', site: 'The site' },
   pages: {
     projects: { title: 'Projects', description: 'Lorem ipsum dolor sit amet.' },
     writing: { title: 'Writing', description: 'Lorem ipsum dolor sit amet.' },
