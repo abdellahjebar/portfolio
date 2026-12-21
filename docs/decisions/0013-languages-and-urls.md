@@ -68,6 +68,7 @@ A1 treats both languages the same and is the layout Next.js documents. A2 makes 
 - Texts: `fr.ts` and `en.ts`, the English file typed from the French one, so a missing or extra key fails `tsc`.
 - A redirect on the server by `Accept-Language` may replace the script once the host is chosen, in the hosting record.
 - Page addresses use the same segments in both languages; translated segments can be decided when pages exist.
+- [0020](0020-default-language-and-addresses.md) replaces the choice by the browser's language at `/` (English for everyone) and gives each page an address in each language.
 
 ## Consequences
 
