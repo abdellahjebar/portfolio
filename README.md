@@ -12,6 +12,7 @@ Personal portfolio and engineering notebook, in French and in English.
 | Language | TypeScript 6.0.3, strict, each dependency pinned to the newest version older than seven days, see [decision 0012](docs/decisions/0012-framework-and-rendering.md) |
 | Styling | Tailwind CSS 4.3, design tokens in one file, see [decision 0012](docs/decisions/0012-framework-and-rendering.md) |
 | Design tokens and fonts | Tokens as CSS variables named after the records, no Tailwind defaults beside them; Satoshi and Zodiak downloaded from Fontshare at build and checked by checksum, never stored in the repository, see [decision 0015](docs/decisions/0015-design-tokens-and-fonts.md) |
+| Code structure | Five layers under `src/` (`app`, `sections`, `components`, `content`, `lib`), each importing only the layers below, checked by lint, see [decision 0016](docs/decisions/0016-code-structure.md) |
 | Hosting | Cloudflare, static files (to be confirmed when set up) |
 | Languages | French and English under `/fr/` and `/en/`, the root sends to the browser's language, one typed text file per language, see [decision 0013](docs/decisions/0013-languages-and-urls.md) |
 | Typography | Geist Mono, Satoshi and Zodiak, one role each, see decisions [0001](docs/decisions/0001-typography.md) and [0004](docs/decisions/0004-typography-roles.md) |
