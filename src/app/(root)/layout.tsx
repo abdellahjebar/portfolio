@@ -12,10 +12,10 @@ export const metadata: Metadata = {
 // The page may extend under a notch; the grid keeps content inside the safe area (decision 0010).
 export const viewport: Viewport = { viewportFit: 'cover' };
 
-export default function ChoiceLayout({ children }: { children: ReactNode }) {
+export default function ArrivalLayout({ children }: { children: ReactNode }) {
   return (
-    // The page holds one link per language, each with its own lang attribute.
-    <html lang="fr" className={fontVariables}>
+    // The page sends to English (0020); its two links carry their own lang attribute.
+    <html lang="en" className={fontVariables}>
       <body>{children}</body>
     </html>
   );
