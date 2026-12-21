@@ -1,0 +1,142 @@
+/*
+ * Design tokens (decision 0015). Every value comes from an accepted record, named after it; inside @theme a
+ * name takes Tailwind's namespace (--space-2 → --spacing-2, --step-4 → --text-step-4). The first line removes
+ * every Tailwind default, so only these tokens produce classes: no rounded-lg, no bg-red-500, no p-5.
+ * A new value means changing this file and its record. The tests in tokens.test.ts check both stay in step.
+ */
+@theme static {
+  --*: initial;
+
+  /* Colour, light theme (0002, 0006). Role names; the dark values follow below. */
+  --color-paper: #f4f1e8;
+  --color-surface: #ece8db;
+  --color-ink: #1b1a17;
+  --color-muted: #4a463e;
+  --color-accent: #002fa7; /* Klein for text: markers, links, active states */
+  --color-accent-fill: #002fa7; /* Klein as a fill, in both themes */
+  --color-on-accent: #f4f1e8;
+  /* Rules (0005): an ink rule to structure, a soft rule to separate; both follow the ink (0006). The soft
+     rule is written out in each theme: the CSS compiler turns a color-mix of a variable into a fixed colour. */
+  --color-rule: var(--color-ink);
+  --color-rule-soft: #1b1a174d; /* the ink at 30 % */
+
+  /* Families (0001, 0004): text, data, voice. */
+  --font-text: var(--font-satoshi), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-voice: var(--font-zodiak), Georgia, serif;
+
+  /* Weights (0001, 0004, 0006): Satoshi 350 for reading and 500 for titles, Geist Mono and Zodiak at 400. */
+  --font-weight-reading: 350;
+  --font-weight-title: 500;
+  --font-weight-data: 400;
+  --font-weight-voice: 400;
+
+  /* Sizes (0007, 0008): fluid titles between 320 and 1440 px, fixed text. Line heights are multiples of 4 px;
+     titles take about 1.1 times their size, rounded up. Letter spacing of titles is provisional (0004). */
+  --text-step-4: clamp(2.3328rem, 2.2146rem + 0.5911vw, 2.7466rem);
+  --text-step-4--line-height: round(up, calc(var(--text-step-4) * 1.1), 0.25rem);
+  --text-step-4--letter-spacing: -0.03em;
+  --text-step-3: clamp(1.944rem, 1.8716rem + 0.3618vw, 2.1973rem);
+  --text-step-3--line-height: round(up, calc(var(--text-step-3) * 1.1), 0.25rem);
+  --text-step-2: clamp(1.62rem, 1.5806rem + 0.1969vw, 1.7578rem);
+  --text-step-2--line-height: round(up, calc(var(--text-step-2) * 1.1), 0.25rem);
+  --text-step-2--letter-spacing: -0.02em;
+  --text-step-1: clamp(1.35rem, 1.3339rem + 0.0804vw, 1.4062rem);
+  --text-step-1--line-height: round(up, calc(var(--text-step-1) * 1.1), 0.25rem);
+  --text-step-1--letter-spacing: -0.01em;
+  --text-step-0: 1.125rem;
+  --text-step-0--line-height: 1.75rem;
+  --text-data: 0.875rem;
+  --text-data--line-height: 1.25rem;
+  --text-label: 0.75rem;
+  --text-label--line-height: 1.25rem;
+
+  /* Spaces (0009): the unit inside components, the 28 px line between them. Only these steps exist. */
+  --spacing-1: 0.25rem;
+  --spacing-2: 0.5rem;
+  --spacing-3: 0.75rem;
+  --spacing-4: 1rem;
+  --spacing-6: 1.5rem;
+  --spacing-rhythm-1: 1.75rem;
+  --spacing-rhythm-2: 3.5rem;
+  --spacing-section: round(nearest, clamp(3.5rem, 2.5rem + 5vw, 7rem), 1.75rem);
+
+  /* Breakpoints (0011): 4 to 8 columns at 40 rem, 8 to 12 at 80 rem. */
+  --breakpoint-md: 40rem;
+  --breakpoint-xl: 80rem;
+
+  /* Grid (0010). */
+  --container-measure: 30rem;
+  --container-content: 83rem;
+  --columns: 4;
+  --gutter: 1.75rem;
+  --margin: round(nearest, clamp(1.25rem, 0.6071rem + 3.2143vw, 3.5rem), 0.25rem);
+
+  /* Motion (0014): one duration scale, curves that never pass their end value. */
+  --duration-0: 0ms;
+  --duration-1: 80ms;
+  --duration-2: 120ms;
+  --duration-3: 180ms;
+  --duration-4: 270ms;
+  --duration-5: 400ms;
+  --duration-6: 600ms;
+  --ease-enter: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-settle: linear(
+    0,
+    0.018 2%,
+    0.062 4%,
+    0.122 6%,
+    0.191 8%,
+    0.264 10%,
+    0.373 13%,
+    0.475 16%,
+    0.594 20%,
+    0.713 25%,
+    0.801 30%,
+    0.874 36%,
+    0.928 43%,
+    0.966 52%,
+    0.987 63%,
+    0.996 77%,
+    1
+  );
+  --ease-linear: linear;
+}
+
+@layer theme {
+  /* Dark theme (0006): same hue, lightness changed; Klein lightened for text, true Klein for fills. */
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-paper: #151410;
+      --color-surface: #1e1d19;
+      --color-ink: #e0ded7;
+      --color-muted: #b1aea6;
+      --color-accent: #96b7f8;
+      --color-rule-soft: #e0ded74d;
+      /* Light text on dark looks bolder: every weight about 30 units lighter. */
+      --font-weight-reading: 320;
+      --font-weight-title: 470;
+      --font-weight-data: 370;
+      --font-weight-voice: 370;
+    }
+  }
+
+  /* Columns follow the screen (0010, 0011). */
+  @media (width >= 40rem) {
+    :root {
+      --columns: 8;
+    }
+  }
+  @media (width >= 80rem) {
+    :root {
+      --columns: 12;
+    }
+  }
+
+  /* Short screens, a phone in landscape: the section space stays at two lines (0009). */
+  @media (height < 30rem) {
+    :root {
+      --spacing-section: 3.5rem;
+    }
+  }
+}
