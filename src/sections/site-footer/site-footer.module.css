@@ -1,0 +1,150 @@
+/*
+ * Footer (decision 0017). A curtain: main sits above it, opaque and at least the screen's height, and the footer
+ * waits behind it at the bottom of the page. The movement follows the scroll exactly: nothing is animated, so
+ * reduced motion has nothing to remove. Klein flat with paper text, light blue with dark text in the dark theme.
+ */
+
+/* The page above the curtain. The content of every page lives in main (0016), so the rule is set here, with the
+   footer it uncovers. */
+:global(body > main) {
+  position: relative;
+  z-index: 1;
+  min-height: 100svh;
+  padding-bottom: var(--spacing-section);
+  background-color: var(--color-paper);
+}
+
+.footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 0;
+  overflow: clip;
+  background-color: var(--color-flat);
+  color: var(--color-on-flat);
+}
+
+/* A focused link must not stay hidden behind the page (WCAG 2.4.11): while it is stuck, the footer counts as in
+   view, so the browser would not scroll to it. While focus is inside, it takes its place at the end of the page,
+   and the browser scrolls there. At the end of the page both places are the same, so nothing moves under a
+   pointer. */
+.footer:focus-within {
+  position: relative;
+}
+
+/* Selection inverted inside the footer, so it never disappears into the flat (0018). */
+.footer ::selection {
+  background-color: var(--color-on-flat);
+  color: var(--color-flat);
+}
+
+.footer :focus-visible {
+  outline-color: currentColor;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  column-gap: var(--gutter);
+  row-gap: var(--spacing-rhythm-1);
+  max-width: calc(var(--container-content) + 2 * var(--margin));
+  margin-inline: auto;
+  padding-top: var(--spacing-rhythm-2);
+  padding-left: max(var(--margin), env(safe-area-inset-left));
+  padding-right: max(var(--margin), env(safe-area-inset-right));
+  /* The name's size follows the width of the columns. */
+  container-type: inline-size;
+}
+
+/* The smaller lines: Geist Mono in capitals, at 72 %, still at least 4.6:1 on the flat. */
+.small {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  font-size-adjust: 0.484;
+  font-weight: var(--font-weight-data);
+  line-height: var(--text-label--line-height);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  opacity: 0.72;
+}
+
+.row ul {
+  margin: var(--spacing-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Every link is a 44 px target (0011). */
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.link:hover,
+.link[aria-current='page'] {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+/* 4 columns: the line, then the two lists side by side. */
+.who {
+  grid-column: 1 / -1;
+}
+
+.pages {
+  grid-column: 1 / 3;
+}
+
+.site {
+  grid-column: 3 / -1;
+}
+
+@media (width >= 40rem) {
+  .pages {
+    grid-column: 1 / 5;
+  }
+
+  .site {
+    grid-column: 5 / -1;
+  }
+}
+
+/* 12 columns: the line on the first five, the lists from the middle column, like the header's menu. */
+@media (width >= 80rem) {
+  .who {
+    grid-column: 1 / 6;
+  }
+
+  .pages {
+    grid-column: 7 / 10;
+  }
+
+  .site {
+    grid-column: 10 / -1;
+  }
+}
+
+/* The name fills the width of the columns, never more than a third of the screen's height, and is cut by the
+   bottom edge. */
+.name {
+  grid-column: 1 / -1;
+  margin: var(--spacing-rhythm-2) 0 0 -0.04em;
+  font-family: var(--font-text);
+  font-size: min(16.1cqi, 32svh);
+  font-weight: var(--font-weight-title);
+  line-height: 0.8;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+  transform: translateY(22%);
+}
+
+/* Released on short screens (0011, WCAG technique C34) and in print: an ordinary footer. */
+@media (height < 30rem), print {
+  .footer {
+    position: static;
+  }
+}
