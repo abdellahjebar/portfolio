@@ -1,6 +1,6 @@
 # 0017. Navigation: a fixed one-line header, a curtain footer, FR / EN at the top
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-21
 - Category: design
 - Revisit when: the header needs a sixth entry, the site gains a third language, the fixed header hides content when zoomed or on a real phone, or the curtain footer gets in the way of a component that stacks above the page
