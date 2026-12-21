@@ -18,12 +18,20 @@ async function toBottom(page: Page) {
 
 /** What the reader sees just above the bottom edge: the page above, or the footer behind it. The height is the
  *  page's own: on a phone it can differ from the viewport Playwright sets. */
-function seenAtBottom(page: Page) {
-  return page.evaluate(() =>
-    (
-      document.elementFromPoint(20, innerHeight - 10)?.closest('main, footer')?.tagName ?? ''
-    ).toLowerCase(),
-  );
+async function seenAtBottom(page: Page) {
+  const seen = await page.evaluate(() => {
+    const hit = document.elementFromPoint(20, innerHeight - 10);
+    const box = (selector: string) => {
+      const rect = document.querySelector(selector)?.getBoundingClientRect();
+      return rect ? `${Math.round(rect.top)}–${Math.round(rect.bottom)}` : 'none';
+    };
+    return {
+      region: (hit?.closest('main, footer')?.tagName ?? '').toLowerCase(),
+      // Shown when the check fails, to read what the browser laid out.
+      layout: `hit ${hit?.tagName ?? 'none'}, innerHeight ${innerHeight}, visual ${visualViewport?.height}, scrollY ${scrollY}, page ${document.documentElement.scrollHeight}, main ${box('main')}, footer ${box('footer')}`,
+    };
+  });
+  return seen;
 }
 
 for (const scheme of ['light', 'dark'] as const) {
@@ -50,9 +58,11 @@ for (const scheme of ['light', 'dark'] as const) {
 test('waits behind the page and is uncovered at the end', async ({ page }) => {
   await page.goto('/fr/projets/');
   await expect(page.locator('main')).toHaveCSS('z-index', '1');
-  expect(await seenAtBottom(page)).toBe('main');
+  const before = await seenAtBottom(page);
+  expect(before.region, before.layout).toBe('main');
   await toBottom(page);
-  expect(await seenAtBottom(page)).toBe('footer');
+  const after = await seenAtBottom(page);
+  expect(after.region, after.layout).toBe('footer');
   const top = await footer(page).evaluate((element) => element.getBoundingClientRect().top);
   expect(top).toBeGreaterThan(0);
 });
