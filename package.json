@@ -10,7 +10,10 @@
   },
   "scripts": {
     "dev": "next dev",
+    "fonts": "node scripts/fetch-fonts.mjs",
+    "predev": "npm run fonts",
     "build": "next build",
+    "prebuild": "npm run fonts",
     "typecheck": "next typegen && tsc --noEmit",
     "lint": "eslint .",
     "format": "prettier --check .",
