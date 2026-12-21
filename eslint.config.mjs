@@ -79,5 +79,13 @@ export default defineConfig([
   ...nextTs,
   architecture,
   clientLeaves,
-  globalIgnores(['.next/**', 'out/**', 'next-env.d.ts', 'coverage/**', 'research_notes/**']),
+  globalIgnores([
+    '.next/**',
+    'out/**',
+    'next-env.d.ts',
+    'coverage/**',
+    'research_notes/**',
+    'playwright-report/**',
+    'test-results/**',
+  ]),
 ]);

@@ -8,6 +8,9 @@
      nor enlarges its text when a phone is turned. */
   html {
     overscroll-behavior: none;
+    /* The scrollbar is always shown, so it never appears and pushes the content: WebKit does not reserve the
+       space of a drawn scrollbar (scrollbar-gutter). Phones keep their floating scrollbar. */
+    overflow-y: scroll;
     scrollbar-gutter: stable;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;

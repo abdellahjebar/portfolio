@@ -83,6 +83,7 @@ What the test showed:
 ### Layout stability
 
 - **`scrollbar-gutter: stable`** on `html`: the scrollbar's space is always reserved, so the grid never moves between a long page and a short one.
+- **`overflow-y: scroll`** on `html` as well: WebKit does not reserve the space of a drawn scrollbar (found by the browser tests of [0019](0019-browser-tests.md)), so the scrollbar is always shown instead. With the curtain footer every page is taller than the screen, so no empty track shows; phones keep their floating scrollbar.
 
 ### Small defaults
 

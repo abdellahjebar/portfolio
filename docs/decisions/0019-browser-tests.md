@@ -69,17 +69,17 @@ What the comparison showed:
 - **Engines and screens:** Chromium, Firefox and WebKit on a computer screen; Chromium and WebKit on a phone screen. The widths of 0011 are set inside the tests that need them.
 - **Media:** each test that depends on it runs in light and dark; reduced motion and forced colours where a decision mentions them.
 - **No screenshot comparison for now.** Images depend on the machine's fonts and rendering; the tests measure sizes, positions, colours and the accessibility tree instead.
-- **In CI:** a step after the build in the existing `site` job: install the three browsers with their system libraries, cached by version, then `npm run test:browser`. On failure, Playwright's report and traces are kept as an artifact.
+- **In CI:** a step after the build in the existing `site` job: install the three browsers with their system libraries, then `npm run test:browser`. The browsers are not cached: Playwright's CI guide advises against it, since restoring them takes about as long as downloading them and the system libraries cannot be cached. On failure, Playwright's report and traces are kept as an artifact.
 
 ## Consequences
 
 - **A second test tool**, with its own configuration file and its own command. The split is fixed: `*.test.ts` for Vitest, `e2e/*.spec.ts` for Playwright.
-- **The CI job grows:** the browsers are downloaded once per Playwright version, then restored from the cache.
+- **The CI job grows:** the three browsers and their system libraries are downloaded on every run.
 - **WebKit on Linux is not Safari.** It shares Safari's engine, not its macOS scrollbars or fonts. A Mac check stays open for 0018.
 - **The first tests** check the home page: theme colours, the site defaults of 0018 (selection, scrollbar space, no bounce) and a grid that does not move. The tests of 0017 come with the header and footer.
 
 ## Sources
 
 - Vitest, [Why browser mode](https://vitest.dev/guide/browser/why) and [Comparisons with other test runners](https://main.vitest.dev/guide/comparisons).
-- Playwright, [Emulation](https://playwright.dev/docs/emulation) and [Continuous integration](https://playwright.dev/docs/ci).
+- Playwright, [Emulation](https://playwright.dev/docs/emulation) and [Continuous integration](https://playwright.dev/docs/ci) (its section on caching browsers).
 - Epic Web, [Vitest browser mode vs Playwright](https://www.epicweb.dev/vitest-browser-mode-vs-playwright).

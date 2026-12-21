@@ -1,7 +1,8 @@
 name: Site
 
 # Checks the site on every pull request and on main: types, lint, format, tests, the static build, its size
-# budget, and that no font file under the ITF licence is tracked. Can also be started by hand.
+# budget, the browser tests on the build, and that no font file under the ITF licence is tracked. Can also be
+# started by hand.
 on:
   push:
     branches: [main]
@@ -54,3 +55,18 @@ jobs:
         run: npm run build
       - name: Size budget
         run: npm run check:size
+      # Browser tests on the build (decision 0019). The browsers are not cached, as Playwright's CI guide
+      # advises: restoring them takes about as long as downloading them, and their system libraries cannot be.
+      - name: Install the browsers of the browser tests
+        run: npx playwright install --with-deps chromium firefox webkit
+      - name: Browser tests
+        run: npm run test:browser
+      - name: Keep the browser test report
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 14

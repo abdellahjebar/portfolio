@@ -4,6 +4,10 @@ node_modules/
 out/
 dist/
 *.tsbuildinfo
+
+# Browser test results and reports (decision 0019)
+/test-results/
+/playwright-report/
 next-env.d.ts
 
 # Environment and secrets
