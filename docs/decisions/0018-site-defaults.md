@@ -33,7 +33,7 @@ This decision sets what every page does before any component: the base styles of
 
 | Constraint | C1 | C2 | C3 | T1 | T2 |
 |---|---|---|---|---|---|
-| Thumb at least 3:1 against the track | Pass | Pass | Pass (3.25 light, 4.23 dark) | Fail over the footer (about 1.2) | Pass (9.5 light, 9.2 dark) |
+| Thumb at least 3:1 against the track | Pass | Pass | Pass (3.2 light, 4.2 dark) | Fail over the footer (about 1.2) | Pass (9.5 light, 9.2 dark) |
 | No JavaScript | Pass | Pass | Pass | Pass | Fail: accepted, see the decision |
 
 ## Criteria, in order of importance
@@ -74,7 +74,7 @@ What the test showed:
 ### Scrollbar
 
 - **Drawn in Chrome, Edge and Safari:** 12 px wide, a square thumb 8 px wide (a 2 px transparent border on each side), at least 48 px long, no arrows, a 1 px rule on its inner edge.
-- **The thumb is the ink at 50 % over the paper**, at 75 % on hover and when dragged. Contrast 3.25:1 in light, 4.23:1 in dark.
+- **The thumb is the ink at 50 % over the paper**, at 75 % on hover and when dragged. Contrast 3.2:1 in light, 4.2:1 in dark.
 - **Firefox** gets the same colours with `scrollbar-color`, in its own shape.
 - **The track takes the footer colour where the footer shows**, and **the part of the thumb beside it takes the footer's text colour**. A script writes two variables (how much footer shows, how much thumb lies beside it), once per frame while scrolling, and rebuilds the scrollbar so Chrome repaints it.
 - **The script is a client component** in `src/components`, the only place [0016](0016-code-structure.md) allows one. It runs only where the drawn scrollbar is shown.
