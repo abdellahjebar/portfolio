@@ -20,3 +20,4 @@ Each significant choice is recorded once: the context, the options compared, the
 | [0014](0014-motion.md) | Motion: quiet when frequent, calm when rare | design | Accepted |
 | [0015](0015-design-tokens-and-fonts.md) | Design tokens and fonts: CSS tokens only, fonts fetched and checked at build | technical | Accepted |
 | [0016](0016-code-structure.md) | Code structure: five layers under `src/`, imports checked by lint | technical | Accepted |
+| [0017](0017-navigation.md) | Navigation: a fixed one-line header, a curtain footer, FR / EN at the top | design | Accepted |
