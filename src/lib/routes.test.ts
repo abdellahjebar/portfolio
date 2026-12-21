@@ -1,5 +1,5 @@
 import { locales } from '@/lib/i18n';
-import { alternatesFor, defaultLocale, pageFor, pageKeys, pages, pathFor } from './routes';
+import { alternatesFor, defaultLocale, locate, pageFor, pageKeys, pages, pathFor } from './routes';
 
 describe('page addresses (0020)', () => {
   it('give every page a segment in every language, in lower case, without accents', () => {
@@ -34,6 +34,26 @@ describe('page addresses (0020)', () => {
   it('give each page its pair in the other language', () => {
     expect(alternatesFor('practices')).toEqual({ fr: '/fr/pratiques/', en: '/en/practices/' });
     expect(alternatesFor()).toEqual({ fr: '/fr/', en: '/en/' });
+  });
+
+  it('read the language and page of an address, with or without its final slash', () => {
+    expect(locate('/fr/projets/')).toEqual({ locale: 'fr', page: 'projects' });
+    expect(locate('/en/about')).toEqual({ locale: 'en', page: 'about' });
+    expect(locate('/en/')).toEqual({ locale: 'en' });
+    expect(locate('/fr')).toEqual({ locale: 'fr' });
+  });
+
+  it('give nothing for an address outside the table', () => {
+    for (const path of ['/', '/de/', '/en/projets/', '/fr/nope/', '/en/projects/extra/']) {
+      expect(locate(path), path).toBeUndefined();
+    }
+  });
+
+  it('round-trip every page through its address', () => {
+    for (const locale of locales) {
+      expect(locate(pathFor(locale))).toEqual({ locale });
+      for (const page of pageKeys) expect(locate(pathFor(locale, page))).toEqual({ locale, page });
+    }
   });
 
   it('send every visitor to English by default', () => {
