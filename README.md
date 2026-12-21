@@ -59,7 +59,7 @@ Every dependency is pinned to the newest version published more than seven days 
 
 **Fonts.** Satoshi and Zodiak are under the ITF Free Font License, which allows serving them from the site but not publishing the files: they are downloaded before each build, never committed, and a CI check fails if one is tracked. Their checksums are in `scripts/fonts.json`; when Fontshare publishes a new version, the build stops until the checksum is updated on purpose ([decision 0015](docs/decisions/0015-design-tokens-and-fonts.md)). Geist Mono comes from the `geist` package.
 
-**Design tokens.** `app/styles/tokens.css` holds every value of the visual identity, named after the decision records, and removes Tailwind's defaults: a colour, size or space that is not a token has no class. `app/styles/tokens.test.ts` checks the tokens against the records.
+**Design tokens.** `src/app/styles/tokens.css` holds every value of the visual identity, named after the decision records, and removes Tailwind's defaults: a colour, size or space that is not a token has no class. `src/app/styles/tokens.test.ts` checks the tokens against the records.
 
 `package.json` overrides the ESLint version accepted by three plugins of `eslint-config-next` (`eslint-plugin-react`, `eslint-plugin-import`, `eslint-plugin-jsx-a11y`). They still declare ESLint 9 at most, and ESLint 9 reached end of life on 6 August 2026; they were checked to report their rules on ESLint 10. The overrides go once these plugins declare ESLint 10.
 

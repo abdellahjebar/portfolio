@@ -1,11 +1,11 @@
 import type { Metadata, Viewport } from 'next';
 import { notFound } from 'next/navigation';
-import { getDictionary } from '@/lib/dictionaries';
+import { getDictionary } from '@/content/dictionaries';
 import { fontVariables } from '@/lib/fonts';
 import { isLocale, locales } from '@/lib/i18n';
 import '../globals.css';
 
-// Only the languages listed in lib/i18n.ts exist: any other segment is not built.
+// Only the languages listed in src/lib/i18n.ts exist: any other segment is not built.
 export const dynamicParams = false;
 
 export function generateStaticParams() {
