@@ -11,14 +11,31 @@ import fonts from './fonts.json' with { type: 'json' };
 
 export const sha256 = (buffer) => createHash('sha256').update(buffer).digest('hex');
 
-// Reads one file from a zip archive with Node's zlib, so that no dependency is needed.
+class ZipError extends Error {}
+
+// Largest file read from an archive: far above a font (about 45 KB), low enough that a hostile archive cannot
+// fill the memory when it is inflated.
+const MAX_ENTRY_BYTES = 16 * 1024 * 1024;
+
+// Reads one file from a zip archive with Node's zlib, so that no dependency is needed. The archive comes from the
+// network and is parsed before its checksum is checked: any failure becomes a clear error (property tests in
+// fetch-fonts.property.test.ts).
 export function readZipEntry(archive, name) {
+  try {
+    return parseZipEntry(archive, name);
+  } catch (error) {
+    if (error instanceof ZipError) throw error;
+    throw new ZipError(`Corrupt zip archive: ${error instanceof Error ? error.message : error}`);
+  }
+}
+
+function parseZipEntry(archive, name) {
   const endOfDirectory = archive.lastIndexOf(Buffer.from([0x50, 0x4b, 0x05, 0x06]));
-  if (endOfDirectory < 0) throw new Error('Not a zip archive.');
+  if (endOfDirectory < 0) throw new ZipError('Not a zip archive.');
   const entries = archive.readUInt16LE(endOfDirectory + 10);
   let offset = archive.readUInt32LE(endOfDirectory + 16);
   for (let index = 0; index < entries; index += 1) {
-    if (archive.readUInt32LE(offset) !== 0x02014b50) throw new Error('Corrupt zip directory.');
+    if (archive.readUInt32LE(offset) !== 0x02014b50) throw new ZipError('Corrupt zip directory.');
     const method = archive.readUInt16LE(offset + 10);
     const compressedSize = archive.readUInt32LE(offset + 20);
     const nameLength = archive.readUInt16LE(offset + 28);
@@ -34,12 +51,12 @@ export function readZipEntry(archive, name) {
         archive.readUInt16LE(localHeader + 28);
       const data = archive.subarray(start, start + compressedSize);
       if (method === 0) return Buffer.from(data);
-      if (method === 8) return inflateRawSync(data);
-      throw new Error(`Unsupported zip compression method ${method}.`);
+      if (method === 8) return inflateRawSync(data, { maxOutputLength: MAX_ENTRY_BYTES });
+      throw new ZipError(`Unsupported zip compression method ${method}.`);
     }
     offset += 46 + nameLength + extraLength + commentLength;
   }
-  throw new Error(`${name} is not in the archive.`);
+  throw new ZipError(`${name} is not in the archive.`);
 }
 
 // Only Fontshare's official archives are downloaded, over HTTPS.
