@@ -6,4 +6,14 @@ export const en: Dictionary = {
     name: 'Abdellah Jebar',
     description: 'Portfolio and engineering notebook.',
   },
+  pages: {
+    projects: { title: 'Projects', description: 'Lorem ipsum dolor sit amet.' },
+    writing: { title: 'Writing', description: 'Lorem ipsum dolor sit amet.' },
+    practices: { title: 'Practices', description: 'Lorem ipsum dolor sit amet.' },
+    about: { title: 'About', description: 'Lorem ipsum dolor sit amet.' },
+    colophon: { title: 'Colophon', description: 'Lorem ipsum dolor sit amet.' },
+    contact: { title: 'Contact', description: 'Lorem ipsum dolor sit amet.' },
+  },
+  placeholder:
+    'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
 };

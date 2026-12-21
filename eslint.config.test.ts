@@ -42,7 +42,9 @@ async function lintFiles(files: Record<string, string>, target: string): Promise
 
 const rules = (findings: Finding[]) => findings.map((f) => f.rule);
 
-describe('import layers (0016)', () => {
+// The first case also loads ESLint, its plugins and the TypeScript parser, which can take longer than the
+// default 5 s when the machine is busy.
+describe('import layers (0016)', { timeout: 30_000 }, () => {
   it('lets a page import lib', async () => {
     const findings = await lint(
       'src/app/__layers__/page.tsx',

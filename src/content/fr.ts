@@ -4,6 +4,17 @@ export const fr = {
     name: 'Abdellah Jebar',
     description: "Portfolio et carnet d'ingénierie.",
   },
+  // Page names (0017); descriptions and body are placeholders until the content is decided.
+  pages: {
+    projects: { title: 'Projets', description: 'Lorem ipsum dolor sit amet.' },
+    writing: { title: 'Écrits', description: 'Lorem ipsum dolor sit amet.' },
+    practices: { title: 'Pratiques', description: 'Lorem ipsum dolor sit amet.' },
+    about: { title: 'À propos', description: 'Lorem ipsum dolor sit amet.' },
+    colophon: { title: 'Colophon', description: 'Lorem ipsum dolor sit amet.' },
+    contact: { title: 'Contact', description: 'Lorem ipsum dolor sit amet.' },
+  },
+  placeholder:
+    'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
 } as const;
 
 type Widen<T> = { readonly [K in keyof T]: T[K] extends string ? string : Widen<T[K]> };

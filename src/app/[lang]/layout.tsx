@@ -19,7 +19,11 @@ export async function generateMetadata({ params }: LayoutProps<'/[lang]'>): Prom
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   const { site } = getDictionary(lang);
-  return { title: site.name, description: site.description };
+  // A page's title is followed by the name: "Projets · Abdellah Jebar"; the home page has the name alone.
+  return {
+    title: { default: site.name, template: `%s · ${site.name}` },
+    description: site.description,
+  };
 }
 
 export default async function LanguageLayout({ children, params }: LayoutProps<'/[lang]'>) {
