@@ -4,7 +4,7 @@
 // and no path can leave the served folder.
 import { createReadStream, statSync } from 'node:fs';
 import { createServer } from 'node:http';
-import { extname, join, resolve, sep } from 'node:path';
+import { basename, dirname, extname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const TYPES = {
@@ -43,7 +43,27 @@ export function resolveRequest(root, url) {
     const index = join(target, 'index.html');
     return isFile(index) ? { kind: 'file', path: index } : { kind: 'not-found' };
   }
-  return isFile(target) ? { kind: 'file', path: target } : { kind: 'not-found' };
+  if (isFile(target)) return { kind: 'file', path: target };
+  const nested = nestedSegmentFile(target);
+  if (nested && nested.startsWith(base + sep) && isFile(nested))
+    return { kind: 'file', path: nested };
+  return { kind: 'not-found' };
+}
+
+/**
+ * A build made on Windows writes a page's prefetch segments in nested folders (`__next.a/b/__PAGE__.txt`) while
+ * the router asks for the flat name (`__next.a.b.__PAGE__.txt`): Next.js issue #85374, open. Builds on Linux, as
+ * in CI and for the site itself, write the flat name. Without this, local runs on Windows answer every segment
+ * prefetch with 404, and a click that lands among them can leave the next page unrendered.
+ * @param {string} target
+ */
+function nestedSegmentFile(target) {
+  const name = basename(target);
+  if (!name.startsWith('__next.') || !name.endsWith('.txt')) return undefined;
+  const parts = name.slice('__next.'.length, -'.txt'.length).split('.');
+  if (parts.length < 2 || parts.some((part) => part === '' || part === '..')) return undefined;
+  const last = parts.pop();
+  return join(dirname(target), `__next.${parts[0]}`, ...parts.slice(1), `${last}.txt`);
 }
 
 /**
