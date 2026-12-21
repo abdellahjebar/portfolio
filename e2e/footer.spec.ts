@@ -1,0 +1,157 @@
+// The curtain footer of decision 0017 and the scrollbar beside it (0018).
+import { expect, test, type Page } from '@playwright/test';
+
+const flat = {
+  light: { background: 'rgb(0, 47, 167)', text: 'rgb(244, 241, 232)' },
+  dark: { background: 'rgb(150, 183, 248)', text: 'rgb(21, 20, 16)' },
+};
+
+const footer = (page: Page) => page.locator('footer');
+const bigName = (page: Page) => page.locator('footer p[aria-hidden="true"]');
+
+async function toBottom(page: Page) {
+  await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+  await expect
+    .poll(() => page.evaluate(() => innerHeight + scrollY - document.documentElement.scrollHeight))
+    .toBeGreaterThanOrEqual(-1);
+}
+
+/** What the reader sees at a point of the screen: the page above, or the footer behind it. */
+function seenAt(page: Page, y: number) {
+  return page.evaluate(
+    (y) => (document.elementFromPoint(20, y)?.closest('main, footer')?.tagName ?? '').toLowerCase(),
+    y,
+  );
+}
+
+for (const scheme of ['light', 'dark'] as const) {
+  test(`is the flat of the ${scheme} theme, with the selection inverted`, async ({
+    page,
+    browserName,
+  }) => {
+    await page.emulateMedia({ colorScheme: scheme });
+    await page.goto('/en/');
+    await expect(footer(page)).toHaveCSS('background-color', flat[scheme].background);
+    await expect(footer(page)).toHaveCSS('color', flat[scheme].text);
+    if (browserName !== 'chromium') return; // Only Chromium reports the styles of ::selection.
+    const selection = await page
+      .locator('footer nav a')
+      .first()
+      .evaluate((link) => {
+        const style = getComputedStyle(link, '::selection');
+        return { background: style.backgroundColor, text: style.color };
+      });
+    expect(selection).toEqual({ background: flat[scheme].text, text: flat[scheme].background });
+  });
+}
+
+test('waits behind the page and is uncovered at the end', async ({ page }) => {
+  await page.goto('/fr/projets/');
+  const { height } = page.viewportSize() ?? { height: 0 };
+  await expect(page.locator('main')).toHaveCSS('z-index', '1');
+  expect(await seenAt(page, height - 10)).toBe('main');
+  await toBottom(page);
+  expect(await seenAt(page, height - 10)).toBe('footer');
+  const top = await footer(page).evaluate((element) => element.getBoundingClientRect().top);
+  expect(top).toBeGreaterThan(0);
+});
+
+test('links the pages, the site pages and GitHub, each 44 px high', async ({ page }) => {
+  await page.goto('/fr/a-propos/');
+  const links = footer(page).locator('a');
+  await expect(links).toHaveText([
+    'Projets',
+    'Écrits',
+    'Pratiques',
+    'À propos',
+    'Colophon',
+    'Contact',
+    /GitHub/,
+  ]);
+  await expect(footer(page).locator('a[aria-current="page"]')).toHaveText('À propos');
+  await expect(footer(page).getByRole('navigation', { name: 'Le site' })).toBeVisible();
+  for (const height of await links.evaluateAll((all) =>
+    all.map((link) => link.getBoundingClientRect().height),
+  ))
+    expect(height).toBeGreaterThanOrEqual(44);
+  await toBottom(page);
+  await footer(page).getByRole('link', { name: 'Colophon' }).click();
+  await page.waitForURL('**/fr/colophon/');
+  await expect(page.locator('h1')).toHaveText('Colophon');
+});
+
+test('shows a link that receives keyboard focus, instead of leaving it behind the page', async ({
+  page,
+}) => {
+  await page.goto('/fr/projets/');
+  const link = footer(page).getByRole('link', { name: 'Contact' });
+  await link.focus();
+  await expect
+    .poll(() =>
+      link.evaluate((element) => {
+        const box = element.getBoundingClientRect();
+        const middle = document.elementFromPoint(box.left + 4, box.top + box.height / 2);
+        return box.bottom <= innerHeight && middle !== null && element.contains(middle);
+      }),
+    )
+    .toBe(true);
+});
+
+test.describe('the name', () => {
+  test.skip(({ isMobile }) => isMobile, 'Screen sizes are set in the test.');
+
+  for (const [width, height] of [
+    [320, 700],
+    [768, 1024],
+    [1280, 800],
+    [1920, 1080],
+  ] as const) {
+    test(`fills the columns at ${width} × ${height}, at most a third of the height`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height });
+      await page.goto('/en/');
+      await page.evaluate(() => document.fonts.ready);
+      const fit = await bigName(page).evaluate((name) => {
+        const row = name.parentElement as HTMLElement;
+        const style = getComputedStyle(row);
+        const columns =
+          row.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+        const range = document.createRange();
+        range.selectNodeContents(name);
+        return {
+          ratio: range.getBoundingClientRect().width / columns,
+          size: parseFloat(getComputedStyle(name).fontSize),
+        };
+      });
+      expect(fit.ratio).toBeGreaterThan(0.95);
+      expect(fit.ratio).toBeLessThanOrEqual(1.01);
+      expect(fit.size).toBeLessThanOrEqual(height * 0.32 + 0.5);
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      );
+      expect(overflow).toBeLessThanOrEqual(0);
+    });
+  }
+
+  test('is hidden from screen readers', async ({ page }) => {
+    await page.goto('/en/');
+    await expect(bigName(page)).toHaveAttribute('aria-hidden', 'true');
+  });
+});
+
+test.describe('released', () => {
+  test.skip(({ isMobile }) => isMobile, 'Screen sizes are set in the test.');
+
+  test('on a short screen', async ({ page }) => {
+    await page.setViewportSize({ width: 844, height: 390 });
+    await page.goto('/en/');
+    await expect(footer(page)).toHaveCSS('position', 'static');
+  });
+
+  test('in print', async ({ page }) => {
+    await page.goto('/en/');
+    await page.emulateMedia({ media: 'print' });
+    await expect(footer(page)).toHaveCSS('position', 'static');
+  });
+});
