@@ -1,6 +1,6 @@
 # 0019. Browser tests: Playwright Test on the built site, in three engines
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-21
 - Category: technical
 - Revisit when: the suite takes more than a few minutes in CI, components need tests in a real browser on their own (then Vitest's browser mode, which runs on Playwright), the site gains screenshots worth comparing, or Playwright stops supporting one of the three engines
