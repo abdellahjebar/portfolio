@@ -1,6 +1,6 @@
 # 0020. Default language and addresses: English at `/`, page addresses in each language
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-21
 - Category: technical
 - Revisit when: the host can redirect on the server, a third language is added, or many French readers arrive through `/` and leave
