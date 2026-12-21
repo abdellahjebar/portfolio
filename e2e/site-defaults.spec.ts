@@ -65,6 +65,7 @@ test('reserves the scrollbar space, so the content does not move on a long page'
 }) => {
   await open(page);
   await expect(page.locator('html')).toHaveCSS('scrollbar-gutter', 'stable');
+  await expect(page.locator('html')).toHaveCSS('overflow-y', 'scroll');
   const rightEdge = () =>
     page.locator('main').evaluate((main) => main.getBoundingClientRect().right);
   const short = await rightEdge();
