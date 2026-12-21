@@ -55,6 +55,7 @@ Node 22 or later (CI uses the version in `.nvmrc`) and npm.
 | `npm run lint` | ESLint with the Next.js, React, Hooks and accessibility rules |
 | `npm run format` | Checks formatting (`npm run format:write` fixes it) |
 | `npm test` | Unit tests (Vitest) |
+| `npm run test:browser` | Browser tests on the built site (Playwright): run `npm run build` first; once, `npx playwright install chromium firefox webkit` |
 | `npm run build` | Static export to `out/` |
 | `npm run check:size` | Fails if a page of `out/` can load more than 200 KB of JavaScript (gzip), lazily loaded chunks included, or if a JavaScript file is reached by no page; warns above 170 KB |
 
