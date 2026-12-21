@@ -46,7 +46,10 @@ test.describe('at every width', () => {
         const [name, ...rest] = links;
         const menu = rest.slice(0, 4);
         const language = rest.slice(4);
-        if (width < 640) {
+        // Some engines leave the scrollbar out of the width a media query reads, so at
+        // exactly 640 px the page itself says which layout applies.
+        const wide = await page.evaluate(() => matchMedia('(width >= 40rem)').matches);
+        if (!wide) {
           // Two rows: the name and the language, then the menu.
           for (const code of language)
             expect(Math.abs(code.middle - (name?.middle ?? 0))).toBeLessThan(1);
@@ -126,7 +129,7 @@ test.describe('position', () => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto('/en/about/');
     await makeLong(page);
-    await page.mouse.wheel(0, 1500);
+    await page.evaluate(() => scrollTo(0, 1500));
     await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(0);
     expect(
       await page.locator('header').evaluate((header) => header.getBoundingClientRect().top),
@@ -138,7 +141,7 @@ test.describe('position', () => {
     await page.setViewportSize({ width: 844, height: 390 });
     await page.goto('/en/about/');
     await makeLong(page);
-    await page.mouse.wheel(0, 600);
+    await page.evaluate(() => scrollTo(0, 600));
     await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(100);
     expect(
       await page.locator('header').evaluate((header) => header.getBoundingClientRect().top),
