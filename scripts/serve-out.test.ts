@@ -21,6 +21,9 @@ beforeAll(() => {
   writeFileSync(join(root, 'fr', 'index.html'), '<p>fr</p>');
   writeFileSync(join(root, 'site.css'), 'p{}');
   writeFileSync(join(outside, 'serve-out-secret.txt'), 'secret');
+  // A prefetch segment as a build on Windows writes it (Next.js issue #85374).
+  mkdirSync(join(root, 'fr', '__next.$d$lang', '$d$page'), { recursive: true });
+  writeFileSync(join(root, 'fr', '__next.$d$lang', '$d$page', '__PAGE__.txt'), 'segment');
 });
 
 afterAll(() => {
@@ -44,6 +47,19 @@ describe('resolveRequest', () => {
     expect(resolveRequest(root, '/site.css?v=1')).toEqual({
       kind: 'file',
       path: join(root, 'site.css'),
+    });
+  });
+
+  it('finds a prefetch segment written in nested folders under its flat name', () => {
+    expect(resolveRequest(root, '/fr/__next.$d$lang.$d$page.__PAGE__.txt?_rsc=1')).toEqual({
+      kind: 'file',
+      path: join(root, 'fr', '__next.$d$lang', '$d$page', '__PAGE__.txt'),
+    });
+    expect(resolveRequest(root, '/fr/__next.$d$lang.nope.__PAGE__.txt')).toEqual({
+      kind: 'not-found',
+    });
+    expect(resolveRequest(root, '/fr/__next.$d$lang...__PAGE__.txt')).toEqual({
+      kind: 'not-found',
     });
   });
 

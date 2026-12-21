@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { getDictionary } from '@/content/dictionaries';
 import { fontVariables } from '@/lib/fonts';
 import { isLocale, locales } from '@/lib/i18n';
+import { SiteFooter } from '@/sections/site-footer/site-footer';
 import { SiteHeader } from '@/sections/site-header/site-header';
 import '../globals.css';
 
@@ -35,6 +36,7 @@ export default async function LanguageLayout({ children, params }: LayoutProps<'
       <body>
         <SiteHeader locale={lang} />
         {children}
+        <SiteFooter locale={lang} />
       </body>
     </html>
   );
