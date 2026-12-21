@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: PageProps<'/[lang]/[page]'>):
 export default async function Page({ params }: PageProps<'/[lang]/[page]'>) {
   const { locale, key, texts } = await resolve(params);
   return (
-    <main>
+    <main id="content">
       <Alternates locale={locale} page={key} />
       <h1>{texts.pages[key].title}</h1>
       <p>{texts.placeholder}</p>
