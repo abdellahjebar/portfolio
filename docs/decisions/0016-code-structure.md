@@ -1,6 +1,6 @@
 # 0016. Code structure: five layers under `src/`, imports checked by lint
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-21
 - Category: technical
 - Revisit when: the site gains business logic (accounts, forms that keep state, payments), a second application shares its code, or the layer check makes lint noticeably slow
