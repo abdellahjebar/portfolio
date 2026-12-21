@@ -94,7 +94,7 @@ The shared constraints of [#10](https://github.com/abdellahjebar/portfolio/issue
 
 ### Screen height and orientation
 
-- **The header is not sticky.** If a sticky element is added later, it is released below 30 rem of height (WCAG technique C34), and `scroll-padding-top` keeps the focused element visible (WCAG 2.4.11).
+- **The header is not sticky.** If a sticky element is added later, it is released below 30 rem of height (WCAG technique C34), and `scroll-padding-top` keeps the focused element visible (WCAG 2.4.11). [0017](0017-navigation.md) makes the header sticky under these conditions.
 - **Full-height areas use `svh`**, the height with the browser toolbars shown, so they do not jump while scrolling. `dvh` only for an element that must follow the toolbars; `vh` never.
 - **Orientation is never locked** (WCAG 1.3.4).
 
