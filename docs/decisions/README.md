@@ -18,4 +18,4 @@ Each significant choice is recorded once: the context, the options compared, the
 | [0012](0012-framework-and-rendering.md) | Framework and rendering: Next.js 16 as a static export | technical | Accepted |
 | [0013](0013-languages-and-urls.md) | Languages and URLs: `/fr/` and `/en/`, the browser's language at `/` | technical | Accepted |
 | [0014](0014-motion.md) | Motion: quiet when frequent, calm when rare | design | Accepted |
-| [0015](0015-design-tokens-and-fonts.md) | Design tokens and fonts: CSS tokens only, fonts fetched and checked at build | technical | Proposed |
+| [0015](0015-design-tokens-and-fonts.md) | Design tokens and fonts: CSS tokens only, fonts fetched and checked at build | technical | Accepted |

@@ -1,6 +1,6 @@
 # 0015. Design tokens and fonts: CSS tokens only, fonts fetched and checked at build
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-21
 - Category: technical
 - Revisit when: a second consumer needs the tokens (a design tool, an app, an email template), ITF changes its licence or stops the download, or the build host cannot reach Fontshare
