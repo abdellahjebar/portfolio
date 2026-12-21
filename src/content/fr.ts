@@ -4,6 +4,8 @@ export const fr = {
     name: 'Abdellah Jebar',
     description: "Portfolio et carnet d'ingénierie.",
   },
+  // Header (0017): the skip link and the name of the menu for screen readers.
+  nav: { skip: 'Aller au contenu', label: 'Navigation principale' },
   // Page names (0017); descriptions and body are placeholders until the content is decided.
   pages: {
     projects: { title: 'Projets', description: 'Lorem ipsum dolor sit amet.' },
