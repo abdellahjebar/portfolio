@@ -1,0 +1,40 @@
+/* Base styles: what every page inherits from the tokens, before any component. */
+@layer base {
+  :root {
+    color-scheme: light dark;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-text);
+    font-weight: var(--font-weight-reading);
+    font-size: var(--text-step-0);
+    line-height: var(--text-step-0--line-height);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Geist Mono is scaled to the lower case of Satoshi (0001). */
+  code,
+  kbd,
+  samp,
+  pre,
+  .font-mono {
+    font-family: var(--font-mono);
+    font-size-adjust: 0.484;
+    font-weight: var(--font-weight-data);
+  }
+
+  /* Keyboard focus is always visible: 2 px of ink, 3 px away (0011). */
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+
+  /* Reduced motion keeps the crossfade of view transitions and removes the movement (0014). */
+  @media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(*) {
+      animation: none;
+    }
+  }
+}
