@@ -19,6 +19,13 @@
      rule is written out in each theme: the CSS compiler turns a color-mix of a variable into a fixed colour. */
   --color-rule: var(--color-ink);
   --color-rule-soft: #1b1a174d; /* the ink at 30 % */
+  /* The flat (0017, 0018): the curtain footer and the selection. Klein with paper text here; the dark values
+     differ from the true Klein of small fills (0006). */
+  --color-flat: #002fa7;
+  --color-on-flat: #f4f1e8;
+  /* Scrollbar thumb (0018): the ink at 50 % over the paper, 75 % on hover, written out in each theme. */
+  --color-thumb: #888680;
+  --color-thumb-hover: #51504b;
 
   /* Families (0001, 0004): text, data, voice. */
   --font-text: var(--font-satoshi), system-ui, sans-serif;
@@ -113,6 +120,10 @@
       --color-muted: #b1aea6;
       --color-accent: #96b7f8;
       --color-rule-soft: #e0ded74d;
+      --color-flat: #96b7f8;
+      --color-on-flat: #151410;
+      --color-thumb: #7b7974;
+      --color-thumb-hover: #adaca5;
       /* Light text on dark looks bolder: every weight about 30 units lighter. */
       --font-weight-reading: 320;
       --font-weight-title: 470;
