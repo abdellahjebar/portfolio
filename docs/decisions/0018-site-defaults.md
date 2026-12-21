@@ -1,6 +1,6 @@
 # 0018. Site defaults: no bounce, Klein selection, a drawn scrollbar, a steady layout
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-21
 - Category: design
 - Revisit when: Chrome repaints a styled scrollbar when a CSS variable changes (the rebuild trick is no longer needed), Firefox can draw a scrollbar with sharp corners, the scroll script shows up in interaction measurements, or readers ask for the touchpad swipe back
