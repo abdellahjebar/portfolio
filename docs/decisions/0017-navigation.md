@@ -115,7 +115,7 @@ What the test showed:
 - **A curtain footer, in CSS only.** `main` sits above, opaque, at least the screen's height (`min-height: 100svh`). The footer waits behind it at the bottom (`position: sticky; bottom: 0`), and the page slides up to uncover it. The movement follows the scroll exactly: nothing is animated, nothing to reduce.
 - **Klein blue flat with paper text**, the light blue with dark text in the dark theme ([0006](0006-dark-theme.md)). Contrast 9.5:1 and 9.2:1; the smaller lines, at 72 % opacity, keep at least 4.6:1.
 - **Content:** a line naming the person, the fonts and the year; **Pages** (the four menu entries); **Le site** (Colophon, Contact, GitHub); the name set large across the grid width, cut by the bottom edge, hidden from screen readers since the name is already in the header.
-- **The name's size follows the grid width** (`min(21.8cqi, 32svh)`): it fills the columns at every width and never takes more than a third of the screen's height.
+- **The name's size follows the grid width** (`min(16.1cqi, 32svh)`): it fills the columns at every width and never takes more than a third of the screen's height. The factor depends on the name: 21.8 was measured on the test page's shorter name; "Abdellah Jebar" in Satoshi is 6.2 times its font size wide, so 16.1 fills the columns, as the browser tests check.
 - **Released below 30 rem of height and when printing**: it becomes an ordinary footer.
 - No language switch in the footer (L3).
 
