@@ -2,6 +2,7 @@
 
 - Status: Accepted
 - Date: 2026-12-21
+- Amended: 2026-12-21 ([#48](https://github.com/abdellahjebar/portfolio/issues/48)), states that it replaces the build-safety consequence of [0001](0001-typography.md)
 - Category: technical
 - Revisit when: a second consumer needs the tokens (a design tool, an app, an email template), ITF changes its licence or stops the download, or the build host cannot reach Fontshare
 
@@ -81,6 +82,7 @@ Fonts:
 
 ## Consequences
 
+- **Replaces the build-safety consequence of [0001](0001-typography.md)**, which kept the build going with a fallback font when the ITF files were missing. The build now stops instead: a missing or changed font is caught before deployment, never shipped as a fallback by mistake.
 - No Tailwind class can contradict the records on colour, corners, shadows or spaces; a new value means changing the tokens file and its record.
 - Tokens keep the names of the records, so the tests read the CSS and compare it with the tables of the records directly.
 - The site sends no request to Fontshare or any other font service.

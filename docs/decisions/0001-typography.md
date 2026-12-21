@@ -1,6 +1,6 @@
 # 0001. Typography: Geist Mono, Satoshi and Zodiak
 
-- Status: Accepted, amended by [0004](0004-typography-roles.md) (title role)
+- Status: Accepted, amended by [0004](0004-typography-roles.md) (title role) and [0015](0015-design-tokens-and-fonts.md) (build without the ITF fonts)
 - Date: 2026-12-19
 - Category: design
 - Revisit when: the page structure (grid, spacing and type scale) is decided, or a font fails a real-page test
@@ -52,7 +52,7 @@ Calibration that follows from these measurements:
 ## Consequences
 
 - **Licence:** the ITF licence allows serving Satoshi and Zodiak from the site, but not publishing their files in a public repository, subsetting them or converting them. A script will download them from the official source at build time and check their checksums. A CI check will fail if one of these files is ever committed.
-- **Build safety:** the build must not break when the ITF files are missing. A fallback font is used instead.
+- **Build safety:** the build must not break when the ITF files are missing. A fallback font is used instead. *Replaced by [0015](0015-design-tokens-and-fonts.md): the build stops when a font is missing or has changed, so the site never ships with a fallback font by mistake.*
 - **Restraint:** a third typeface is a cost. Zodiak is limited to announcements and quotes.
 
 ## Sources
