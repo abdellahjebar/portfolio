@@ -21,3 +21,4 @@ Each significant choice is recorded once: the context, the options compared, the
 | [0015](0015-design-tokens-and-fonts.md) | Design tokens and fonts: CSS tokens only, fonts fetched and checked at build | technical | Accepted |
 | [0016](0016-code-structure.md) | Code structure: five layers under `src/`, imports checked by lint | technical | Accepted |
 | [0017](0017-navigation.md) | Navigation: a fixed one-line header, a curtain footer, FR / EN at the top | design | Accepted |
+| [0018](0018-site-defaults.md) | Site defaults: no bounce, Klein selection, a drawn scrollbar, a steady layout | design | Proposed |
