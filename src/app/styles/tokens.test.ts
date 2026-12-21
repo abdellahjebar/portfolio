@@ -1,6 +1,7 @@
 // @vitest-environment node
 // Checks the design tokens against the accepted records, and that Tailwind generates nothing beside them.
 import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { compile } from 'tailwindcss';
@@ -160,7 +161,8 @@ describe('motion (0014)', () => {
 });
 
 describe('Tailwind classes (0015)', () => {
-  const tailwind = resolve(here, '../../node_modules/tailwindcss');
+  // Found the way Node finds any package, so the test does not depend on where this file sits.
+  const tailwind = dirname(createRequire(import.meta.url).resolve('tailwindcss/package.json'));
   const compiled = compile(`@import 'tailwindcss';\n${css}`, {
     base: here,
     loadStylesheet: async (id, base) => {

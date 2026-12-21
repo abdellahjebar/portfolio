@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation';
-import { getDictionary } from '@/lib/dictionaries';
+import { getDictionary } from '@/content/dictionaries';
 import { isLocale } from '@/lib/i18n';
 
 // Placeholder home page: the real content comes with the page decisions.

@@ -1,7 +1,7 @@
 import { en } from '@/content/en';
 import { fr } from '@/content/fr';
 import { getDictionary } from './dictionaries';
-import { isLocale, locales } from './i18n';
+import { isLocale, locales } from '@/lib/i18n';
 
 function keys(value: unknown, prefix = ''): string[] {
   if (typeof value !== 'object' || value === null) return [prefix];
