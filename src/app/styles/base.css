@@ -92,6 +92,25 @@
     background-color: var(--color-thumb-hover);
   }
 
+  /* Beside the curtain footer (0017), the track takes the flat and the thumb the flat's text colour. The scrollbar
+     component writes how much footer shows (--reveal) and how much thumb lies beside it (--thumb-on); without
+     them, both are 0 and nothing changes. */
+  html::-webkit-scrollbar-track {
+    background-image: linear-gradient(
+      to top,
+      var(--color-flat) var(--reveal, 0px),
+      transparent var(--reveal, 0px)
+    );
+  }
+
+  html::-webkit-scrollbar-thumb {
+    background-image: linear-gradient(
+      to top,
+      var(--color-on-flat) var(--thumb-on, 0px),
+      transparent var(--thumb-on, 0px)
+    );
+  }
+
   html::-webkit-scrollbar-button {
     display: none;
     width: 0;
