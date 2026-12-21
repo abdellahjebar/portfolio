@@ -10,6 +10,13 @@ export default defineConfig({
     globals: true,
     setupFiles: ['./vitest.setup.ts'],
     include: ['**/*.test.{ts,tsx}'],
-    exclude: ['node_modules/**', '.next/**', 'out/**', 'research_notes/**'],
+    exclude: [
+      'node_modules/**',
+      '.next/**',
+      'out/**',
+      'research_notes/**',
+      'playwright-report/**',
+      'test-results/**',
+    ],
   },
 });
