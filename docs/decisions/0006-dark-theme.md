@@ -2,6 +2,7 @@
 
 - Status: Accepted (provisional)
 - Date: 2026-12-20
+- Amended: 2026-12-21 ([#48](https://github.com/abdellahjebar/portfolio/issues/48)), dark weights restated from the light weights of [0001](0001-typography.md)
 - Category: design
 - Revisit when: the page structure is decided, when real pages with screenshots exist, or if readers ask for a manual switch
 
@@ -55,7 +56,7 @@ Rules that come with it:
 - **No pure black, no pure white.** Light text on pure black glows and blurs at the edges (halation).
 - **Ink under the dark-theme ceiling.** In a dark theme the pupil widens, and the APCA team is testing Lc −85 to −90 as a maximum for text. The ink sits at Lc −86.
 - **Klein in two forms.** Saturated blue text on a dark background is harder to focus on and lowers acuity in small studies, so links and accents in text use a lightened, less saturated Klein. Where Klein is a fill, such as a label, the true Klein stays in both themes, with light text on it.
-- **Lighter weights in the dark theme.** Light text on dark looks bolder (the irradiation illusion). The variable fonts are set about 30 units lighter: reading text 370 instead of 400, titles and data 470 instead of 500. The values are tuned by eye and stay provisional.
+- **Lighter weights in the dark theme.** Light text on dark looks bolder (the irradiation illusion). The variable fonts are set about 30 units lighter: reading text 320 instead of 350 ([0001](0001-typography.md)), titles 470 instead of 500, Geist Mono and Zodiak 370 instead of 400. The values are tuned by eye and stay provisional.
 - **Hierarchy by lightness.** A raised surface is slightly lighter than the background. There are no shadows, as in the light theme.
 - **Rules follow the ink**, so their two strengths carry over unchanged.
 
