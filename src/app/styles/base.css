@@ -4,7 +4,18 @@
     color-scheme: light dark;
   }
 
+  /* Site defaults (0018): the page stops at its edges, keeps the scrollbar's space, and neither flashes on tap
+     nor enlarges its text when a phone is turned. */
+  html {
+    overscroll-behavior: none;
+    scrollbar-gutter: stable;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+
   body {
+    overscroll-behavior: none;
     background-color: var(--color-paper);
     color: var(--color-ink);
     font-family: var(--font-text);
@@ -23,6 +34,69 @@
     font-family: var(--font-mono);
     font-size-adjust: 0.484;
     font-weight: var(--font-weight-data);
+  }
+
+  /* Selection, and the text a link highlights, in the colours of the flat (0018). */
+  ::selection,
+  ::target-text {
+    background-color: var(--color-flat);
+    color: var(--color-on-flat);
+  }
+
+  /* Line breaks (0018): even lines for headings, no lone last word in running text. */
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p,
+  li,
+  blockquote {
+    text-wrap: pretty;
+  }
+
+  /* Scrollbar (0018): drawn in Chrome, Edge and Safari, 12 px, sharp, no arrows, an 8 px thumb inside a 2 px
+     transparent border. Chrome ignores the drawn scrollbar as soon as scrollbar-color is set, so the standard
+     colours go to Firefox alone. */
+  @supports not selector(::-webkit-scrollbar) {
+    html {
+      scrollbar-color: var(--color-thumb) var(--color-paper);
+    }
+  }
+
+  html::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+    background-color: var(--color-paper);
+  }
+
+  html::-webkit-scrollbar-track {
+    background-color: var(--color-paper);
+    box-shadow: inset 1px 0 0 var(--color-rule);
+  }
+
+  html::-webkit-scrollbar-thumb {
+    min-height: 48px;
+    border: 2px solid transparent;
+    border-radius: 0;
+    background-color: var(--color-thumb);
+    background-clip: padding-box;
+  }
+
+  html::-webkit-scrollbar-thumb:hover,
+  html::-webkit-scrollbar-thumb:active {
+    background-color: var(--color-thumb-hover);
+  }
+
+  html::-webkit-scrollbar-button {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+
+  html::-webkit-scrollbar-corner {
+    background-color: var(--color-paper);
   }
 
   /* Keyboard focus is always visible: 2 px of ink, 3 px away (0011). */

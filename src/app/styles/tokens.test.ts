@@ -54,6 +54,31 @@ describe('colour (0002, 0006)', () => {
     expect(contrast(light('on-accent'), light('accent-fill'))).toBeCloseTo(9.46, 2);
   });
 
+  it('gives the flat readable text in both themes (0017, 0018)', () => {
+    expect(contrast(light('on-flat'), light('flat'))).toBeCloseTo(9.46, 2);
+    expect(contrast(night('on-flat'), night('flat'))).toBeCloseTo(9.15, 2);
+  });
+
+  it('draws the scrollbar thumb from the ink, at least 3:1 against the paper (0018)', () => {
+    const mix = (ink: string, paper: string, share: number) =>
+      `#${[1, 3, 5]
+        .map((start) => {
+          const [a, b] = [ink, paper].map((hex) => parseInt(hex.slice(start, start + 2), 16)) as [
+            number,
+            number,
+          ];
+          return Math.round(a * share + b * (1 - share))
+            .toString(16)
+            .padStart(2, '0');
+        })
+        .join('')}`;
+    for (const theme of [light, night]) {
+      expect(theme('thumb')).toBe(mix(theme('ink'), theme('paper'), 0.5));
+      expect(theme('thumb-hover')).toBe(mix(theme('ink'), theme('paper'), 0.75));
+      expect(contrast(theme('thumb'), theme('paper'))).toBeGreaterThanOrEqual(3);
+    }
+  });
+
   it('uses no pure black or pure white', () => {
     expect(css).not.toMatch(/#(000000|ffffff|000|fff)\b/i);
   });
