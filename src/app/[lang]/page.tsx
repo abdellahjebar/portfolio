@@ -9,7 +9,7 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
   if (!isLocale(lang)) notFound();
   const { site } = getDictionary(lang);
   return (
-    <main>
+    <main id="content">
       <Alternates locale={lang} />
       <h1>{site.name}</h1>
     </main>

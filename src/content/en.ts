@@ -6,6 +6,7 @@ export const en: Dictionary = {
     name: 'Abdellah Jebar',
     description: 'Portfolio and engineering notebook.',
   },
+  nav: { skip: 'Skip to content', label: 'Main navigation' },
   pages: {
     projects: { title: 'Projects', description: 'Lorem ipsum dolor sit amet.' },
     writing: { title: 'Writing', description: 'Lorem ipsum dolor sit amet.' },

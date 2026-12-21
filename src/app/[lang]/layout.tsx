@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { getDictionary } from '@/content/dictionaries';
 import { fontVariables } from '@/lib/fonts';
 import { isLocale, locales } from '@/lib/i18n';
+import { SiteHeader } from '@/sections/site-header/site-header';
 import '../globals.css';
 
 // Only the languages listed in src/lib/i18n.ts exist: any other segment is not built.
@@ -31,7 +32,10 @@ export default async function LanguageLayout({ children, params }: LayoutProps<'
   if (!isLocale(lang)) notFound();
   return (
     <html lang={lang} className={fontVariables}>
-      <body>{children}</body>
+      <body>
+        <SiteHeader locale={lang} />
+        {children}
+      </body>
     </html>
   );
 }

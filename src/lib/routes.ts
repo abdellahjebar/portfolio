@@ -1,6 +1,6 @@
 // Addresses of the pages (decision 0020): each page has its own segment in each language. The navigation, the
 // language switch, hreflang and the list of pages to build all come from this table.
-import { locales, type Locale } from '@/lib/i18n';
+import { isLocale, locales, type Locale } from '@/lib/i18n';
 
 export const pages = {
   projects: { en: 'projects', fr: 'projets' },
@@ -26,6 +26,18 @@ export function pathFor(locale: Locale, page?: PageKey): string {
 /** The page a segment names in a language, if any. */
 export function pageFor(locale: Locale, segment: string): PageKey | undefined {
   return pageKeys.find((key) => pages[key][locale] === segment);
+}
+
+/**
+ * The language and page an address points to, from the address alone, so a client component can find them on any
+ * page. The final slash is optional. Unknown addresses give undefined.
+ */
+export function locate(pathname: string): { locale: Locale; page?: PageKey } | undefined {
+  const [first, second, ...rest] = pathname.split('/').filter(Boolean);
+  if (!first || !isLocale(first) || rest.length > 0) return undefined;
+  if (!second) return { locale: first };
+  const page = pageFor(first, second);
+  return page ? { locale: first, page } : undefined;
 }
 
 /** The address of the same page in every language, for hreflang and the language switch. */

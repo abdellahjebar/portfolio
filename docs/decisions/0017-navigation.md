@@ -91,7 +91,7 @@ What the test showed:
 ### Header
 
 - **One line on every page:** the name (link to the home page), the menu **Projets, Écrits, Pratiques, À propos**, and **FR / EN**. Four entries, under the limit of five of 0011.
-- **Set on the grid** of [0010](0010-grid-layout.md): the name at the start, the menu from the middle column (7 of 12, 5 of 8), the language at the end. Under 40 rem, two rows: the name and the language, then the menu; it wraps, it never overflows.
+- **Set on the grid** of [0010](0010-grid-layout.md): the name at the start, the menu from the middle column on 12 columns (column 7) and from the content line of [0010](0010-grid-layout.md) on 8 (column 3: from column 5, three columns were too narrow for the four entries on one row, as the browser tests showed), the language at the end. Under 40 rem, two rows: the name and the language, then the menu; it wraps, it never overflows.
 - **Geist Mono in small capitals**, the `data` role of [0001](0001-typography.md). The current page is underlined and marked `aria-current="page"`. Klein blue is not used here: the accent stays rare.
 - **A 1 px rule** under the header, on the grid columns, not across the page margins.
 - **Targets of 44 px** for every link, by finger and by mouse ([0011](0011-responsive-and-input.md)). The header is one row of 44 px targets above its rule, two rows under 40 rem.

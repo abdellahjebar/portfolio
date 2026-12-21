@@ -1,0 +1,189 @@
+/*
+ * Header (decision 0017). One row of 44 px targets above a 1 px rule, on the page grid (0010): the name at the
+ * start, the menu from the middle column, the language at the end. Under 40 rem, two rows: the name and the
+ * language, then the menu. Geist Mono in capitals, the data role of 0001.
+ */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background-color: var(--color-paper);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  column-gap: var(--gutter);
+  align-items: center;
+  max-width: calc(var(--container-content) + 2 * var(--margin));
+  margin-inline: auto;
+  padding-left: max(var(--margin), env(safe-area-inset-left));
+  padding-right: max(var(--margin), env(safe-area-inset-right));
+}
+
+/* The rule runs on the columns, not across the page margins. */
+.row::after {
+  content: '';
+  grid-column: 1 / -1;
+  grid-row: 3;
+  height: 1px;
+  background-color: var(--color-rule);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--color-ink);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  font-size-adjust: 0.484;
+  font-weight: var(--font-weight-data);
+  line-height: var(--text-label--line-height);
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+/* The page being read is underlined in the menu and the language switch; Klein stays rare (0017). */
+.menu .link[aria-current='page'],
+.language .link[aria-current='true'] {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+
+.name {
+  grid-column: 1 / 3;
+  grid-row: 1;
+  justify-self: start;
+}
+
+.menu {
+  grid-column: 1 / -1;
+  grid-row: 2;
+}
+
+.menu ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--spacing-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu li {
+  display: flex;
+}
+
+.language {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  grid-column: 3 / -1;
+  grid-row: 1;
+  justify-self: end;
+  white-space: nowrap;
+}
+
+/* The two codes are short: each keeps at least 24 px of width (WCAG 2.5.8). */
+.language .link {
+  justify-content: center;
+  min-width: var(--spacing-6);
+}
+
+.separator {
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  font-size-adjust: 0.484;
+}
+
+/* On 8 columns the menu starts at column 3, the content line of 0010: from column 5, three columns are too
+   narrow for the four entries on one row. */
+@media (width >= 40rem) {
+  .name {
+    grid-column: 1 / 3;
+  }
+
+  .menu {
+    grid-column: 3 / 8;
+    grid-row: 1;
+  }
+
+  .menu ul {
+    column-gap: var(--spacing-6);
+  }
+
+  .language {
+    grid-column: 8 / -1;
+  }
+
+  .row::after {
+    grid-row: 2;
+  }
+}
+
+@media (width >= 80rem) {
+  .name {
+    grid-column: 1 / 7;
+  }
+
+  .menu {
+    grid-column: 7 / 12;
+  }
+
+  .language {
+    grid-column: 12 / -1;
+  }
+}
+
+/* Released on short screens (0011, WCAG technique C34) and in print. */
+@media (height < 30rem), print {
+  .header {
+    position: static;
+  }
+}
+
+/* An anchor or a focused element is never hidden under the fixed header (WCAG 2.4.11). */
+:global(html) {
+  scroll-padding-top: calc(2 * 2.75rem + 1px);
+}
+
+@media (width >= 40rem) {
+  :global(html) {
+    scroll-padding-top: calc(2.75rem + 1px);
+  }
+}
+
+@media (height < 30rem) {
+  :global(html) {
+    scroll-padding-top: 0;
+  }
+}
+
+/* Skip link: first in the page, hidden until it receives keyboard focus, 44 px high. */
+.skip {
+  position: absolute;
+  top: var(--spacing-2);
+  left: max(var(--margin), env(safe-area-inset-left));
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-inline: var(--spacing-3);
+  border: 1px solid var(--color-ink);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  font-size-adjust: 0.484;
+  text-transform: uppercase;
+  transform: translateY(-200%);
+}
+
+.skip:focus {
+  transform: none;
+}
