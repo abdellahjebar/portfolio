@@ -45,6 +45,7 @@ Node 22 or later (CI uses the version in `.nvmrc`) and npm.
 | Command | What it does |
 |---|---|
 | `npm ci` | Installs the exact versions of `package-lock.json` |
+| `npm run fonts` | Downloads Satoshi and Zodiak from Fontshare into `fonts/itf/` and checks their SHA-256; `dev` and `build` run it first |
 | `npm run dev` | Starts the development server |
 | `npm run typecheck` | Generates the route types, then checks types |
 | `npm run lint` | ESLint with the Next.js, React, Hooks and accessibility rules |
@@ -54,6 +55,10 @@ Node 22 or later (CI uses the version in `.nvmrc`) and npm.
 | `npm run check:size` | Fails if a page of `out/` can load more than 200 KB of JavaScript (gzip), lazily loaded chunks included, or if a JavaScript file is reached by no page; warns above 170 KB |
 
 Every dependency is pinned to the newest version published more than seven days earlier ([decision 0012](docs/decisions/0012-framework-and-rendering.md)).
+
+**Fonts.** Satoshi and Zodiak are under the ITF Free Font License, which allows serving them from the site but not publishing the files: they are downloaded before each build, never committed, and a CI check fails if one is tracked. Their checksums are in `scripts/fonts.json`; when Fontshare publishes a new version, the build stops until the checksum is updated on purpose ([decision 0015](docs/decisions/0015-design-tokens-and-fonts.md)). Geist Mono comes from the `geist` package.
+
+**Design tokens.** `app/styles/tokens.css` holds every value of the visual identity, named after the decision records, and removes Tailwind's defaults: a colour, size or space that is not a token has no class. `app/styles/tokens.test.ts` checks the tokens against the records.
 
 `package.json` overrides the ESLint version accepted by three plugins of `eslint-config-next` (`eslint-plugin-react`, `eslint-plugin-import`, `eslint-plugin-jsx-a11y`). They still declare ESLint 9 at most, and ESLint 9 reached end of life on 6 August 2026; they were checked to report their rules on ESLint 10. The overrides go once these plugins declare ESLint 10.
 
