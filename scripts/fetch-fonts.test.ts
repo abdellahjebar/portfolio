@@ -52,7 +52,7 @@ const manifest = (checksum = sha256(font)): FontManifest => ({
   fonts: [
     {
       name: 'Font',
-      archive: 'https://example.test/font.zip',
+      archive: 'https://api.fontshare.com/v2/fonts/download/font',
       entry: 'Font_Complete/Fonts/WEB/fonts/Font-Variable.woff2',
       sha256: checksum,
     },
@@ -90,6 +90,14 @@ describe('ensureFonts', () => {
       'does not match',
     );
     expect(existsSync(join(root, 'fonts/itf/Font-Variable.woff2'))).toBe(false);
+  });
+
+  it('downloads only official Fontshare archives', async () => {
+    const download = vi.fn(async () => archive);
+    const elsewhere = manifest();
+    elsewhere.fonts[0]!.archive = 'https://example.test/font.zip';
+    await expect(ensureFonts(elsewhere, root, download)).rejects.toThrow('not an official');
+    expect(download).not.toHaveBeenCalled();
   });
 
   it('does not download a file already present with the right checksum', async () => {

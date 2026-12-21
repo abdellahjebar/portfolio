@@ -3,10 +3,11 @@
 // ignored by git. Each file is taken unchanged from the official archive and must match the SHA-256 listed in
 // scripts/fonts.json, so a new version of a font is a deliberate change of that file.
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { inflateRawSync } from 'node:zlib';
+import fonts from './fonts.json' with { type: 'json' };
 
 export const sha256 = (buffer) => createHash('sha256').update(buffer).digest('hex');
 
@@ -41,10 +42,24 @@ export function readZipEntry(archive, name) {
   throw new Error(`${name} is not in the archive.`);
 }
 
+// Only Fontshare's official archives are downloaded, over HTTPS.
+const OFFICIAL_SOURCE = 'https://api.fontshare.com/v2/fonts/download/';
+
 async function downloadArchive(url) {
   const response = await fetch(url);
   if (!response.ok) throw new Error(`Download of ${url} failed: HTTP ${response.status}.`);
   return Buffer.from(await response.arrayBuffer());
+}
+
+// Checksum of the file already on disk, or null when there is none. Reading it directly, rather than checking
+// that it exists first, leaves no gap in which the file could change between the check and the read.
+function checksumOnDisk(path) {
+  try {
+    return sha256(readFileSync(path));
+  } catch (error) {
+    if (error instanceof Error && 'code' in error && error.code === 'ENOENT') return null;
+    throw error;
+  }
 }
 
 // Writes every font that is missing or different; returns what was done for each one.
@@ -54,9 +69,12 @@ export async function ensureFonts(manifest, root = '.', download = downloadArchi
   const results = [];
   for (const font of manifest.fonts) {
     const target = join(dir, basename(font.entry));
-    if (existsSync(target) && sha256(readFileSync(target)) === font.sha256) {
+    if (checksumOnDisk(target) === font.sha256) {
       results.push({ name: font.name, status: 'present' });
       continue;
+    }
+    if (!font.archive.startsWith(OFFICIAL_SOURCE)) {
+      throw new Error(`${font.archive} is not an official Fontshare archive.`);
     }
     const file = readZipEntry(await download(font.archive), font.entry);
     const actual = sha256(file);
@@ -73,9 +91,8 @@ export async function ensureFonts(manifest, root = '.', download = downloadArchi
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const manifest = JSON.parse(readFileSync(new URL('./fonts.json', import.meta.url), 'utf8'));
   try {
-    for (const { name, status } of await ensureFonts(manifest)) console.log(`${name}: ${status}`);
+    for (const { name, status } of await ensureFonts(fonts)) console.log(`${name}: ${status}`);
   } catch (error) {
     console.error(error instanceof Error ? error.message : error);
     process.exit(1);
