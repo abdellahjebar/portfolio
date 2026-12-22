@@ -162,16 +162,7 @@ test.describe('large text and zoom', () => {
     await page.setViewportSize({ width: 320, height: 640 });
     await page.goto(article);
     await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
-    // The article only: the site footer runs over at this size on every page, a separate issue.
-    const over = await page.evaluate(
-      () =>
-        Array.from(document.querySelectorAll('main *')).filter(
-          (element) =>
-            !element.closest('pre') &&
-            element.getBoundingClientRect().right > document.documentElement.clientWidth + 0.5,
-        ).length,
-    );
-    expect(over).toBe(0);
+    await noPageOverflow(page);
   });
 
   test('zoom at 400 % on a 1280 px screen (320 by 180 CSS px): nothing sideways', async ({
