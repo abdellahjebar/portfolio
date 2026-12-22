@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { getDictionary } from '@/content/dictionaries';
 import { isLocale, type Locale } from '@/lib/i18n';
 import { pageFor, pageKeys, pages } from '@/lib/routes';
+import { Contact } from '@/sections/contact/contact';
 import { PageOpening } from '@/sections/page-opening/page-opening';
 import { Alternates } from '../alternates';
 
@@ -28,14 +29,14 @@ export async function generateMetadata({ params }: PageProps<'/[lang]/[page]'>):
   return { title: texts.pages[key].title, description: texts.pages[key].description };
 }
 
-// Every page opens the same way (0021), with lorem ipsum until its content is decided.
+// Every page opens the same way (0021). Contact has its content; the others keep lorem ipsum until it is decided.
 export default async function Page({ params }: PageProps<'/[lang]/[page]'>) {
   const { locale, key, texts } = await resolve(params);
   return (
     <main id="content">
       <Alternates locale={locale} page={key} />
       <PageOpening title={texts.pages[key].title}>
-        <p>{texts.placeholder}</p>
+        {key === 'contact' ? <Contact locale={locale} /> : <p>{texts.placeholder}</p>}
       </PageOpening>
     </main>
   );

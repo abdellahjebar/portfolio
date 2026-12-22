@@ -17,6 +17,8 @@ export const fr = {
     colophon: { title: 'Colophon', description: 'Lorem ipsum dolor sit amet.' },
     contact: { title: 'Contact', description: 'Lorem ipsum dolor sit amet.' },
   },
+  // Contact (0021): the sentence above the address, a placeholder until it is written.
+  contact: { sentence: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.' },
   placeholder:
     'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
 } as const;
