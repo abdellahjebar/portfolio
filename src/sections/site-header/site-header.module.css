@@ -1,7 +1,8 @@
 /*
- * Header (decision 0017). One row of 44 px targets above a 1 px rule, on the page grid (0010): the name at the
- * start of the columns, the language at their end, the menu in the middle of the space between them. Under 40 rem, two rows: the name and the
- * language, then the menu. Geist Mono in capitals, the data role of 0001.
+ * Header (decisions 0017 and 0022). One row of 56 px, two lines of 28, above a 1 px rule, on the page grid (0010):
+ * 44 px targets centred in it. From 40 rem: the name at the start, the language at the end, the menu in the middle of
+ * the space between them. Under 40 rem: the name from column 1, MENU from column 3, the language ending on column 4.
+ * Geist Mono in capitals, the data role of 0001.
  */
 
 .header {
@@ -11,10 +12,11 @@
   background-color: var(--color-paper);
 }
 
+/* Under 40 rem the row is a wrapping line, so at large text sizes FR / EN goes to a second line instead of running
+   off the screen. The rule is its last item, alone on its own line. */
 .row {
-  display: grid;
-  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
-  column-gap: var(--gutter);
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
   max-width: calc(var(--container-content) + 2 * var(--margin));
   margin-inline: auto;
@@ -25,10 +27,16 @@
 /* The rule runs on the columns, not across the page margins. */
 .row::after {
   content: '';
-  grid-column: 1 / -1;
-  grid-row: 3;
+  flex: 0 0 100%;
   height: 1px;
   background-color: var(--color-rule);
+}
+
+/* Each item fills the 55 px above the rule: the row is 56 px high. */
+.name,
+.summary,
+.language {
+  min-height: calc(3.5rem - 1px);
 }
 
 .link {
@@ -46,29 +54,31 @@
   text-transform: uppercase;
 }
 
-/* The page being read is underlined in the menu and the language switch; Klein stays rare (0017). */
+/* The page being read is underlined in the menu and the language switch; Klein stays rare (0017). MENU is
+   underlined while open (0022). */
 .menu .link[aria-current='page'],
-.language .link[aria-current='true'] {
+.language .link[aria-current='true'],
+.phone[open] .summary {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.3em;
 }
 
+/* Under 40 rem the name reaches column 3, where MENU starts: two columns and two gutters of the four columns. At
+   large text sizes it grows past it and the line wraps. */
 .name {
-  grid-column: 1 / 3;
-  grid-row: 1;
-  justify-self: start;
+  min-width: calc((100% - 3 * var(--gutter)) / 2 + 2 * var(--gutter));
+  max-width: 100%;
 }
 
 .menu {
-  grid-column: 1 / -1;
-  grid-row: 2;
+  display: none;
 }
 
 .menu ul {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 var(--spacing-4);
+  column-gap: var(--spacing-6);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -78,13 +88,24 @@
   display: flex;
 }
 
+.phone {
+  margin-right: var(--spacing-4);
+}
+
+.summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.summary::-webkit-details-marker {
+  display: none;
+}
+
 .language {
   display: flex;
   align-items: center;
   gap: var(--spacing-2);
-  grid-column: 3 / -1;
-  grid-row: 1;
-  justify-self: end;
+  margin-left: auto;
   white-space: nowrap;
 }
 
@@ -101,53 +122,126 @@
   font-size-adjust: 0.484;
 }
 
-/* One row: three tracks, the name, the free space, the language. The menu sits in the middle of the free space,
-   so the space on its two sides is equal at every width. On a column line it leaned toward the name or the
-   language, since the two are not the same width. */
+/* The panel: from the foot of the header to the bottom of the screen, on the paper, flush left on the grid. The
+   script places its top under the header; without a script it starts at 56 px. No animation (0022). */
+.panel {
+  position: fixed;
+  top: 3.5rem;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overscroll-behavior: none;
+  padding: var(--spacing-rhythm-1) max(var(--margin), env(safe-area-inset-right))
+    max(var(--spacing-rhythm-1), env(safe-area-inset-bottom))
+    max(var(--margin), env(safe-area-inset-left));
+  background-color: var(--color-paper);
+}
+
+.pages,
+.foot {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The four pages at the title size of 0021, one per row of 56 px above a soft rule. */
+.pages li {
+  border-bottom: 1px solid var(--color-rule-soft);
+}
+
+/* A block, not a flex box: a one-word title must be able to break at large text sizes. */
+.page {
+  display: block;
+  align-content: center;
+  min-height: calc(3.5rem - 1px);
+  color: var(--color-ink);
+  font-family: var(--font-text);
+  font-size: clamp(2.5rem, 1.5rem + 3.5vw, 4.5rem);
+  font-weight: var(--font-weight-title);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  text-decoration: none;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+.page[aria-current='page'] {
+  color: var(--color-accent);
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--spacing-6);
+  margin-top: auto;
+  padding-top: var(--spacing-rhythm-1);
+}
+
+/* While the menu is open only the menu is there: the page behind does not scroll (html is what scrolls, 0018). */
+@media (width < 40rem) {
+  :global(html):has(.phone[open]) {
+    overflow: hidden;
+  }
+}
+
+/* From 40 rem: three tracks, the name, the free space, the language. The menu sits in the middle of the free space,
+   so the space on its two sides is equal at every width. */
 @media (width >= 40rem) {
   .row {
+    display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-rows: calc(3.5rem - 1px) 1px;
+  }
+
+  .row::after {
+    grid-column: 1 / -1;
+    grid-row: 2;
   }
 
   .name {
     grid-column: 1;
+    min-width: 0;
   }
 
   .menu {
+    display: block;
     grid-column: 2;
     grid-row: 1;
     justify-self: center;
   }
 
-  .menu ul {
-    column-gap: var(--spacing-6);
+  .phone {
+    display: none;
   }
 
   .language {
     grid-column: 3;
-  }
-
-  .row::after {
-    grid-row: 2;
+    grid-row: 1;
+    margin-left: 0;
   }
 }
 
-/* Released on short screens (0011, WCAG technique C34) and in print. */
+/* Released on short screens (0011, WCAG technique C34) and in print. While the phone menu is open the header stays
+   at the top, so MENU stays in reach above the panel. */
 @media (height < 30rem), print {
   .header {
     position: static;
   }
 }
 
-/* An anchor or a focused element is never hidden under the fixed header (WCAG 2.4.11). */
-:global(html) {
-  scroll-padding-top: calc(2 * 2.75rem + 1px);
+@media (height < 30rem) {
+  :global(html):has(.phone[open]) .header {
+    position: sticky;
+  }
 }
 
-@media (width >= 40rem) {
-  :global(html) {
-    scroll-padding-top: calc(2.75rem + 1px);
-  }
+/* An anchor or a focused element is never hidden under the fixed header (WCAG 2.4.11). */
+:global(html) {
+  scroll-padding-top: 3.5rem;
 }
 
 @media (height < 30rem) {

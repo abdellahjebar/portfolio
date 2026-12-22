@@ -1,6 +1,9 @@
-// The header of every page (decision 0017): a skip link, then one line on the grid with the name, the menu and
-// FR / EN. Fixed at the top, released on short screens and in print.
+// The header of every page (decisions 0017 and 0022): a skip link, then one row of 56 px on the grid with the name,
+// the menu and FR / EN. Under 40 rem the four pages go behind the word MENU. Fixed at the top, released on short
+// screens and in print.
+import { PhoneMenu } from '@/components/phone-menu';
 import { LanguageSwitch, PageLink } from '@/components/site-nav';
+import { contact } from '@/content/contact';
 import { getDictionary } from '@/content/dictionaries';
 import type { Locale } from '@/lib/i18n';
 import type { PageKey } from '@/lib/routes';
@@ -8,6 +11,8 @@ import styles from './site-header.module.css';
 
 /** The four entries of the menu, at most five (0011). Colophon and Contact are in the footer. */
 const menu: PageKey[] = ['projects', 'writing', 'practices', 'about'];
+/** The pages about the site, at the foot of the phone menu. */
+const siteList: PageKey[] = ['colophon', 'contact'];
 
 export function SiteHeader({ locale }: { locale: Locale }) {
   const texts = getDictionary(locale);
@@ -32,6 +37,39 @@ export function SiteHeader({ locale }: { locale: Locale }) {
               ))}
             </ul>
           </nav>
+          <PhoneMenu
+            label={texts.nav.menu}
+            className={styles.phone}
+            summaryClassName={`${styles.link} ${styles.summary}`}
+            panelClassName={styles.panel}
+          >
+            <nav aria-label={texts.nav.label}>
+              <ul className={styles.pages}>
+                {menu.map((page) => (
+                  <li key={page}>
+                    <PageLink locale={locale} page={page} className={styles.page}>
+                      {texts.pages[page].title}
+                    </PageLink>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            <ul className={styles.foot}>
+              {siteList.map((page) => (
+                <li key={page}>
+                  <PageLink locale={locale} page={page} className={styles.link}>
+                    {texts.pages[page].title}
+                  </PageLink>
+                </li>
+              ))}
+              <li>
+                <a href={contact.github} className={styles.link} rel="me">
+                  GitHub
+                  <span aria-hidden="true"> ↗</span>
+                </a>
+              </li>
+            </ul>
+          </PhoneMenu>
           <div className={styles.language}>
             <LanguageSwitch
               locale={locale}
