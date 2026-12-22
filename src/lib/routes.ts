@@ -28,16 +28,31 @@ export function pageFor(locale: Locale, segment: string): PageKey | undefined {
   return pageKeys.find((key) => pages[key][locale] === segment);
 }
 
+/** Article names (0024): lower case, figures and hyphens, no accents, as page segments. */
+export const slugPattern = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+
+/** The address of an article, under Writing (0024): /en/writing/<slug>/. */
+export function articlePath(locale: Locale, slug: string): string {
+  return `${pathFor(locale, 'writing')}${slug}/`;
+}
+
 /**
  * The language and page an address points to, from the address alone, so a client component can find them on any
- * page. The final slash is optional. Unknown addresses give undefined.
+ * page. An article's address gives Writing and the article's name. The final slash is optional. Unknown addresses
+ * give undefined.
  */
-export function locate(pathname: string): { locale: Locale; page?: PageKey } | undefined {
-  const [first, second, ...rest] = pathname.split('/').filter(Boolean);
+export function locate(
+  pathname: string,
+): { locale: Locale; page?: PageKey; article?: string } | undefined {
+  const [first, second, third, ...rest] = pathname.split('/').filter(Boolean);
   if (!first || !isLocale(first) || rest.length > 0) return undefined;
   if (!second) return { locale: first };
   const page = pageFor(first, second);
-  return page ? { locale: first, page } : undefined;
+  if (!page) return undefined;
+  if (!third) return { locale: first, page };
+  return page === 'writing' && slugPattern.test(third)
+    ? { locale: first, page, article: third }
+    : undefined;
 }
 
 /** The address of the same page in every language, for hreflang and the language switch. */

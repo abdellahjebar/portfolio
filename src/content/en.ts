@@ -16,6 +16,13 @@ export const en: Dictionary = {
     colophon: { title: 'Colophon', description: 'Lorem ipsum dolor sit amet.' },
     contact: { title: 'Contact', description: 'Lorem ipsum dolor sit amet.' },
   },
+  article: {
+    previous: 'Previous',
+    next: 'Next',
+    subjects: 'Subjects',
+    around: 'Other articles',
+    feed: 'Writing by Abdellah Jebar',
+  },
   contact: { sentence: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.' },
   placeholder:
     'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',

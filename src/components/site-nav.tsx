@@ -7,7 +7,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Fragment, type ReactNode } from 'react';
 import { languageNames, locales, type Locale } from '@/lib/i18n';
-import { alternatesFor, locate, pathFor, type PageKey } from '@/lib/routes';
+import { alternatesFor, locate, pages, pathFor, type PageKey } from '@/lib/routes';
 
 function useHere() {
   return locate(usePathname());
@@ -26,13 +26,11 @@ export function PageLink({
   children: ReactNode;
 }) {
   const here = useHere();
+  // The page being read is the current page; Writing stays marked while one of its articles is read.
   const current = here !== undefined && here.page === page;
+  const state = current ? (here.article ? 'true' : 'page') : undefined;
   return (
-    <Link
-      href={pathFor(locale, page)}
-      className={className}
-      aria-current={current ? 'page' : undefined}
-    >
+    <Link href={pathFor(locale, page)} className={className} aria-current={state}>
       {children}
     </Link>
   );
@@ -44,14 +42,21 @@ export function PageLink({
  */
 export function LanguageSwitch({
   locale,
+  articles,
   linkClassName,
   separatorClassName,
 }: {
   locale: Locale;
+  /** Each article's address in every language, keyed by each of its addresses: names are translated (0024). */
+  articles: Record<string, Record<Locale, string>>;
   linkClassName?: string | undefined;
   separatorClassName?: string | undefined;
 }) {
-  const paths = alternatesFor(useHere()?.page);
+  const here = useHere();
+  const paths =
+    (here?.article
+      ? articles[`/${here.locale}/${pages.writing[here.locale]}/${here.article}/`]
+      : undefined) ?? alternatesFor(here?.page);
   return locales.map((other, index) => (
     <Fragment key={other}>
       {index > 0 && (

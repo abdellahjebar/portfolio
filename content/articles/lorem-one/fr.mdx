@@ -1,0 +1,74 @@
+---
+title: 'Lorem ipsum, premier article'
+slug: 'premier-article'
+summary: 'Résumé lorem ipsum du premier article.'
+date: '2026-12-20'
+subjects: [Architecture, Données]
+cover:
+  alt: 'Lorem ipsum dolor sit amet'
+---
+
+import ordinateur from './ordinateur.png';
+import schema from './schema.png';
+import telephoneFerme from './telephone-ferme.png';
+import telephoneMenu from './telephone-menu.png';
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+
+## Lorem ipsum dolor
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.[^1] Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+
+<Figure
+  size="wide"
+  src={ordinateur}
+  alt="Lorem ipsum"
+  caption="Fig. 1 · Lorem ipsum dolor sit amet"
+/>
+
+Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+
+> Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+
+```tsx
+import { codeToHtml } from 'shiki';
+
+export async function highlight(code: string, language: string): Promise<string> {
+  // A deliberately long line, to check that the block scrolls sideways inside itself and the page never does.
+  return codeToHtml(code, { lang: language, themes: { light: 'github-light-default', dark: 'github-dark-default' } });
+}
+```
+
+<Figure size="full" src={schema} alt="Lorem ipsum" caption="Fig. 2 · Consectetur adipiscing elit" />
+
+## Consectetur adipiscing
+
+Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.[^2] Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+
+```sql
+select a.id, a.title, count(n.id) as notes
+from articles a
+left join notes n on n.article_id = a.id
+where a.published_at <= now()
+group by a.id, a.title
+order by a.published_at desc;
+```
+
+<Figure
+  size="column"
+  src={[telephoneFerme, telephoneMenu]}
+  alt={['Lorem ipsum', 'Dolor sit amet']}
+  caption="Fig. 3 · Ut enim ad minim veniam"
+/>
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+
+```bash
+npm run build && npx --no-install playwright test --project=chromium --project=firefox --project=phone-chromium --reporter=line
+```
+
+[^1]: Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.
+
+[^2]: Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.
