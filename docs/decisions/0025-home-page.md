@@ -69,7 +69,7 @@ What the research and the test showed:
 | Label "Peek" ("Aperçu" in French), a heading (`h2`) | 3 to 8 | 1 to 6 | 1 to 4 | label 12, Geist Mono |
 | Peek: two items stacked, then one taller item | 3 to 5 and 6 to 8 | 1 to 3 and 4 to 6 | three items stacked | see below |
 | Links "All projects →", "All writing →" | 3 to 8 | 1 to 6 | 1 to 4 | data 14, Geist Mono |
-| Contacts: email, GitHub, LinkedIn | 3 to 8 | 1 to 6 | 1 to 4 | data 14, Geist Mono |
+| Contacts: the contact links of [0021](0021-page-opening-and-contact.md) (email, GitHub, LinkedIn) | 3 to 8 | 1 to 6 | 1 to 4 | as on the Contact page |
 
 - **The title spans the grid** on the home page only; every other page keeps the opening of [0021](0021-page-opening-and-contact.md).
 - **Spaces** come from [0009](0009-spacing-scale.md): 3.5 rem above the title, 1.75 rem around the rule, 3.5 rem between the blocks.
