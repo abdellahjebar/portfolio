@@ -24,6 +24,15 @@ jobs:
     name: site
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    # Playwright's own image (decision 0019): its browsers and their system libraries are already installed, so no
+    # step downloads them from the Ubuntu mirror, which sometimes slowed down past the job's time limit. Its tag
+    # follows @playwright/test in package.json (checked below); the digest pins the exact image.
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.0-noble@sha256:34fd38488e4367bb217f88795119f8f07eb2822ee8684d7f24d3430945319bbe
+      options: --ipc=host
+    env:
+      # Firefox refuses to start as root when HOME belongs to another user (Playwright's CI guide).
+      HOME: /root
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -36,6 +45,8 @@ jobs:
         run: npm ci
       - name: Check that no ITF font is tracked
         run: bash .github/scripts/check-no-itf-fonts.sh
+      - name: Check that the image follows Playwright's version
+        run: bash .github/scripts/check-playwright-image.sh
       - name: Types
         run: npm run typecheck
       - name: Lint
@@ -55,10 +66,7 @@ jobs:
         run: npm run build
       - name: Size budget
         run: npm run check:size
-      # Browser tests on the build (decision 0019). The browsers are not cached, as Playwright's CI guide
-      # advises: restoring them takes about as long as downloading them, and their system libraries cannot be.
-      - name: Install the browsers of the browser tests
-        run: npx playwright install --with-deps chromium firefox webkit
+      # Browser tests on the build (decision 0019), with the browsers of the image.
       - name: Browser tests
         run: npm run test:browser
       - name: Keep the browser test report
