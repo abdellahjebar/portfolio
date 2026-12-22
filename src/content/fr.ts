@@ -4,8 +4,8 @@ export const fr = {
     name: 'Abdellah Jebar',
     description: "Portfolio et carnet d'ingénierie.",
   },
-  // Header (0017): the skip link and the name of the menu for screen readers.
-  nav: { skip: 'Aller au contenu', label: 'Navigation principale' },
+  // Header (0017, 0022): the skip link, the name of the menu for screen readers, the word that opens it on phones.
+  nav: { skip: 'Aller au contenu', label: 'Navigation principale', menu: 'Menu' },
   // Footer (0017): the line naming the fonts, and the titles of its two lists.
   footer: { fonts: 'Composé en Satoshi, Zodiak et Geist Mono', pages: 'Pages', site: 'Le site' },
   // Page names (0017); descriptions and body are placeholders until the content is decided.
