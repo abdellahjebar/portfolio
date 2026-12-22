@@ -20,11 +20,15 @@ export const viewport: Viewport = { viewportFit: 'cover' };
 export async function generateMetadata({ params }: LayoutProps<'/[lang]'>): Promise<Metadata> {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
-  const { site } = getDictionary(lang);
+  const { site, article } = getDictionary(lang);
   // A page's title is followed by the name: "Projets · Abdellah Jebar"; the home page has the name alone.
+  // Every page announces its language's feed, so a feed reader finds it from any address (0024).
   return {
     title: { default: site.name, template: `%s · ${site.name}` },
     description: site.description,
+    alternates: {
+      types: { 'application/atom+xml': [{ url: `/${lang}/feed.xml`, title: article.feed }] },
+    },
   };
 }
 
