@@ -69,7 +69,7 @@ What the comparison showed:
 - **Engines and screens:** Chromium, Firefox and WebKit on a computer screen; Chromium and WebKit on a phone screen. The widths of 0011 are set inside the tests that need them.
 - **Media:** each test that depends on it runs in light and dark; reduced motion and forced colours where a decision mentions them.
 - **No screenshot comparison for now.** Images depend on the machine's fonts and rendering; the tests measure sizes, positions, colours and the accessibility tree instead.
-- **In CI:** a step after the build in the existing `site` job: install the three browsers with their system libraries, then `npm run test:browser`. The browsers are not cached: Playwright's CI guide advises against it, since restoring them takes about as long as downloading them and the system libraries cannot be cached. On failure, Playwright's report and traces are kept as an artifact.
+- **In CI:** a step after the build in the existing `site` job, `npm run test:browser`. Since 22 December 2026 the job runs in Playwright's own image, pinned by its digest, which already holds the three browsers and their system libraries: installing those libraries from the Ubuntu mirror sometimes slowed down past the job's time limit, and they cannot be cached. A step checks that the image's version is the one of `@playwright/test`. On failure, Playwright's report and traces are kept as an artifact.
 
 ## Consequences
 
