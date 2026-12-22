@@ -1,6 +1,6 @@
 # 0022. Header at 56 px and a Menu on phones
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-22
 - Category: design
 - Amends: [0011](0011-responsive-and-input.md) (a menu button under 40 rem) and [0017](0017-navigation.md) (the header's height and its phone layout)
