@@ -1,0 +1,67 @@
+/* Code block A (decision 0024): the paper, a 1 px soft rule, Geist Mono at 14 / 28 px, sideways scrolling. */
+.code :global(pre),
+.plain {
+  margin: 0;
+  padding: var(--spacing-rhythm-1) var(--spacing-6);
+  overflow-x: auto;
+  overscroll-behavior-x: none;
+  background-color: var(--color-paper);
+  border: 1px solid var(--color-rule-soft);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-size-adjust: 0.484;
+  line-height: 1.75rem;
+  font-weight: var(--font-weight-data);
+  tab-size: 2;
+}
+
+.code :global(pre):focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.code :global(.shiki span) {
+  color: var(--shiki-light);
+}
+
+@media (prefers-color-scheme: dark) {
+  .code :global(.shiki span) {
+    color: var(--shiki-dark);
+  }
+}
+
+/* The page's scrollbar (0018): 12 px, sharp, no arrows, an 8 px thumb on the paper, a soft rule above it. Chrome
+   ignores the drawn scrollbar once scrollbar-color is set, so the standard colours go to Firefox alone. */
+@supports not selector(::-webkit-scrollbar) {
+  .code :global(pre) {
+    scrollbar-color: var(--color-thumb) var(--color-paper);
+  }
+}
+
+.code :global(pre)::-webkit-scrollbar {
+  height: 12px;
+  background-color: var(--color-paper);
+}
+
+.code :global(pre)::-webkit-scrollbar-track {
+  background-color: var(--color-paper);
+  box-shadow: inset 0 1px 0 var(--color-rule-soft);
+}
+
+.code :global(pre)::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 0;
+  background-color: var(--color-thumb);
+  background-clip: padding-box;
+}
+
+.code :global(pre)::-webkit-scrollbar-thumb:hover,
+.code :global(pre)::-webkit-scrollbar-thumb:active {
+  background-color: var(--color-thumb-hover);
+}
+
+.code :global(pre)::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}

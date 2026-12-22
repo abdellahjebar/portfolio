@@ -1,0 +1,27 @@
+/* A picture of an article (decision 0023). Its place on the grid is set by the article. */
+.pictures {
+  display: grid;
+  column-gap: var(--gutter);
+}
+
+.pictures[data-count='2'] {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.pictures img {
+  display: block;
+  width: 100%;
+  height: auto;
+  outline: 1px solid var(--color-rule-soft);
+  outline-offset: -1px;
+}
+
+.caption {
+  margin-top: var(--spacing-2);
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  font-size-adjust: 0.484;
+  line-height: var(--text-label--line-height);
+  letter-spacing: 0.02em;
+}

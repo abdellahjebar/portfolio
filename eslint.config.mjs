@@ -11,7 +11,7 @@ import boundaries from '@boundaries/eslint-plugin';
 
 // Decision 0016: five layers under src/, each importing only the layers below it.
 // The policies are an allow-list: a dependency that no policy allows is an error.
-const layers = ['app', 'section', 'components', 'content', 'lib'];
+const layers = ['app', 'mdx', 'section', 'components', 'content', 'lib'];
 const allow = (from, to) => ({
   from: { element: { type: from } },
   allow: [{ to: { element: { types: to } } }],
@@ -25,6 +25,8 @@ const architecture = {
     'boundaries/include': ['src/**/*'],
     'boundaries/elements': [
       { type: 'app', pattern: 'src/app' },
+      // The components an article may use (0024). Next.js requires this file at the root of src/.
+      { type: 'mdx', pattern: 'src/mdx-components.tsx', mode: 'file' },
       // Each section is its own element, so a section cannot import another one.
       { type: 'section', pattern: 'src/sections/*' },
       { type: 'components', pattern: 'src/components' },
@@ -44,6 +46,7 @@ const architecture = {
         message: '{{from.element.type}} may not import {{to.element.type}} (decision 0016)',
         policies: [
           allow('app', ['section', 'components', 'content', 'lib']),
+          allow('mdx', ['components']),
           allow('section', ['components', 'content', 'lib']),
           allow('components', ['components', 'lib']),
           allow('content', ['lib']),

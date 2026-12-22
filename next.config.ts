@@ -1,3 +1,5 @@
+import path from 'node:path';
+import createMDX from '@next/mdx';
 import type { NextConfig } from 'next';
 
 // Static export (decision 0012): `next build` writes plain files to out/, served by any static host.
@@ -12,4 +14,19 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
 };
 
-export default nextConfig;
+// Articles are MDX compiled at build time (decision 0024). Turbopack passes plugins by name or path, as strings;
+// a local plugin needs an absolute path, since the loader does not resolve it from the project folder.
+const local = (file: string) => path.join(import.meta.dirname, 'mdx', file);
+const withMDX = createMDX({
+  options: {
+    remarkPlugins: [
+      'remark-frontmatter',
+      ['remark-mdx-frontmatter', { name: 'frontmatter' }],
+      'remark-gfm',
+      local('remark-closed-vocabulary.mjs'),
+    ],
+    rehypePlugins: [local('rehype-sidenotes.mjs')],
+  },
+});
+
+export default withMDX(nextConfig);
