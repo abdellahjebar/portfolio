@@ -18,6 +18,9 @@
   display: grid;
   grid-column: 1 / -1;
   grid-template-columns: subgrid;
+  /* A word wider than the column (a quote at step 2 on a 320 px screen with text at 200 %) breaks rather than run
+     off the screen (WCAG 1.4.10). At ordinary sizes no word is that wide, so nothing changes. */
+  overflow-wrap: break-word;
 }
 
 .title,
