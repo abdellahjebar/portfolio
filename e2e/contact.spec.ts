@@ -84,6 +84,25 @@ for (const locale of locales) {
     });
   });
 
+  test(`no page of ${locale} overflows at 320 px with text at 200 %`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 800 });
+    for (const key of [undefined, ...pageKeys]) {
+      await page.goto(pathFor(locale, key));
+      await page.evaluate(() => {
+        document.documentElement.style.fontSize = '200%';
+      });
+      const sizes = await page.evaluate(() => {
+        const title = document.querySelector('main h1') as HTMLElement;
+        return {
+          page: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+          title: title.scrollWidth - title.clientWidth,
+        };
+      });
+      expect(sizes.page, pathFor(locale, key)).toBeLessThanOrEqual(0);
+      expect(sizes.title, pathFor(locale, key)).toBeLessThanOrEqual(0);
+    }
+  });
+
   test(`every page of ${locale} opens with its title and its column on the grid`, async ({
     page,
   }) => {

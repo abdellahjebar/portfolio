@@ -40,6 +40,10 @@
   font-weight: var(--font-weight-title);
   line-height: 1;
   letter-spacing: -0.03em;
+  /* A single long word ("Pratiques") is wider than a 320 px screen when text is set to 200 %: it then breaks, with a
+     hyphen in the page's language, rather than run off the screen (WCAG 1.4.10). At normal sizes nothing breaks. */
+  overflow-wrap: break-word;
+  hyphens: auto;
 }
 
 .column {
