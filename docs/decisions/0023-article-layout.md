@@ -1,6 +1,6 @@
 # 0023. Article layout
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-22
 - Category: design
 - Revisit when: the first real articles are written and read on phones, an article needs a fourth image width, or the content pipeline (0024) cannot express a part of this layout
