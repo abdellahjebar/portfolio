@@ -4,6 +4,7 @@
 import { PhoneMenu } from '@/components/phone-menu';
 import { LanguageSwitch, PageLink } from '@/components/site-nav';
 import { articleAlternates } from '@/content/articles';
+import { projectAlternates } from '@/content/projects';
 import { contact } from '@/content/contact';
 import { getDictionary } from '@/content/dictionaries';
 import type { Locale } from '@/lib/i18n';
@@ -17,7 +18,7 @@ const siteList: PageKey[] = ['colophon', 'contact'];
 
 export async function SiteHeader({ locale }: { locale: Locale }) {
   const texts = getDictionary(locale);
-  const entries = await articleAlternates();
+  const entries = { ...(await articleAlternates()), ...(await projectAlternates()) };
   return (
     <>
       <a className={styles.skip} href="#content">

@@ -23,6 +23,15 @@ export const en: Dictionary = {
     around: 'Other articles',
     feed: 'Writing by Abdellah Jebar',
   },
+  project: {
+    year: 'Year',
+    role: 'Role',
+    stack: 'Stack',
+    links: 'Links',
+    repository: 'Repository',
+    site: 'Site',
+    around: 'Other projects',
+  },
   contact: { sentence: 'Happy to hear from you.' },
   home: {
     lead: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.',

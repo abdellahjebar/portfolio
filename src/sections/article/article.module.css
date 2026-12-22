@@ -1,7 +1,7 @@
 /*
- * An article (decision 0023, D1). On the page grid of 0010. The narrow column of 0021: the full width on 4 columns,
- * 1 to 6 on 8, 3 to 8 on 12. Pictures in three widths, notes in the right margin and the date in the left margin
- * from 80 rem.
+ * An article or a project (decisions 0023, D1, and 0026). On the page grid of 0010. The narrow column of 0021: the
+ * full width on 4 columns, 1 to 6 on 8, 3 to 8 on 12. Pictures in three widths, notes in the right margin and the
+ * date or the facts in the left margin from 80 rem.
  */
 
 .article {
@@ -87,6 +87,51 @@
   line-height: 1.75rem;
   letter-spacing: 0.02em;
   text-transform: uppercase;
+}
+
+/* A project's facts (0026): each label with its value below. Under 80 rem they sit in two columns under the
+   picture; from 80 rem in one column in the left margin, as an article's date. */
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-3) var(--gutter);
+}
+
+.facts dd {
+  margin: 0;
+  color: var(--color-ink);
+  font-size: var(--text-data);
+  line-height: var(--text-data--line-height);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* Each link 44 px high (WCAG 2.5.5); the line it adds above its text is taken back, so the value stays under its
+   label as the others do. */
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--spacing-4);
+  margin-top: calc(-1 * var(--spacing-3)) !important;
+}
+
+.links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.links a > span {
+  margin-left: 0.35em;
+}
+
+.links a:hover {
+  color: var(--color-accent);
 }
 
 /* Text */
@@ -220,6 +265,11 @@
 
   .body > .meta + * {
     grid-row: 1;
+  }
+
+  .facts {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
   }
 
   .body > :global(.with-note) {

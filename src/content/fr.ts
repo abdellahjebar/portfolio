@@ -25,6 +25,15 @@ export const fr = {
     around: 'Autres articles',
     feed: 'Écrits d’Abdellah Jebar',
   },
+  project: {
+    year: 'Année',
+    role: 'Rôle',
+    stack: 'Outils',
+    links: 'Liens',
+    repository: 'Dépôt',
+    site: 'Site',
+    around: 'Autres projets',
+  },
   contact: { sentence: 'Au plaisir de vous lire.' },
   // Home page (0025): the introduction and the Klein square are placeholders until they are written.
   home: {
