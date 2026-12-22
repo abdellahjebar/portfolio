@@ -7,7 +7,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Fragment, type ReactNode } from 'react';
 import { languageNames, locales, type Locale } from '@/lib/i18n';
-import { alternatesFor, locate, pages, pathFor, type PageKey } from '@/lib/routes';
+import { alternatesFor, entryPath, locate, pathFor, type PageKey } from '@/lib/routes';
 
 function useHere() {
   return locate(usePathname());
@@ -26,9 +26,10 @@ export function PageLink({
   children: ReactNode;
 }) {
   const here = useHere();
-  // The page being read is the current page; Writing stays marked while one of its articles is read.
+  // The page being read is the current page; Writing stays marked while one of its articles is read, Projects while
+  // one of its projects is.
   const current = here !== undefined && here.page === page;
-  const state = current ? (here.article ? 'true' : 'page') : undefined;
+  const state = current ? (here.entry ? 'true' : 'page') : undefined;
   return (
     <Link href={pathFor(locale, page)} className={className} aria-current={state}>
       {children}
@@ -42,20 +43,20 @@ export function PageLink({
  */
 export function LanguageSwitch({
   locale,
-  articles,
+  entries,
   linkClassName,
   separatorClassName,
 }: {
   locale: Locale;
-  /** Each article's address in every language, keyed by each of its addresses: names are translated (0024). */
-  articles: Record<string, Record<Locale, string>>;
+  /** Each article's and project's address in every language, keyed by each of its addresses: names are translated. */
+  entries: Record<string, Record<Locale, string>>;
   linkClassName?: string | undefined;
   separatorClassName?: string | undefined;
 }) {
   const here = useHere();
   const paths =
-    (here?.article
-      ? articles[`/${here.locale}/${pages.writing[here.locale]}/${here.article}/`]
+    (here?.entry && (here.page === 'writing' || here.page === 'projects')
+      ? entries[entryPath(here.locale, here.page, here.entry)]
       : undefined) ?? alternatesFor(here?.page);
   return locales.map((other, index) => (
     <Fragment key={other}>

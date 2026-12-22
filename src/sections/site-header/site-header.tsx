@@ -17,7 +17,7 @@ const siteList: PageKey[] = ['colophon', 'contact'];
 
 export async function SiteHeader({ locale }: { locale: Locale }) {
   const texts = getDictionary(locale);
-  const articles = await articleAlternates();
+  const entries = await articleAlternates();
   return (
     <>
       <a className={styles.skip} href="#content">
@@ -74,7 +74,7 @@ export async function SiteHeader({ locale }: { locale: Locale }) {
           </PhoneMenu>
           <div className={styles.language}>
             <LanguageSwitch
-              articles={articles}
+              entries={entries}
               locale={locale}
               linkClassName={styles.link}
               separatorClassName={styles.separator}

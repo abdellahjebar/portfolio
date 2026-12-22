@@ -28,30 +28,49 @@ export function pageFor(locale: Locale, segment: string): PageKey | undefined {
   return pageKeys.find((key) => pages[key][locale] === segment);
 }
 
-/** Article names (0024): lower case, figures and hyphens, no accents, as page segments. */
+/** Names of articles and projects (0024, 0026): lower case, figures and hyphens, no accents, as page segments. */
 export const slugPattern = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+
+/** The pages that hold entries of their own: articles under Writing, projects under Projects. */
+export const entryPages = ['writing', 'projects'] as const satisfies readonly PageKey[];
+
+export type EntryPage = (typeof entryPages)[number];
+
+/** The address of an entry under its page: /en/writing/<slug>/, /fr/projets/<slug>/. */
+export function entryPath(locale: Locale, page: EntryPage, slug: string): string {
+  return `${pathFor(locale, page)}${slug}/`;
+}
 
 /** The address of an article, under Writing (0024): /en/writing/<slug>/. */
 export function articlePath(locale: Locale, slug: string): string {
-  return `${pathFor(locale, 'writing')}${slug}/`;
+  return entryPath(locale, 'writing', slug);
+}
+
+/** The address of a project, under Projects (0026): /en/projects/<slug>/. */
+export function projectPath(locale: Locale, slug: string): string {
+  return entryPath(locale, 'projects', slug);
+}
+
+function isEntryPage(page: PageKey): page is EntryPage {
+  return (entryPages as readonly PageKey[]).includes(page);
 }
 
 /**
  * The language and page an address points to, from the address alone, so a client component can find them on any
- * page. An article's address gives Writing and the article's name. The final slash is optional. Unknown addresses
- * give undefined.
+ * page. An article's address gives Writing and the article's name, a project's gives Projects and its name. The
+ * final slash is optional. Unknown addresses give undefined.
  */
 export function locate(
   pathname: string,
-): { locale: Locale; page?: PageKey; article?: string } | undefined {
+): { locale: Locale; page?: PageKey; entry?: string } | undefined {
   const [first, second, third, ...rest] = pathname.split('/').filter(Boolean);
   if (!first || !isLocale(first) || rest.length > 0) return undefined;
   if (!second) return { locale: first };
   const page = pageFor(first, second);
   if (!page) return undefined;
   if (!third) return { locale: first, page };
-  return page === 'writing' && slugPattern.test(third)
-    ? { locale: first, page, article: third }
+  return isEntryPage(page) && slugPattern.test(third)
+    ? { locale: first, page, entry: third }
     : undefined;
 }
 

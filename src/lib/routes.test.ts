@@ -8,6 +8,7 @@ import {
   pageKeys,
   pages,
   pathFor,
+  projectPath,
 } from './routes';
 
 describe('page addresses (0020)', () => {
@@ -58,13 +59,31 @@ describe('page addresses (0020)', () => {
     expect(locate('/fr/ecrits/premier-article/')).toEqual({
       locale: 'fr',
       page: 'writing',
-      article: 'premier-article',
+      entry: 'premier-article',
     });
     expect(locate('/en/writing/Bad_Name/')).toBeUndefined();
   });
 
+  it('build the address of a project under Projects, and read it back (0026)', () => {
+    expect(projectPath('fr', 'premier-projet')).toBe('/fr/projets/premier-projet/');
+    expect(projectPath('en', 'first-project')).toBe('/en/projects/first-project/');
+    expect(locate('/en/projects/first-project')).toEqual({
+      locale: 'en',
+      page: 'projects',
+      entry: 'first-project',
+    });
+    expect(locate('/fr/projets/Mauvais_Nom/')).toBeUndefined();
+  });
+
   it('give nothing for an address outside the table', () => {
-    for (const path of ['/', '/de/', '/en/projets/', '/fr/nope/', '/en/projects/extra/']) {
+    for (const path of [
+      '/',
+      '/de/',
+      '/en/projets/',
+      '/fr/nope/',
+      '/en/about/extra/',
+      '/en/projects/a/b/',
+    ]) {
       expect(locate(path), path).toBeUndefined();
     }
   });
