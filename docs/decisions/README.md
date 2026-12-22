@@ -28,3 +28,4 @@ Each significant choice is recorded once: the context, the options compared, the
 | [0022](0022-header-and-phone-menu.md) | Header at 56 px and a Menu on phones | design | Accepted |
 | [0023](0023-article-layout.md) | Article layout: the column and its margins, an opening picture under the title | design | Accepted |
 | [0024](0024-article-pipeline.md) | How articles are written and built: MDX with a typed index, code block A, translated addresses, a full feed | technical | Accepted |
+| [0025](0025-home-page.md) | Home page: the name, an introduction, a peek of three items and a Klein square | design | Proposed |
