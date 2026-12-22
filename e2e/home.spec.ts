@@ -1,9 +1,9 @@
-// The home page (decision 0025) at the widths of decision 0011: the name across the grid, the narrow column, the
+// The home page (decisions 0025 and 0026) at the widths of decision 0011: the name across the grid, the narrow column, the
 // Klein square from 40 rem, the peek of the latest articles, the links, both themes, both languages, large text
 // and zoom.
 import { expect, test, type Page } from '@playwright/test';
 import { locales } from '../src/lib/i18n';
-import { pathFor } from '../src/lib/routes';
+import { pathFor, projectPath } from '../src/lib/routes';
 
 const widths = [320, 360, 390, 639, 640, 768, 1024, 1279, 1280, 1440, 1920];
 
@@ -120,7 +120,10 @@ for (const locale of locales) {
     const peek = page.locator('main section[aria-labelledby="peek"] li');
     await expect(peek).toHaveCount(3);
     await expect(peek.first()).toHaveAttribute('data-kind', 'project');
-    await expect(peek.first().locator('a')).toHaveAttribute('href', pathFor(locale, 'projects'));
+    // The project marked featured, not the newest (0026), and its page answers.
+    const shown = projectPath(locale, locale === 'fr' ? 'premier-projet' : 'first-project');
+    await expect(peek.first().locator('a')).toHaveAttribute('href', shown);
+    expect((await request.get(shown)).status(), shown).toBe(200);
     const items = page.locator('main section[aria-labelledby="peek"] li[data-kind="article"]');
     await expect(items).toHaveCount(2);
     const dates = await items
