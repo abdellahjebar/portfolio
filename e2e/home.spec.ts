@@ -17,17 +17,20 @@ type Box = {
 };
 
 async function box(page: Page, selector: string): Promise<Box> {
-  return page.locator(selector).evaluate((element) => {
-    const r = element.getBoundingClientRect();
-    return {
-      left: r.left,
-      right: r.right,
-      top: r.top,
-      bottom: r.bottom,
-      width: r.width,
-      height: r.height,
-    };
-  });
+  return page
+    .locator(selector)
+    .first()
+    .evaluate((element) => {
+      const r = element.getBoundingClientRect();
+      return {
+        left: r.left,
+        right: r.right,
+        top: r.top,
+        bottom: r.bottom,
+        width: r.width,
+        height: r.height,
+      };
+    });
 }
 
 async function noPageOverflow(page: Page) {
@@ -77,6 +80,18 @@ test.describe('at every width', () => {
         expect(Math.abs(part.left - intro.left)).toBeLessThan(1);
         expect(Math.abs(part.width - intro.width)).toBeLessThan(1);
       }
+      // The peek: the project first on a phone; from 40 rem on the right, level with the first article.
+      const project = await box(page, 'main li[data-kind="project"]');
+      const first = await box(page, 'main li[data-kind="article"]');
+      if (!eight) {
+        expect(project.bottom).toBeLessThanOrEqual(first.top);
+        expect(Math.abs(project.left - first.left)).toBeLessThan(1);
+      } else {
+        expect(project.left).toBeGreaterThan(first.right);
+        expect(Math.abs(project.top - first.top)).toBeLessThan(1);
+        expect(Math.abs(project.right - peek.right)).toBeLessThan(1);
+      }
+
       if (!eight) {
         expect(Math.abs(intro.left - rule.left)).toBeLessThan(1);
         expect(Math.abs(intro.width - rule.width)).toBeLessThan(1);
@@ -97,12 +112,16 @@ test.describe('at every width', () => {
 });
 
 for (const locale of locales) {
-  test(`/${locale}/: the peek shows the latest articles, newest first, and every link is 44 px high`, async ({
+  test(`/${locale}/: the peek shows the project, then the latest articles, newest first; every link is 44 px high`, async ({
     page,
     request,
   }) => {
     await page.goto(pathFor(locale));
-    const items = page.locator('main section[aria-labelledby="peek"] li');
+    const peek = page.locator('main section[aria-labelledby="peek"] li');
+    await expect(peek).toHaveCount(3);
+    await expect(peek.first()).toHaveAttribute('data-kind', 'project');
+    await expect(peek.first().locator('a')).toHaveAttribute('href', pathFor(locale, 'projects'));
+    const items = page.locator('main section[aria-labelledby="peek"] li[data-kind="article"]');
     await expect(items).toHaveCount(2);
     const dates = await items
       .locator('time')
@@ -115,8 +134,14 @@ for (const locale of locales) {
       expect(href.startsWith(writing) && href !== writing, href).toBe(true);
       expect((await request.get(href)).status(), href).toBe(200);
     }
-    await expect(page.locator('main a[href="' + pathFor(locale, 'projects') + '"]')).toBeVisible();
-    await expect(page.locator('main a[href="' + writing + '"]')).toBeVisible();
+    await expect(
+      page.locator(
+        'main section[aria-labelledby="peek"] > p a[href="' + pathFor(locale, 'projects') + '"]',
+      ),
+    ).toBeVisible();
+    await expect(
+      page.locator('main section[aria-labelledby="peek"] > p a[href="' + writing + '"]'),
+    ).toBeVisible();
     for (const link of await page.locator('main a').all()) {
       const height = (await link.boundingBox())?.height ?? 0;
       expect(height, await link.innerText()).toBeGreaterThanOrEqual(44);
