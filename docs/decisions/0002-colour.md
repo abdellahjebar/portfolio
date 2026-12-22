@@ -1,6 +1,6 @@
 # 0002. Colour: Papier clair background with a single Klein blue accent
 
-- Status: Accepted (provisional)
+- Status: Accepted (provisional), amended by [0025](0025-home-page.md) (a Klein square on the home page from 40 rem)
 - Date: 2026-12-19
 - Category: design
 - Revisit when: the structure and the dark theme are designed, or the palette is seen on real pages and phones
