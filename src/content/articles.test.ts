@@ -1,5 +1,11 @@
 // @vitest-environment node
-import { articleIds, checkSlugs, parseFrontmatter, type Frontmatter } from './articles';
+import {
+  articleIds,
+  checkSlugs,
+  newestFirst,
+  parseFrontmatter,
+  type Frontmatter,
+} from './articles';
 
 const valid: Frontmatter = {
   title: 'Lorem ipsum',
@@ -61,5 +67,24 @@ describe('article names', () => {
 describe('the articles of the site', () => {
   it('each exist in French and in English', () => {
     expect(articleIds().length).toBeGreaterThan(0);
+  });
+});
+
+describe('the newest articles (0025)', () => {
+  const dated = (date: string) => ({ frontmatter: { ...valid, date } });
+
+  it('puts the newest first, whatever the order given', () => {
+    const list = [dated('2026-11-02'), dated('2026-12-21'), dated('2025-06-30')];
+    expect(newestFirst(list).map((each) => each.frontmatter.date)).toEqual([
+      '2026-12-21',
+      '2026-11-02',
+      '2025-06-30',
+    ]);
+  });
+
+  it('leaves the list it is given unchanged', () => {
+    const list = [dated('2026-01-01'), dated('2026-02-01')];
+    newestFirst(list);
+    expect(list.map((each) => each.frontmatter.date)).toEqual(['2026-01-01', '2026-02-01']);
   });
 });
