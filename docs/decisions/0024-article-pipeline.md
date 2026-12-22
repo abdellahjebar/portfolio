@@ -1,6 +1,6 @@
 # 0024. How articles are written and built
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-22
 - Category: technical
 - Amends: [0023](0023-article-layout.md) (code on the paper with a rule, not on the surface colour)

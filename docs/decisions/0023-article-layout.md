@@ -1,6 +1,6 @@
 # 0023. Article layout
 
-- Status: Accepted
+- Status: Accepted, amended by [0024](0024-article-pipeline.md) (code on the paper with a 1 px rule)
 - Date: 2026-12-22
 - Category: design
 - Revisit when: the first real articles are written and read on phones, an article needs a fourth image width, or the content pipeline (0024) cannot express a part of this layout
