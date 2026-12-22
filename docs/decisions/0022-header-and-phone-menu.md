@@ -83,7 +83,7 @@ What the survey, the references and the test showed:
 - **The panel** covers the page under the header, on the paper: the four pages at the title size of [0021](0021-page-opening-and-contact.md), flush left on column 1, one per row of 56 px, separated by a soft rule; the page being read in Klein, marked `aria-current="page"`. Colophon, Contact and GitHub in Geist Mono at its foot.
 - **While open, only the menu is there:** the page behind does not scroll and does not bounce, and it is out of reach (`inert`) for the keyboard and screen readers. Escape closes the menu and gives the focus back to MENU; choosing a page closes it.
 - **No animation** for now: the panel is there at once and gone at once.
-- **On short screens** (under 30 rem of height) the header is released as in 0017 and the panel starts at the top of the screen.
+- **On short screens** (under 30 rem of height) the header is released as in 0017. While the menu is open it comes back to the top of the screen, so MENU stays in reach, and the panel starts under it.
 
 ## Consequences
 
