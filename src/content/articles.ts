@@ -97,9 +97,17 @@ export async function getArticles(locale: Locale): Promise<Article[]> {
     articleIds().flatMap((id) => locales.map((each) => loadArticle(id, each))),
   );
   checkSlugs(all);
-  return all
-    .filter((article) => article.locale === locale)
-    .sort((a, b) => b.frontmatter.date.localeCompare(a.frontmatter.date));
+  return newestFirst(all.filter((article) => article.locale === locale));
+}
+
+/** Articles by date, the newest first; a copy, the list given is not changed. */
+export function newestFirst<T extends Pick<Article, 'frontmatter'>>(articles: T[]): T[] {
+  return [...articles].sort((a, b) => b.frontmatter.date.localeCompare(a.frontmatter.date));
+}
+
+/** The latest articles of a language, newest first: the peek of the home page (0025). */
+export async function latestArticles(locale: Locale, count: number): Promise<Article[]> {
+  return (await getArticles(locale)).slice(0, count);
 }
 
 /** An article by its name in a language, with the older and newer articles beside it. */

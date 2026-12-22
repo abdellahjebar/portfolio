@@ -1,6 +1,6 @@
-// The Contact page (decision 0021): one sentence, the address, GitHub and LinkedIn. One address in the page: alone
-// on its line under 40 rem, first in the Geist Mono line from 40 rem. Its HTML is built here, at build time, so the
-// address reaches the browser only as entities.
+// The Contact page (decision 0021): one sentence, then the contact links. The address's HTML is built here, at build
+// time, so it reaches the browser only as entities.
+import { ContactLinks } from '@/components/contact-links';
 import { contact } from '@/content/contact';
 import { getDictionary } from '@/content/dictionaries';
 import { protectedEmailLink } from '@/lib/email-link';
@@ -14,18 +14,7 @@ export function Contact({ locale }: { locale: Locale }) {
   return (
     <>
       <p className={styles.sentence}>{texts.contact.sentence}</p>
-      <p className={styles.links}>
-        {/* The protected link: its HTML comes from the helper, never from a reader. */}
-        <span className={styles.email} dangerouslySetInnerHTML={{ __html: emailLink }} />{' '}
-        <a href={contact.github} className={styles.link} rel="me">
-          GitHub
-          <span aria-hidden="true">↗</span>
-        </a>{' '}
-        <a href={contact.linkedin} className={styles.link} rel="me">
-          LinkedIn
-          <span aria-hidden="true">↗</span>
-        </a>
-      </p>
+      <ContactLinks emailHtml={emailLink} github={contact.github} linkedin={contact.linkedin} />
     </>
   );
 }

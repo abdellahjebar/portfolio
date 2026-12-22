@@ -1,0 +1,240 @@
+/*
+ * The home page (decision 0025), on the page grid of 0010. The name across the grid; the introduction, the peek, the
+ * links and the contacts in the narrow column of 0021 (full width on 4 columns, 1 to 6 on 8, 3 to 8 on 12); the
+ * Klein square in columns 7 to 8 on 8 and 10 to 12 on 12, none on 4.
+ */
+
+.home {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  column-gap: var(--gutter);
+  max-width: calc(var(--container-content) + 2 * var(--margin));
+  margin-inline: auto;
+  padding: 0 max(var(--margin), env(safe-area-inset-right)) var(--spacing-rhythm-2)
+    max(var(--margin), env(safe-area-inset-left));
+  overflow-wrap: break-word;
+}
+
+.home > * {
+  grid-column: 1 / -1;
+  min-width: 0;
+  margin: 0;
+}
+
+.title {
+  padding-top: var(--spacing-rhythm-2);
+  font-family: var(--font-text);
+  font-size: clamp(2.5rem, 1.5rem + 3.5vw, 4.5rem);
+  font-weight: var(--font-weight-title);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  hyphens: auto;
+}
+
+.rule {
+  margin-top: var(--spacing-rhythm-1);
+  border-top: 2px solid var(--color-rule);
+}
+
+.intro {
+  display: grid;
+  align-content: start;
+  gap: var(--spacing-rhythm-1);
+  margin-top: var(--spacing-rhythm-1);
+}
+
+.lead,
+.text,
+.summary,
+.data {
+  margin: 0;
+}
+
+.lead {
+  color: var(--color-muted);
+  font-size: var(--text-step-1);
+  line-height: var(--text-step-1--line-height);
+  letter-spacing: var(--text-step-1--letter-spacing);
+}
+
+.label {
+  margin: 0;
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  font-weight: var(--font-weight-data);
+  line-height: var(--text-label--line-height);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.data {
+  font-family: var(--font-mono);
+  font-size: var(--text-data);
+  font-weight: var(--font-weight-data);
+  line-height: var(--text-data--line-height);
+}
+
+/* The Klein square: drawn from 40 rem only. */
+.square {
+  display: none;
+}
+
+.peek {
+  margin-top: var(--spacing-rhythm-2);
+}
+
+.items {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  row-gap: var(--spacing-rhythm-1);
+  margin: var(--spacing-rhythm-1) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Each item: a square picture on one column, the text beside it. */
+.item {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: start;
+}
+
+.picture {
+  display: block;
+  grid-column: 1 / 2;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  background: var(--color-surface);
+}
+
+.itemText {
+  display: grid;
+  grid-column: 2 / -1;
+  gap: var(--spacing-1);
+}
+
+.itemTitle {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.itemTitle:hover {
+  color: var(--color-accent);
+}
+
+.summary {
+  color: var(--color-muted);
+}
+
+.more {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--spacing-6);
+  margin: var(--spacing-rhythm-1) 0 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-data);
+  font-weight: var(--font-weight-data);
+  line-height: var(--text-data--line-height);
+}
+
+.more a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.more a > span {
+  margin-left: 0.35em;
+}
+
+.more a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.contacts {
+  margin-top: var(--spacing-rhythm-1);
+}
+
+@media (width >= 40rem) {
+  .intro,
+  .peek,
+  .contacts {
+    grid-column: 1 / 7;
+  }
+
+  .intro {
+    grid-row: 3;
+  }
+
+  .square {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    grid-row: 3;
+    grid-column: 7 / 9;
+    align-self: start;
+    aspect-ratio: 1;
+    margin-top: var(--spacing-rhythm-1);
+    padding: var(--spacing-6);
+    background: var(--color-flat);
+    color: var(--color-on-flat);
+    overflow: hidden;
+  }
+
+  .square .label {
+    color: inherit;
+  }
+
+  /* The articles stacked on the left half of the column, the project on the right with its picture above its
+     text. The last row takes what the project needs beyond the articles, so the articles stay together. */
+  .items {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-rows: auto auto 1fr;
+  }
+
+  .item {
+    grid-column: 1 / 4;
+  }
+
+  .project {
+    display: grid;
+    grid-column: 4 / 7;
+    grid-row: 1 / 4;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--spacing-4);
+  }
+
+  .project .picture {
+    grid-column: 1;
+    aspect-ratio: 3 / 2;
+  }
+
+  .project .itemText {
+    grid-column: 1;
+  }
+}
+
+@media (width >= 80rem) {
+  .intro,
+  .peek,
+  .contacts {
+    grid-column: 3 / 9;
+  }
+
+  .square {
+    grid-column: 10 / 13;
+    padding: var(--spacing-rhythm-1);
+  }
+}
