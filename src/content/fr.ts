@@ -26,6 +26,18 @@ export const fr = {
     feed: 'Écrits d’Abdellah Jebar',
   },
   contact: { sentence: 'Au plaisir de vous lire.' },
+  // Home page (0025): the introduction and the Klein square are placeholders until they are written.
+  home: {
+    lead: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.',
+    text: 'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.',
+    square: {
+      label: 'Lorem',
+      text: 'Lorem ipsum dolor sit amet. Consectetur adipiscing elit sed do.',
+    },
+    peek: 'Aperçu',
+    allProjects: 'Tous les projets',
+    allWriting: 'Tous les écrits',
+  },
   placeholder:
     'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
 } as const;
