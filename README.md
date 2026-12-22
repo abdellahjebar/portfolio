@@ -30,6 +30,7 @@ Personal portfolio and engineering notebook, in French and in English.
 | Site defaults | No overscroll bounce, Klein selection, a drawn 12 px scrollbar with sharp corners that takes the footer colour beside the curtain footer, reserved scrollbar space, no tap flash, balanced line breaks, see [decision 0018](docs/decisions/0018-site-defaults.md) |
 | Browser tests | Playwright Test 1.66.0 on the built site, in Chromium, Firefox and WebKit, tests in `e2e/*.spec.ts` beside the Vitest unit tests, no screenshot comparison for now, see [decision 0019](docs/decisions/0019-browser-tests.md) |
 | Default language and addresses | `/` sends every visitor to the English site; each page has an address in each language (`/en/projects/`, `/fr/projets/`), see [decision 0020](docs/decisions/0020-default-language-and-addresses.md) |
+| Page opening and contact | Every page opens with a title at the "title" size and a narrow column on the grid; Contact shows one sentence, the address and two links, the address protected at build time without a script, see [decision 0021](docs/decisions/0021-page-opening-and-contact.md) |
 
 Page structure and content are not decided yet. Every decision is recorded in [`docs/decisions`](docs/decisions/README.md).
 
