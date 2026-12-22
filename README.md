@@ -32,6 +32,7 @@ Personal portfolio and engineering notebook, in French and in English.
 | Default language and addresses | `/` sends every visitor to the English site; each page has an address in each language (`/en/projects/`, `/fr/projets/`), see [decision 0020](docs/decisions/0020-default-language-and-addresses.md) |
 | Page opening and contact | Every page opens with a title at the "title" size and a narrow column on the grid; Contact shows one sentence, the address and two links, the address protected at build time without a script, see [decision 0021](docs/decisions/0021-page-opening-and-contact.md) |
 | Header and phone menu | A 56 px header on every screen; on phones one row with the word Menu, opening a full panel of the four pages without animation, see [decision 0022](docs/decisions/0022-header-and-phone-menu.md) |
+| Article layout | Text in the narrow column, an opening picture across the grid under the title, pictures in three widths with captions, notes in the right margin, date and subjects in the left margin, see [decision 0023](docs/decisions/0023-article-layout.md) |
 
 Page structure and content are not decided yet. Every decision is recorded in [`docs/decisions`](docs/decisions/README.md).
 
