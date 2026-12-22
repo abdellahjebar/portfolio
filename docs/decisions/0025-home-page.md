@@ -92,7 +92,7 @@ What the research and the test showed:
 
 - **The name appears three times** on the home page: in the header, as the title and in the curtain footer. Accepted for now: each has its role (way home, title of the page, signature).
 - **Projects need an opening picture.** The project page is not designed yet; its record must give each project a picture, as articles have.
-- **Until the first project is published,** the project's place in the peek is left out; the two articles stay.
+- **Until the first project is published,** a placeholder project holds its place in the peek and leads to Projects. When projects get their own index, the peek takes the project chosen to show first from it.
 - **The texts are placeholders:** the introduction, the square's content and the summaries.
 - **Tests** check, in both languages and every engine: the title and every block sit on their columns at 4, 8 and 12 columns; the peek shows the latest articles from the index and links to them; the square shows from 40 rem and not under; every link is 44 px high; nothing overflows from 320 px, at text 200 % and zoom 400 %; contrast of at least 4.5 in both themes, the square's text included; no script is added.
 
