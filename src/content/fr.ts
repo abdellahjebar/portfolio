@@ -18,6 +18,13 @@ export const fr = {
     contact: { title: 'Contact', description: 'Lorem ipsum dolor sit amet.' },
   },
   // Contact (0021): the sentence above the address, a placeholder until it is written.
+  article: {
+    previous: 'Précédent',
+    next: 'Suivant',
+    subjects: 'Sujets',
+    around: 'Autres articles',
+    feed: 'Écrits d’Abdellah Jebar',
+  },
   contact: { sentence: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.' },
   placeholder:
     'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',

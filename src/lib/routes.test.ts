@@ -1,5 +1,14 @@
 import { locales } from '@/lib/i18n';
-import { alternatesFor, defaultLocale, locate, pageFor, pageKeys, pages, pathFor } from './routes';
+import {
+  alternatesFor,
+  articlePath,
+  defaultLocale,
+  locate,
+  pageFor,
+  pageKeys,
+  pages,
+  pathFor,
+} from './routes';
 
 describe('page addresses (0020)', () => {
   it('give every page a segment in every language, in lower case, without accents', () => {
@@ -41,6 +50,17 @@ describe('page addresses (0020)', () => {
     expect(locate('/en/about')).toEqual({ locale: 'en', page: 'about' });
     expect(locate('/en/')).toEqual({ locale: 'en' });
     expect(locate('/fr')).toEqual({ locale: 'fr' });
+  });
+
+  it('build the address of an article under Writing, and read it back (0024)', () => {
+    expect(articlePath('fr', 'premier-article')).toBe('/fr/ecrits/premier-article/');
+    expect(articlePath('en', 'first-article')).toBe('/en/writing/first-article/');
+    expect(locate('/fr/ecrits/premier-article/')).toEqual({
+      locale: 'fr',
+      page: 'writing',
+      article: 'premier-article',
+    });
+    expect(locate('/en/writing/Bad_Name/')).toBeUndefined();
   });
 
   it('give nothing for an address outside the table', () => {

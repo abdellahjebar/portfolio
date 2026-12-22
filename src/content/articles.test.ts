@@ -1,0 +1,65 @@
+// @vitest-environment node
+import { articleIds, checkSlugs, parseFrontmatter, type Frontmatter } from './articles';
+
+const valid: Frontmatter = {
+  title: 'Lorem ipsum',
+  slug: 'lorem-ipsum',
+  summary: 'Lorem ipsum dolor sit amet.',
+  date: '2026-12-20',
+  subjects: ['Architecture'],
+};
+
+describe('article frontmatter (0024)', () => {
+  it('accepts a complete frontmatter, with or without an opening picture', () => {
+    expect(parseFrontmatter('a.mdx', valid)).toEqual(valid);
+    const withCover = { ...valid, cover: { alt: 'Lorem' } };
+    expect(parseFrontmatter('a.mdx', withCover)).toEqual(withCover);
+  });
+
+  it('names the file and the field when one is missing or wrong', () => {
+    const noTitle: Partial<Frontmatter> = { ...valid };
+    delete noTitle.title;
+    expect(() => parseFrontmatter('content/articles/x/fr.mdx', noTitle)).toThrow(
+      /content\/articles\/x\/fr\.mdx: .*title/s,
+    );
+    expect(() => parseFrontmatter('a.mdx', { ...valid, date: '20/12/2026' })).toThrow(/date/);
+    expect(() => parseFrontmatter('a.mdx', { ...valid, subjects: [] })).toThrow(/subjects/);
+    expect(() => parseFrontmatter('a.mdx', { ...valid, cover: {} })).toThrow(/cover/);
+  });
+
+  it('refuses a name with capitals, accents or spaces', () => {
+    for (const slug of ['Lorem', 'écrit', 'lorem ipsum', 'lorem--ipsum', '-lorem']) {
+      expect(() => parseFrontmatter('a.mdx', { ...valid, slug }), slug).toThrow(/slug/);
+    }
+  });
+
+  it('refuses a field it does not know', () => {
+    expect(() => parseFrontmatter('a.mdx', { ...valid, draft: true })).toThrow();
+  });
+});
+
+describe('article names', () => {
+  const article = (id: string, locale: 'fr' | 'en', slug: string) => ({
+    id,
+    locale,
+    frontmatter: { ...valid, slug },
+  });
+
+  it('may be the same in two languages', () => {
+    expect(() =>
+      checkSlugs([article('a', 'fr', 'same'), article('a', 'en', 'same')]),
+    ).not.toThrow();
+  });
+
+  it('may not be used twice in one language', () => {
+    expect(() => checkSlugs([article('a', 'fr', 'same'), article('b', 'fr', 'same')])).toThrow(
+      /content\/articles\/b\/fr\.mdx: the name "same" is already used by a/,
+    );
+  });
+});
+
+describe('the articles of the site', () => {
+  it('each exist in French and in English', () => {
+    expect(articleIds().length).toBeGreaterThan(0);
+  });
+});
