@@ -1,11 +1,12 @@
 // The home page (decision 0025): the name across the grid, a rule, an introduction in the narrow column, a peek of
 // the latest work in pictures, links to all projects and all writing, then the contact links. A Klein square sits
-// beside the introduction from 40 rem. The project's place in the peek waits for the first project.
+// beside the introduction from 40 rem. The peek: the project shown first, then the two latest articles.
 /* eslint-disable @next/next/no-img-element */
 import { ContactLinks } from '@/components/contact-links';
 import { latestArticles } from '@/content/articles';
 import { contact } from '@/content/contact';
 import { getDictionary } from '@/content/dictionaries';
+import { featuredProject } from '@/content/projects';
 import { protectedEmailLink } from '@/lib/email-link';
 import type { Locale } from '@/lib/i18n';
 import { articlePath, pathFor } from '@/lib/routes';
@@ -25,6 +26,7 @@ function monthYear(locale: Locale, date: string): string {
 export async function Home({ locale }: { locale: Locale }) {
   const texts = getDictionary(locale);
   const articles = await latestArticles(locale, 2);
+  const project = featuredProject(locale);
   return (
     <div className={styles.home}>
       <h1 className={styles.title}>{texts.site.name}</h1>
@@ -42,8 +44,29 @@ export async function Home({ locale }: { locale: Locale }) {
           {texts.home.peek}
         </h2>
         <ul className={styles.items}>
+          <li className={`${styles.item} ${styles.project}`} data-kind="project">
+            {/* The picture repeats the title beside it: hidden from screen readers. */}
+            <img
+              src={project.image.src}
+              width={project.image.width}
+              height={project.image.height}
+              alt=""
+              loading="lazy"
+              decoding="async"
+              className={styles.picture}
+            />
+            <div className={styles.itemText}>
+              <p className={styles.label}>
+                {texts.pages.projects.title} · <time dateTime={project.year}>{project.year}</time>
+              </p>
+              <a href={project.href} className={styles.itemTitle}>
+                {project.title}
+              </a>
+              <p className={styles.summary}>{project.summary}</p>
+            </div>
+          </li>
           {articles.map((article) => (
-            <li key={article.id} className={styles.item}>
+            <li key={article.id} className={styles.item} data-kind="article">
               {/* The picture repeats the title beside it: hidden from screen readers. */}
               {article.cover ? (
                 <img

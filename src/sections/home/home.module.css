@@ -89,7 +89,7 @@
   grid-template-columns: repeat(4, minmax(0, 1fr));
   column-gap: var(--gutter);
   row-gap: var(--spacing-rhythm-1);
-  margin: var(--spacing-4) 0 0;
+  margin: var(--spacing-rhythm-1) 0 0;
   padding: 0;
   list-style: none;
 }
@@ -197,13 +197,32 @@
     color: inherit;
   }
 
-  /* The articles stacked on the left half of the column, the project's place on the right. */
+  /* The articles stacked on the left half of the column, the project on the right with its picture above its
+     text. The last row takes what the project needs beyond the articles, so the articles stay together. */
   .items {
     grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-rows: auto auto 1fr;
   }
 
   .item {
     grid-column: 1 / 4;
+  }
+
+  .project {
+    display: grid;
+    grid-column: 4 / 7;
+    grid-row: 1 / 4;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--spacing-4);
+  }
+
+  .project .picture {
+    grid-column: 1;
+    aspect-ratio: 3 / 2;
+  }
+
+  .project .itemText {
+    grid-column: 1;
   }
 }
 
