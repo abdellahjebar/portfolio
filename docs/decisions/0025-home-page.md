@@ -1,6 +1,6 @@
 # 0025. Home page: the name, an introduction, a peek of three items and a Klein square
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-22
 - Category: design
 - Amends: [0002](0002-colour.md) (a Klein square on the home page from 40 rem), [0021](0021-page-opening-and-contact.md) (the home page's title spans the grid)
