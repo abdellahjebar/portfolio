@@ -25,7 +25,7 @@ export const fr = {
     around: 'Autres articles',
     feed: 'Écrits d’Abdellah Jebar',
   },
-  contact: { sentence: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.' },
+  contact: { sentence: 'Au plaisir de vous lire.' },
   placeholder:
     'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
 } as const;

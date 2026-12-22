@@ -23,7 +23,7 @@ export const en: Dictionary = {
     around: 'Other articles',
     feed: 'Writing by Abdellah Jebar',
   },
-  contact: { sentence: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.' },
+  contact: { sentence: 'Happy to hear from you.' },
   placeholder:
     'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
 };
