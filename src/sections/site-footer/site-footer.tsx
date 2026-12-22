@@ -3,6 +3,7 @@
 // short screens and in print. The scrollbar beside it takes its colours (0018).
 import { PageLink } from '@/components/site-nav';
 import { ScrollbarTrack } from '@/components/scrollbar-track';
+import { contact } from '@/content/contact';
 import { getDictionary } from '@/content/dictionaries';
 import type { Locale } from '@/lib/i18n';
 import type { PageKey } from '@/lib/routes';
@@ -12,8 +13,6 @@ import styles from './site-footer.module.css';
 const pagesList: PageKey[] = ['projects', 'writing', 'practices', 'about'];
 /** The pages about the site itself, only linked from here. */
 const siteList: PageKey[] = ['colophon', 'contact'];
-
-const github = 'https://github.com/abdellahjebar';
 
 /** The year of the build: the site is rebuilt at least once a year by its dependency updates. */
 const year = new Date().getFullYear();
@@ -55,7 +54,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
               </li>
             ))}
             <li>
-              <a href={github} className={styles.link} rel="me">
+              <a href={contact.github} className={styles.link} rel="me">
                 GitHub
                 <span aria-hidden="true"> ↗</span>
               </a>

@@ -3,6 +3,8 @@ import { notFound } from 'next/navigation';
 import { getDictionary } from '@/content/dictionaries';
 import { isLocale, type Locale } from '@/lib/i18n';
 import { pageFor, pageKeys, pages } from '@/lib/routes';
+import { Contact } from '@/sections/contact/contact';
+import { PageOpening } from '@/sections/page-opening/page-opening';
 import { Alternates } from '../alternates';
 
 // Every page of the table of decision 0020, in its language's segment; no other address is built.
@@ -27,14 +29,15 @@ export async function generateMetadata({ params }: PageProps<'/[lang]/[page]'>):
   return { title: texts.pages[key].title, description: texts.pages[key].description };
 }
 
-// Placeholder page: its title, and lorem ipsum until the content is decided.
+// Every page opens the same way (0021). Contact has its content; the others keep lorem ipsum until it is decided.
 export default async function Page({ params }: PageProps<'/[lang]/[page]'>) {
   const { locale, key, texts } = await resolve(params);
   return (
     <main id="content">
       <Alternates locale={locale} page={key} />
-      <h1>{texts.pages[key].title}</h1>
-      <p>{texts.placeholder}</p>
+      <PageOpening title={texts.pages[key].title}>
+        {key === 'contact' ? <Contact locale={locale} /> : <p>{texts.placeholder}</p>}
+      </PageOpening>
     </main>
   );
 }

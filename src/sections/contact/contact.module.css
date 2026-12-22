@@ -1,0 +1,76 @@
+/*
+ * Contact (decision 0021). From 40 rem one Geist Mono line, the address first; under 40 rem the address alone at
+ * the size of the text, then GitHub and LinkedIn. Left-aligned, 44 px targets. The line wraps item by item; the
+ * address, with no space to break at, breaks only when it cannot fit (text at 200 % on a narrow screen).
+ */
+
+.sentence {
+  margin: 0;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--spacing-6);
+  margin: var(--spacing-rhythm-1) 0 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  font-size-adjust: 0.484;
+  font-weight: var(--font-weight-data);
+  line-height: var(--text-label--line-height);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.link,
+.email a {
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.link:hover,
+.email a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+.link > span {
+  margin-left: 0.35em;
+}
+
+.email {
+  max-width: 100%;
+}
+
+/* inline-block lets the address break; the padding keeps the 44 px target. */
+.email a {
+  display: inline-block;
+  max-width: 100%;
+  padding-block: 0.75rem;
+  overflow-wrap: anywhere;
+  text-transform: none;
+}
+
+@media (width < 40rem) {
+  .email {
+    flex-basis: 100%;
+  }
+
+  .email a {
+    padding-block: 0.5rem;
+    font-family: var(--font-text);
+    font-size: var(--text-step-0);
+    font-size-adjust: none;
+    font-weight: var(--font-weight-reading);
+    line-height: var(--text-step-0--line-height);
+    letter-spacing: normal;
+  }
+}

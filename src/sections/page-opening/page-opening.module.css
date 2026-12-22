@@ -1,0 +1,55 @@
+/*
+ * Page opening (decision 0021). On the page grid of 0010: the full width on 4 columns, columns 1 to 6 on 8,
+ * columns 3 to 8 on 12. The title from 2.5 rem on a phone to 4.5 rem on a computer.
+ */
+
+.opening {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  column-gap: var(--gutter);
+  max-width: calc(var(--container-content) + 2 * var(--margin));
+  margin-inline: auto;
+  padding-left: max(var(--margin), env(safe-area-inset-left));
+  padding-right: max(var(--margin), env(safe-area-inset-right));
+}
+
+.title,
+.column {
+  grid-column: 1 / -1;
+}
+
+@media (width >= 40rem) {
+  .title,
+  .column {
+    grid-column: 1 / 7;
+  }
+}
+
+@media (width >= 80rem) {
+  .title,
+  .column {
+    grid-column: 3 / 9;
+  }
+}
+
+.title {
+  margin: 0;
+  padding-top: var(--spacing-rhythm-2);
+  font-family: var(--font-text);
+  font-size: clamp(2.5rem, 1.5rem + 3.5vw, 4.5rem);
+  font-weight: var(--font-weight-title);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  /* A single long word ("Pratiques") is wider than a 320 px screen when text is set to 200 %: it then breaks, with a
+     hyphen in the page's language, rather than run off the screen (WCAG 1.4.10). At normal sizes nothing breaks. */
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+.column {
+  margin-top: var(--spacing-rhythm-2);
+}
+
+.column > :first-child {
+  margin-top: 0;
+}
