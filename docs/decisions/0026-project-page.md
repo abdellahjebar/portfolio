@@ -1,6 +1,6 @@
 # 0026. Project page: an article with its facts in the left margin
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-23
 - Category: design
 - Amends: [0025](0025-home-page.md) (the peek takes its project from the project index)

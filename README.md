@@ -35,6 +35,7 @@ Personal portfolio and engineering notebook, in French and in English.
 | Article layout | Text in the narrow column, an opening picture across the grid under the title, pictures in three widths with captions, notes in the right margin, date and subjects in the left margin, see [decision 0023](docs/decisions/0023-article-layout.md) |
 | Articles | Written in MDX, one folder per article with its French and English files; a typed index checks every article at build time; code block A on the paper; translated addresses; a full feed per language; no search yet, see [decision 0024](docs/decisions/0024-article-pipeline.md) |
 | Home page | The name across the grid, an introduction in the narrow column, a peek of three items in pictures (a project and the two latest articles), links to all projects and all writing, the contacts; a Klein square beside the introduction from 40 rem, see [decision 0025](docs/decisions/0025-home-page.md) |
+| Project page | A project is an article with its facts in the left margin (year, role, tools, links), under the opening picture on smaller screens; the home page shows the project marked featured, else the newest; projects stay out of the feed, see [decision 0026](docs/decisions/0026-project-page.md) |
 
 Page structure and content are not decided yet. Every decision is recorded in [`docs/decisions`](docs/decisions/README.md).
 
