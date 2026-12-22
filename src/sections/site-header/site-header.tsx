@@ -3,6 +3,7 @@
 // screens and in print.
 import { PhoneMenu } from '@/components/phone-menu';
 import { LanguageSwitch, PageLink } from '@/components/site-nav';
+import { articleAlternates } from '@/content/articles';
 import { contact } from '@/content/contact';
 import { getDictionary } from '@/content/dictionaries';
 import type { Locale } from '@/lib/i18n';
@@ -14,8 +15,9 @@ const menu: PageKey[] = ['projects', 'writing', 'practices', 'about'];
 /** The pages about the site, at the foot of the phone menu. */
 const siteList: PageKey[] = ['colophon', 'contact'];
 
-export function SiteHeader({ locale }: { locale: Locale }) {
+export async function SiteHeader({ locale }: { locale: Locale }) {
   const texts = getDictionary(locale);
+  const articles = await articleAlternates();
   return (
     <>
       <a className={styles.skip} href="#content">
@@ -72,6 +74,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
           </PhoneMenu>
           <div className={styles.language}>
             <LanguageSwitch
+              articles={articles}
               locale={locale}
               linkClassName={styles.link}
               separatorClassName={styles.separator}

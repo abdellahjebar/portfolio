@@ -1,0 +1,241 @@
+/*
+ * An article (decision 0023, D1). On the page grid of 0010. The narrow column of 0021: the full width on 4 columns,
+ * 1 to 6 on 8, 3 to 8 on 12. Pictures in three widths, notes in the right margin and the date in the left margin
+ * from 80 rem.
+ */
+
+.article {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  column-gap: var(--gutter);
+  max-width: calc(var(--container-content) + 2 * var(--margin));
+  margin-inline: auto;
+  padding: 0 max(var(--margin), env(safe-area-inset-right)) var(--spacing-rhythm-2)
+    max(var(--margin), env(safe-area-inset-left));
+}
+
+.body {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+}
+
+.title,
+.body > *,
+.body > :global(.with-note) > *,
+.around {
+  grid-column: 1 / -1;
+  min-width: 0;
+  margin: 0;
+}
+
+@media (width >= 40rem) {
+  .title,
+  .body > *,
+  .body > :global(.with-note) > *,
+  .around {
+    grid-column: 1 / 7;
+  }
+}
+
+@media (width >= 80rem) {
+  .title,
+  .body > *,
+  .body > :global(.with-note) > *,
+  .around {
+    grid-column: 3 / 9;
+  }
+}
+
+/* Opening */
+
+.title {
+  padding-top: var(--spacing-rhythm-2);
+  font-size: clamp(2.5rem, 1.5rem + 3.5vw, 4.5rem);
+  font-weight: var(--font-weight-title);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+.opening {
+  grid-column: 1 / -1;
+  margin: var(--spacing-rhythm-2) 0 0;
+}
+
+.opening img {
+  display: block;
+  width: 100%;
+  height: auto;
+  outline: 1px solid var(--color-rule-soft);
+  outline-offset: -1px;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--spacing-4);
+  margin-top: var(--spacing-rhythm-1) !important;
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  font-size-adjust: 0.484;
+  line-height: 1.75rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+/* Text */
+
+.body > * + * {
+  margin-top: var(--spacing-rhythm-1);
+}
+
+.body > .meta + * {
+  margin-top: var(--spacing-rhythm-2);
+}
+
+.body h2 {
+  margin-top: var(--spacing-rhythm-2);
+  font-size: var(--text-step-0);
+  line-height: var(--text-step-0--line-height);
+  font-weight: var(--font-weight-title);
+}
+
+.body > h2 + *,
+.body > h2 + :global(.with-note) > p {
+  margin-top: 0;
+}
+
+.body p {
+  margin: 0;
+}
+
+.body > :global(.with-note) {
+  display: contents;
+}
+
+.body > :global(.with-note) > p {
+  margin-top: var(--spacing-rhythm-1);
+}
+
+.body sup {
+  font-family: var(--font-mono);
+  font-size: 0.7em;
+  line-height: 0;
+}
+
+.body sup a {
+  padding-inline: 0.1em;
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+.body blockquote {
+  margin-top: var(--spacing-rhythm-2);
+}
+
+.body blockquote p {
+  font-family: var(--font-voice);
+  font-weight: var(--font-weight-voice);
+  font-size: var(--text-step-2);
+  line-height: var(--text-step-2--line-height);
+}
+
+.body > figure {
+  margin-top: var(--spacing-rhythm-2);
+}
+
+/* Notes: under their paragraph, a soft rule at their left. */
+
+.body :global(.note) {
+  margin-top: var(--spacing-3);
+  padding-left: var(--spacing-4);
+  border-left: 1px solid var(--color-rule-soft);
+  color: var(--color-muted);
+  font-size: 0.875rem;
+  line-height: 1.375rem;
+}
+
+.body :global(.note-number) {
+  margin-right: var(--spacing-1);
+  color: var(--color-accent);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+}
+
+/* End */
+
+.around {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--spacing-4);
+  margin-top: var(--spacing-rhythm-2);
+  padding-top: var(--spacing-rhythm-1);
+  border-top: 1px solid var(--color-rule);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  font-size-adjust: 0.484;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.around a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+/* Wide and whole-grid pictures: on 8 columns both take 1 to 8. */
+@media (width >= 40rem) {
+  .body > figure[data-size='wide'],
+  .body > figure[data-size='full'] {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (width >= 80rem) {
+  .body > figure[data-size='wide'] {
+    grid-column: 3 / 11;
+  }
+
+  .body > figure[data-size='full'] {
+    grid-column: 1 / -1;
+  }
+
+  /* The date and subjects in the left margin, beside the first paragraph. */
+  .meta {
+    grid-column: 1 / 3 !important;
+    grid-row: 1;
+    flex-direction: column;
+    margin-top: var(--spacing-rhythm-2) !important;
+  }
+
+  .body > .meta + * {
+    grid-row: 1;
+  }
+
+  .body > :global(.with-note) {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+  }
+
+  .body > :global(.with-note) > p {
+    grid-column: 3 / 9;
+    grid-row: 1;
+  }
+
+  .body > :global(.with-note) > :global(.note) {
+    grid-column: 10 / 13;
+    grid-row: 1;
+    align-self: start;
+    margin-top: var(--spacing-rhythm-1);
+    padding: 0.25rem 0 0;
+    border-left: 0;
+  }
+}
