@@ -26,3 +26,4 @@ Each significant choice is recorded once: the context, the options compared, the
 | [0020](0020-default-language-and-addresses.md) | Default language and addresses: English at `/`, page addresses in each language | technical | Accepted |
 | [0021](0021-page-opening-and-contact.md) | Page opening and contact page: a title and a narrow column, an address and two links | design | Accepted |
 | [0022](0022-header-and-phone-menu.md) | Header at 56 px and a Menu on phones | design | Accepted |
+| [0023](0023-article-layout.md) | Article layout: the column and its margins, an opening picture under the title | design | Proposed |
