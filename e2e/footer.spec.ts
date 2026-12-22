@@ -108,6 +108,29 @@ test('shows a link that receives keyboard focus, instead of leaving it behind th
     .toBe(true);
 });
 
+test.describe('with text at 200 % on a 320 px screen', () => {
+  test.skip(({ isMobile }) => isMobile, 'Screen sizes are set in the test.');
+
+  for (const path of ['/fr/projets/', '/en/projects/']) {
+    test(`${path}: every line and link stays on the screen`, async ({ page }) => {
+      await page.setViewportSize({ width: 320, height: 640 });
+      await page.goto(path);
+      await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
+      // The name is set across the grid and cut by the edges on purpose; it is hidden from screen readers.
+      const over = await page.evaluate(() =>
+        Array.from(document.querySelectorAll('footer *'))
+          .filter((element) => !element.closest('[aria-hidden="true"]'))
+          .filter((element) => {
+            const box = element.getBoundingClientRect();
+            return box.width > 0 && box.right > document.documentElement.clientWidth + 0.5;
+          })
+          .map((element) => element.textContent?.trim()),
+      );
+      expect(over).toEqual([]);
+    });
+  }
+});
+
 test.describe('the name', () => {
   test.skip(({ isMobile }) => isMobile, 'Screen sizes are set in the test.');
 
