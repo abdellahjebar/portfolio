@@ -1,6 +1,6 @@
 # 0027. List pages: Writing as text, Projects with pictures
 
-- Status: Accepted
+- Status: Accepted, amended by [0032](0032-empty-pages.md) (an empty list shows the empty state)
 - Date: 2026-12-23
 - Category: design
 - Revisit when: a list grows long enough to need grouping by year, filters by subject or more than one page, or a project has no picture worth showing
