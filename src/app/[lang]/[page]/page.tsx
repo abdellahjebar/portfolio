@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { getDictionary } from '@/content/dictionaries';
 import { isLocale, type Locale } from '@/lib/i18n';
 import { pageFor, pageKeys, pages } from '@/lib/routes';
+import { Practices } from '@/sections/article/practices';
 import { Contact } from '@/sections/contact/contact';
 import { PageOpening } from '@/sections/page-opening/page-opening';
 import { ProjectList } from '@/sections/project-list/project-list';
@@ -32,9 +33,17 @@ export async function generateMetadata({ params }: PageProps<'/[lang]/[page]'>):
 }
 
 // Every page opens the same way (0021). Contact has its content; Writing and Projects list their entries under the
-// opening (0027); the others keep lorem ipsum until they are decided.
+// opening (0027); Practices is laid out as an article, its title and margin included (0028); the others keep lorem
+// ipsum until they are decided.
 export default async function Page({ params }: PageProps<'/[lang]/[page]'>) {
   const { locale, key, texts } = await resolve(params);
+  if (key === 'practices')
+    return (
+      <main id="content">
+        <Alternates locale={locale} page={key} />
+        <Practices locale={locale} />
+      </main>
+    );
   return (
     <main id="content">
       <Alternates locale={locale} page={key} />

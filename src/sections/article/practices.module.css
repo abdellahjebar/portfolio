@@ -1,0 +1,113 @@
+/*
+ * The Practices page (decision 0028), over the article layout of 0023: numbered sections and practices, a practice's
+ * facts as label and value in the style of a project's facts (0026), a soft rule between practices.
+ */
+
+/* The history link in the margin, 44 px high (WCAG 2.5.5). */
+.meta {
+  align-items: baseline;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.link:hover {
+  color: var(--color-accent);
+}
+
+.link > span {
+  margin-left: 0.35em;
+}
+
+.number {
+  margin-right: var(--spacing-3);
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-data);
+  font-weight: var(--font-weight-data);
+}
+
+.principles {
+  margin-bottom: 0;
+  padding-left: var(--spacing-6);
+}
+
+.principles li + li {
+  margin-top: var(--spacing-2);
+}
+
+.section > h2 {
+  margin-top: 0;
+}
+
+.practice {
+  margin-top: var(--spacing-rhythm-1);
+  padding-top: var(--spacing-rhythm-1);
+  border-top: 1px solid var(--color-rule-soft);
+}
+
+.practice h3,
+.sub {
+  margin: 0;
+  font-size: var(--text-step-0);
+  line-height: var(--text-step-0--line-height);
+  font-weight: var(--font-weight-title);
+}
+
+.practice p {
+  margin-top: var(--spacing-2);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: var(--spacing-4);
+  margin: var(--spacing-3) 0 0;
+  font-size: var(--text-data);
+  line-height: var(--text-data--line-height);
+}
+
+.facts dt {
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  font-size-adjust: 0.484;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.facts dd {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.sub {
+  margin-top: var(--spacing-rhythm-1);
+}
+
+.section > h2 + .sub {
+  margin-top: 0;
+}
+
+.plain,
+.changes {
+  margin: var(--spacing-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.changes time {
+  margin-right: var(--spacing-4);
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-data);
+}
