@@ -34,6 +34,7 @@ export const fr = {
     site: 'Site',
     around: 'Autres projets',
   },
+  lists: { articles: 'Tous les articles', projects: 'Tous les projets', feed: 'Flux RSS' },
   contact: { sentence: 'Au plaisir de vous lire.' },
   // Home page (0025): the introduction and the Klein square are placeholders until they are written.
   home: {

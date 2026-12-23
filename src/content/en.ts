@@ -32,6 +32,7 @@ export const en: Dictionary = {
     site: 'Site',
     around: 'Other projects',
   },
+  lists: { articles: 'All articles', projects: 'All projects', feed: 'RSS feed' },
   contact: { sentence: 'Happy to hear from you.' },
   home: {
     lead: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.',
