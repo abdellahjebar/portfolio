@@ -18,7 +18,7 @@ Grouping by year and filters by subject are left for later.
 | **Form** | O1. One form for both lists. O2. A form for each list, on the same grid and type sizes |
 | **Writing** | W1. Text: the date, the title, a line of summary. W2. The same with each article's opening picture |
 | **Projects** | P1. Pictures: the opening picture, the year and tools, the title, a line of summary. P2. A table of facts: year, project and line, tools, links |
-| **Feed** | R1. A visible link at the top of Writing, besides the link in the page head. R2. The link in the page head only, as today |
+| **Feed** | R1. A visible link at the top of Writing, besides the link in the page head. R2. The link in the page head only, as today. R3. A visible link in the footer of every page, besides the link in the page head |
 
 ## Constraints (pass or fail)
 
@@ -45,11 +45,12 @@ What the research and the test showed:
 - **Projects divide:** pictures in 3 lists of 8, from people whose work is seen (Rauno, Lazaroff, Chimero); text in 5 of 8, from engineers. Brittany Chiang alone gives the facts as a table.
 - **Every site where both lists were measured gives them two forms** (Paco, Anthony Fu, Lazaroff, Shu Ding, Rasmus Andersson): a project is known by what it shows, an article by its title and date.
 - **A feed link is visible in 7 sites of 11,** at the top of the writing page in 5 of them, as a word or a sentence rather than an icon (Thorsten Ball, Julia Evans, Lazaroff).
+- **Checked on a phone with the built pages,** a subscription link at the top of Writing drew the eye for a use few readers have; the footer already holds the links about the site (Colophon, Contact, GitHub).
 - **On the test page,** the table of facts beside the Writing list read as two lists of rules almost alike, and with a few projects it looks empty; the pictures keep the year and tools in their label and carry on the home peek.
 
 ## Decision
 
-**O2, W1, P1, R1.**
+**O2, W1, P1, R3.**
 
 ### Writing
 
@@ -59,7 +60,7 @@ What the research and the test showed:
 
 ### The feed
 
-- **"RSS feed ↗" / "Flux RSS ↗"** under the opening line of Writing, as a label in Geist Mono, 44 px high, the arrow hidden from screen readers. The link in the head of every page stays.
+- **"RSS feed ↗" / "Flux RSS ↗" in the footer of every page,** after GitHub among the links about the site, in their style, 44 px high, the arrow hidden from screen readers. It leads to the feed of the page's language. The link in the head of every page stays.
 
 ### Projects
 
@@ -76,7 +77,7 @@ What the research and the test showed:
 
 - **Each project needs a picture worth showing:** a diagram, a screenshot or a photo. The index already requires one ([0026](0026-project-page.md)).
 - **Grouping by year, filters by subject and more than one page** wait for their own decision, when the lists are long enough.
-- **Tests** check, in both languages and every engine: the date in the left margin from 80 rem and above the title below; projects two per row and then one; every link 44 px high; contrast of at least 4.5 in both themes; nothing overflows from 320 px, at text 200 % and zoom 400 %; the order, newest first; every link leads to a page that exists; the feed link; no script added.
+- **Tests** check, in both languages and every engine: the date in the left margin from 80 rem and above the title below; projects two per row and then one; every link 44 px high; contrast of at least 4.5 in both themes; nothing overflows from 320 px, at text 200 % and zoom 400 %; the order, newest first; every link leads to a page that exists; the feed link in the footer; no script added.
 
 ## Sources
 
