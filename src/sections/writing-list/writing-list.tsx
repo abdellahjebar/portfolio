@@ -3,7 +3,7 @@
 import { getArticles } from '@/content/articles';
 import { getDictionary } from '@/content/dictionaries';
 import type { Locale } from '@/lib/i18n';
-import { articlePath, feedPath } from '@/lib/routes';
+import { articlePath } from '@/lib/routes';
 import styles from './writing-list.module.css';
 
 /** "Dec 21, 2026", "21 déc. 2026": a date written yyyy-mm-dd. */
@@ -14,18 +14,6 @@ function day(locale: Locale, date: string): string {
     year: 'numeric',
     timeZone: 'UTC',
   }).format(new Date(`${date}T00:00:00Z`));
-}
-
-/** The link to the feed, under the opening line of Writing (0027). */
-export function FeedLink({ locale }: { locale: Locale }) {
-  return (
-    <p className={styles.feed}>
-      <a href={feedPath(locale)} type="application/atom+xml">
-        {getDictionary(locale).lists.feed}
-        <span aria-hidden="true">↗</span>
-      </a>
-    </p>
-  );
 }
 
 export async function WritingList({ locale }: { locale: Locale }) {

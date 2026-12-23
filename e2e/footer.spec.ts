@@ -67,7 +67,10 @@ test('waits behind the page and is uncovered at the end', async ({ page }) => {
   expect(top).toBeGreaterThan(0);
 });
 
-test('links the pages, the site pages and GitHub, each 44 px high', async ({ page }) => {
+test('links the pages, the site pages, GitHub and the feed, each 44 px high', async ({
+  page,
+  request,
+}) => {
   await page.goto('/fr/a-propos/');
   const links = footer(page).locator('a');
   await expect(links).toHaveText([
@@ -78,7 +81,12 @@ test('links the pages, the site pages and GitHub, each 44 px high', async ({ pag
     'Colophon',
     'Contact',
     /GitHub/,
+    /Flux RSS/,
   ]);
+  // The feed of the page's language (0027), named without its arrow.
+  const feed = footer(page).locator('a[href="/fr/feed.xml"]');
+  await expect(feed).toHaveAccessibleName('Flux RSS');
+  expect((await request.get('/fr/feed.xml')).status()).toBe(200);
   await expect(footer(page).locator('a[aria-current="page"]')).toHaveText('À propos');
   await expect(footer(page).getByRole('navigation', { name: 'Le site' })).toBeVisible();
   for (const height of await links.evaluateAll((all) =>

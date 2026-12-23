@@ -1,8 +1,8 @@
 // The list pages (decision 0027) at the widths of decision 0011: Writing as text with the date in the left margin
-// from 80 rem, Projects with pictures two per row then one, the feed link, both themes, large text and zoom.
+// from 80 rem, Projects with pictures two per row then one, both themes, large text and zoom.
 import { expect, test, type Page } from '@playwright/test';
 import { locales } from '../src/lib/i18n';
-import { feedPath, pathFor } from '../src/lib/routes';
+import { pathFor } from '../src/lib/routes';
 
 const widths = [320, 360, 390, 639, 640, 768, 1024, 1279, 1280, 1440, 1920];
 
@@ -84,10 +84,7 @@ test.describe('at every width', () => {
 });
 
 for (const locale of locales) {
-  test(`/${locale}/: Writing lists every article, newest first, and offers the feed`, async ({
-    page,
-    request,
-  }) => {
+  test(`/${locale}/: Writing lists every article, newest first`, async ({ page, request }) => {
     await page.goto(pathFor(locale, 'writing'));
     const items = page.locator('main section li');
     await expect(items).toHaveCount(2);
@@ -101,9 +98,6 @@ for (const locale of locales) {
       expect(href.startsWith(pathFor(locale, 'writing')), href).toBe(true);
       expect((await request.get(href)).status(), href).toBe(200);
     }
-    const feed = page.locator(`main a[href="${feedPath(locale)}"]`);
-    await expect(feed).toHaveAccessibleName(locale === 'fr' ? 'Flux RSS' : 'RSS feed');
-    expect((await request.get(feedPath(locale))).status()).toBe(200);
     for (const link of await page.locator('main a').all()) {
       expect(
         (await link.boundingBox())?.height ?? 0,

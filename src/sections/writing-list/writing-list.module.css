@@ -91,32 +91,3 @@
     border-top: 1px solid var(--color-rule-soft);
   }
 }
-
-/* The feed link: a label in Geist Mono, 44 px high, the arrow hidden from screen readers. */
-
-.feed {
-  margin-top: var(--spacing-3);
-}
-
-.feed a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.75rem;
-  color: var(--color-ink);
-  font-family: var(--font-mono);
-  font-size: var(--text-label);
-  font-size-adjust: 0.484;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
-}
-
-.feed a:hover {
-  color: var(--color-accent);
-}
-
-.feed a > span {
-  margin-left: 0.35em;
-}

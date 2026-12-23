@@ -7,7 +7,12 @@ export const en: Dictionary = {
     description: 'Portfolio and engineering notebook.',
   },
   nav: { skip: 'Skip to content', label: 'Main navigation', menu: 'Menu' },
-  footer: { fonts: 'Set in Satoshi, Zodiak and Geist Mono', pages: 'Pages', site: 'The site' },
+  footer: {
+    fonts: 'Set in Satoshi, Zodiak and Geist Mono',
+    pages: 'Pages',
+    site: 'The site',
+    feed: 'RSS feed',
+  },
   pages: {
     projects: { title: 'Projects', description: 'Lorem ipsum dolor sit amet.' },
     writing: { title: 'Writing', description: 'Lorem ipsum dolor sit amet.' },
@@ -32,7 +37,7 @@ export const en: Dictionary = {
     site: 'Site',
     around: 'Other projects',
   },
-  lists: { articles: 'All articles', projects: 'All projects', feed: 'RSS feed' },
+  lists: { articles: 'All articles', projects: 'All projects' },
   contact: { sentence: 'Happy to hear from you.' },
   home: {
     lead: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.',
