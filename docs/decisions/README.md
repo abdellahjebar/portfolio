@@ -33,4 +33,4 @@ Each significant choice is recorded once: the context, the options compared, the
 | [0027](0027-list-pages.md) | List pages: Writing as text, Projects with pictures | design | Accepted |
 | [0028](0028-practices-page.md) | Practices page: a few principles, then the practices with their proof | design | Accepted |
 | [0029](0029-diagram-language.md) | Diagram language: drawn on the grid, in the tokens, made at build | design | Accepted |
-| [0030](0030-practices-by-domain.md) | Practices by domain: a list page, then one page per domain | design | Proposed |
+| [0030](0030-practices-by-domain.md) | Practices by domain: a list page, then one page per domain | design | Accepted |

@@ -1,6 +1,6 @@
 # 0028. Practices page: a few principles, then the practices with their proof
 
-- Status: Accepted
+- Status: Accepted, amended by [0030](0030-practices-by-domain.md) (one page per domain, proof optional)
 - Date: 2026-12-23
 - Category: design
 - Revisit when: a practice changes or is dropped, a principle no longer holds, or the page grows past what a reader can take in one visit

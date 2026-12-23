@@ -1,6 +1,6 @@
 # 0030. Practices by domain: a list page, then one page per domain
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-23
 - Category: design
 - Amends: [0028](0028-practices-page.md) (the four sections and the proof rule)
