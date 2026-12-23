@@ -1,0 +1,95 @@
+/*
+ * The list of Projects (decision 0027). On the page grid of 0010: one project per row on 4 columns, two on 8 (1 to 4
+ * and 5 to 8), two on 12 in columns 3 to 10, the wide width of an article's pictures (0023). The pictures at 3 by 2
+ * with the soft outline of an article's pictures.
+ */
+
+.list {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  column-gap: var(--gutter);
+  max-width: calc(var(--container-content) + 2 * var(--margin));
+  margin: var(--spacing-rhythm-2) auto 0;
+  padding: 0 max(var(--margin), env(safe-area-inset-right)) var(--spacing-rhythm-2)
+    max(var(--margin), env(safe-area-inset-left));
+}
+
+.list ul {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  row-gap: var(--spacing-rhythm-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list li {
+  grid-column: 1 / -1;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.picture {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  margin-bottom: var(--spacing-4);
+  object-fit: cover;
+  outline: 1px solid var(--color-rule-soft);
+  outline-offset: -1px;
+}
+
+.label {
+  margin: 0;
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  font-size-adjust: 0.484;
+  line-height: var(--text-label--line-height);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.title {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--color-ink);
+  font-size: var(--text-step-0);
+  font-weight: var(--font-weight-title);
+  line-height: var(--text-step-0--line-height);
+  text-decoration: none;
+}
+
+.title:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.summary {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+@media (width >= 40rem) {
+  .list li:nth-child(odd) {
+    grid-column: 1 / 5;
+  }
+
+  .list li:nth-child(even) {
+    grid-column: 5 / 9;
+  }
+}
+
+@media (width >= 80rem) {
+  .list li:nth-child(odd) {
+    grid-column: 3 / 7;
+  }
+
+  .list li:nth-child(even) {
+    grid-column: 7 / 11;
+  }
+}

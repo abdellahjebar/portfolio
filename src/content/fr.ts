@@ -7,7 +7,12 @@ export const fr = {
   // Header (0017, 0022): the skip link, the name of the menu for screen readers, the word that opens it on phones.
   nav: { skip: 'Aller au contenu', label: 'Navigation principale', menu: 'Menu' },
   // Footer (0017): the line naming the fonts, and the titles of its two lists.
-  footer: { fonts: 'Composé en Satoshi, Zodiak et Geist Mono', pages: 'Pages', site: 'Le site' },
+  footer: {
+    fonts: 'Composé en Satoshi, Zodiak et Geist Mono',
+    pages: 'Pages',
+    site: 'Le site',
+    feed: 'Flux RSS',
+  },
   // Page names (0017); descriptions and body are placeholders until the content is decided.
   pages: {
     projects: { title: 'Projets', description: 'Lorem ipsum dolor sit amet.' },
@@ -34,6 +39,7 @@ export const fr = {
     site: 'Site',
     around: 'Autres projets',
   },
+  lists: { articles: 'Tous les articles', projects: 'Tous les projets' },
   contact: { sentence: 'Au plaisir de vous lire.' },
   // Home page (0025): the introduction and the Klein square are placeholders until they are written.
   home: {

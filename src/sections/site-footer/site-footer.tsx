@@ -1,12 +1,13 @@
 // The footer of every page (decision 0017): a curtain. The page slides up and uncovers it, on the Klein flat. A line
-// naming the person, the fonts and the year, two lists of links, then the name set across the grid. Released on
+// naming the person, the fonts and the year, two lists of links (the site's with the feed, 0027), then the name set
+// across the grid. Released on
 // short screens and in print. The scrollbar beside it takes its colours (0018).
 import { PageLink } from '@/components/site-nav';
 import { ScrollbarTrack } from '@/components/scrollbar-track';
 import { contact } from '@/content/contact';
 import { getDictionary } from '@/content/dictionaries';
 import type { Locale } from '@/lib/i18n';
-import type { PageKey } from '@/lib/routes';
+import { feedPath, type PageKey } from '@/lib/routes';
 import styles from './site-footer.module.css';
 
 /** The menu of the header, repeated. */
@@ -56,6 +57,13 @@ export function SiteFooter({ locale }: { locale: Locale }) {
             <li>
               <a href={contact.github} className={styles.link} rel="me">
                 GitHub
+                <span aria-hidden="true"> ↗</span>
+              </a>
+            </li>
+            {/* The feed of writing (0024), offered here on every page (0027). */}
+            <li>
+              <a href={feedPath(locale)} className={styles.link} type="application/atom+xml">
+                {texts.footer.feed}
                 <span aria-hidden="true"> ↗</span>
               </a>
             </li>

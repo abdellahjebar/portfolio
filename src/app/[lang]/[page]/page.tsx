@@ -5,6 +5,8 @@ import { isLocale, type Locale } from '@/lib/i18n';
 import { pageFor, pageKeys, pages } from '@/lib/routes';
 import { Contact } from '@/sections/contact/contact';
 import { PageOpening } from '@/sections/page-opening/page-opening';
+import { ProjectList } from '@/sections/project-list/project-list';
+import { WritingList } from '@/sections/writing-list/writing-list';
 import { Alternates } from '../alternates';
 
 // Every page of the table of decision 0020, in its language's segment; no other address is built.
@@ -29,7 +31,8 @@ export async function generateMetadata({ params }: PageProps<'/[lang]/[page]'>):
   return { title: texts.pages[key].title, description: texts.pages[key].description };
 }
 
-// Every page opens the same way (0021). Contact has its content; the others keep lorem ipsum until it is decided.
+// Every page opens the same way (0021). Contact has its content; Writing and Projects list their entries under the
+// opening (0027); the others keep lorem ipsum until they are decided.
 export default async function Page({ params }: PageProps<'/[lang]/[page]'>) {
   const { locale, key, texts } = await resolve(params);
   return (
@@ -38,6 +41,8 @@ export default async function Page({ params }: PageProps<'/[lang]/[page]'>) {
       <PageOpening title={texts.pages[key].title}>
         {key === 'contact' ? <Contact locale={locale} /> : <p>{texts.placeholder}</p>}
       </PageOpening>
+      {key === 'writing' ? <WritingList locale={locale} /> : null}
+      {key === 'projects' ? <ProjectList locale={locale} /> : null}
     </main>
   );
 }

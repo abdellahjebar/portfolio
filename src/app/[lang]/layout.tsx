@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { getDictionary } from '@/content/dictionaries';
 import { fontVariables } from '@/lib/fonts';
 import { isLocale, locales } from '@/lib/i18n';
+import { feedPath } from '@/lib/routes';
 import { SiteFooter } from '@/sections/site-footer/site-footer';
 import { SiteHeader } from '@/sections/site-header/site-header';
 import '../globals.css';
@@ -27,7 +28,7 @@ export async function generateMetadata({ params }: LayoutProps<'/[lang]'>): Prom
     title: { default: site.name, template: `%s · ${site.name}` },
     description: site.description,
     alternates: {
-      types: { 'application/atom+xml': [{ url: `/${lang}/feed.xml`, title: article.feed }] },
+      types: { 'application/atom+xml': [{ url: feedPath(lang), title: article.feed }] },
     },
   };
 }

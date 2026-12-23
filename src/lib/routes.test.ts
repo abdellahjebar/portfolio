@@ -3,6 +3,7 @@ import {
   alternatesFor,
   articlePath,
   defaultLocale,
+  feedPath,
   locate,
   pageFor,
   pageKeys,
@@ -93,6 +94,11 @@ describe('page addresses (0020)', () => {
       expect(locate(pathFor(locale))).toEqual({ locale });
       for (const page of pageKeys) expect(locate(pathFor(locale, page))).toEqual({ locale, page });
     }
+  });
+
+  it('give each language its feed (0024)', () => {
+    expect(feedPath('fr')).toBe('/fr/feed.xml');
+    expect(feedPath('en')).toBe('/en/feed.xml');
   });
 
   it('send every visitor to English by default', () => {

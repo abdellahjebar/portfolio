@@ -74,6 +74,11 @@ export function locate(
     : undefined;
 }
 
+/** The address of a language's feed of writing (0024): /en/feed.xml. */
+export function feedPath(locale: Locale): string {
+  return `/${locale}/feed.xml`;
+}
+
 /** The address of the same page in every language, for hreflang and the language switch. */
 export function alternatesFor(page?: PageKey): Record<Locale, string> {
   return Object.fromEntries(locales.map((locale) => [locale, pathFor(locale, page)])) as Record<
