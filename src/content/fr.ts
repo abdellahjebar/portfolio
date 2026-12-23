@@ -40,6 +40,23 @@ export const fr = {
     around: 'Autres projets',
   },
   lists: { articles: 'Tous les articles', projects: 'Tous les projets' },
+  // Practices (0028): the words around the content of src/content/practices.ts.
+  practices: {
+    updated: 'Mis à jour le',
+    history: 'Historique',
+    principles: 'Principes',
+    why: 'Pourquoi.',
+    how: 'Comment.',
+    proof: 'Preuve',
+    source: 'Source',
+    serves: 'Sert',
+    principle: 'Principe',
+    reading: 'Lectures',
+    shelf: 'Livres de ma bibliothèque',
+    cited: 'Cités dans mes décisions',
+    changes: 'Changements',
+    textDescription: 'Description texte',
+  },
   contact: { sentence: 'Au plaisir de vous lire.' },
   // Home page (0025): the introduction and the Klein square are placeholders until they are written.
   home: {
