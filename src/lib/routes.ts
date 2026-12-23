@@ -31,12 +31,16 @@ export function pageFor(locale: Locale, segment: string): PageKey | undefined {
 /** Names of articles and projects (0024, 0026): lower case, figures and hyphens, no accents, as page segments. */
 export const slugPattern = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
-/** The pages that hold entries of their own: articles under Writing, projects under Projects. */
-export const entryPages = ['writing', 'projects'] as const satisfies readonly PageKey[];
+/** The pages that hold entries of their own: articles under Writing, projects under Projects, domains under Practices. */
+export const entryPages = [
+  'writing',
+  'projects',
+  'practices',
+] as const satisfies readonly PageKey[];
 
 export type EntryPage = (typeof entryPages)[number];
 
-/** The address of an entry under its page: /en/writing/<slug>/, /fr/projets/<slug>/. */
+/** The address of an entry under its page: /en/writing/<slug>/, /fr/projets/<slug>/, /fr/pratiques/<slug>/. */
 export function entryPath(locale: Locale, page: EntryPage, slug: string): string {
   return `${pathFor(locale, page)}${slug}/`;
 }
@@ -51,13 +55,14 @@ export function projectPath(locale: Locale, slug: string): string {
   return entryPath(locale, 'projects', slug);
 }
 
-function isEntryPage(page: PageKey): page is EntryPage {
+export function isEntryPage(page: PageKey): page is EntryPage {
   return (entryPages as readonly PageKey[]).includes(page);
 }
 
 /**
  * The language and page an address points to, from the address alone, so a client component can find them on any
- * page. An article's address gives Writing and the article's name, a project's gives Projects and its name. The
+ * page. An article's address gives Writing and the article's name, a project's gives Projects and its name, a
+ * domain's gives Practices and its name (0030). The
  * final slash is optional. Unknown addresses give undefined.
  */
 export function locate(

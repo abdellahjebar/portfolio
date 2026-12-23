@@ -53,6 +53,10 @@ export const en: Dictionary = {
     cited: 'Cited in my decisions',
     changes: 'Changes',
     textDescription: 'Text description',
+    domains: 'Domains',
+    all: 'All practices',
+    noProof: 'No public proof yet',
+    count: { one: 'practice', other: 'practices' },
   },
   contact: { sentence: 'Happy to hear from you.' },
   home: {

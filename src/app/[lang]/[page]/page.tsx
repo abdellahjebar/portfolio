@@ -33,7 +33,8 @@ export async function generateMetadata({ params }: PageProps<'/[lang]/[page]'>):
 }
 
 // Every page opens the same way (0021). Contact has its content; Writing and Projects list their entries under the
-// opening (0027); Practices is laid out as an article, its title and margin included (0028); the others keep lorem
+// opening (0027); Practices is laid out as an article, its title and margin included, and lists its domains (0028,
+// 0030); the others keep lorem
 // ipsum until they are decided.
 export default async function Page({ params }: PageProps<'/[lang]/[page]'>) {
   const { locale, key, texts } = await resolve(params);

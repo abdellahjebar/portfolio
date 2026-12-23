@@ -1,6 +1,7 @@
 /*
- * The Practices page (decision 0028), over the article layout of 0023: numbered sections and practices, a practice's
- * facts as label and value in the style of a project's facts (0026), a soft rule between practices.
+ * The Practices pages (decisions 0028 and 0030), over the article layout of 0023: the domains as a list between thin
+ * rules in the style of the list pages (0027), numbered practices, a practice's facts as label and value in the style
+ * of a project's facts (0026), a soft rule between practices.
  */
 
 /* The history link in the margin, 44 px high (WCAG 2.5.5). */
@@ -24,6 +25,11 @@
 
 .link > span {
   margin-left: 0.35em;
+}
+
+.link > .back {
+  margin-right: 0.35em;
+  margin-left: 0;
 }
 
 .number {
@@ -53,7 +59,7 @@
   border-top: 1px solid var(--color-rule-soft);
 }
 
-.practice h3,
+.practice h2,
 .sub {
   margin: 0;
   font-size: var(--text-step-0);
@@ -110,4 +116,77 @@
   color: var(--color-muted);
   font-family: var(--font-mono);
   font-size: var(--text-data);
+}
+
+/* A practice without a public proof says so, in muted ink (0030). */
+.none {
+  color: var(--color-muted);
+}
+
+/*
+ * The domains: number, name and count on one line, the description under them. From 40 rem the number hangs in its
+ * own column and the description lines up with the name. When the line is too narrow (a phone, large text), the
+ * count moves under the name instead of pushing the row out of the screen.
+ */
+.domains {
+  margin: var(--spacing-rhythm-1) 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--color-rule-soft);
+}
+
+.domains li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--spacing-4);
+  padding: var(--spacing-3) 0;
+  border-bottom: 1px solid var(--color-rule-soft);
+}
+
+.domains .number {
+  width: 2.5rem;
+  margin: 0;
+}
+
+.domain {
+  display: inline-flex;
+  flex: 1 1 auto;
+  align-items: center;
+  min-width: 0;
+  min-height: 2.75rem;
+  color: var(--color-ink);
+  font-size: var(--text-step-1);
+  line-height: var(--text-step-1--line-height);
+  letter-spacing: var(--text-step-1--letter-spacing);
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+
+.domain:hover {
+  color: var(--color-accent);
+}
+
+.count {
+  margin-left: auto;
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-data);
+  font-weight: var(--font-weight-data);
+}
+
+.domains p {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--color-muted);
+}
+
+@media (width >= 40rem) {
+  .domains li {
+    padding-left: calc(2.5rem + var(--spacing-4));
+  }
+
+  .domains .number {
+    margin-left: calc(-2.5rem - var(--spacing-4));
+  }
 }
