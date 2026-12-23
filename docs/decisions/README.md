@@ -30,3 +30,4 @@ Each significant choice is recorded once: the context, the options compared, the
 | [0024](0024-article-pipeline.md) | How articles are written and built: MDX with a typed index, code block A, translated addresses, a full feed | technical | Accepted |
 | [0025](0025-home-page.md) | Home page: the name, an introduction, a peek of three items and a Klein square | design | Accepted |
 | [0026](0026-project-page.md) | Project page: an article with its facts in the left margin | design | Accepted |
+| [0027](0027-list-pages.md) | List pages: Writing as text, Projects with pictures | design | Accepted |
