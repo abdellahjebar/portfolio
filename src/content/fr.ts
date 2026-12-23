@@ -8,7 +8,6 @@ export const fr = {
   nav: { skip: 'Aller au contenu', label: 'Navigation principale', menu: 'Menu' },
   // Footer (0017): the line naming the fonts, and the titles of its two lists.
   footer: {
-    fonts: 'Composé en Satoshi, Zodiak et Geist Mono',
     pages: 'Pages',
     site: 'Le site',
     feed: 'Flux RSS',

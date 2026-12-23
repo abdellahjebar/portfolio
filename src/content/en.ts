@@ -8,7 +8,6 @@ export const en: Dictionary = {
   },
   nav: { skip: 'Skip to content', label: 'Main navigation', menu: 'Menu' },
   footer: {
-    fonts: 'Set in Satoshi, Zodiak and Geist Mono',
     pages: 'Pages',
     site: 'The site',
     feed: 'RSS feed',
