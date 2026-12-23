@@ -1,6 +1,6 @@
 # 0033. The Klein square holds a quote
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-24
 - Category: design
 - Amends: [0025](0025-home-page.md) (the content of the Klein square is chosen)
