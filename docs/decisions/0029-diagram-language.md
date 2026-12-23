@@ -54,6 +54,7 @@ What the research and the test showed:
 - **On phones, most sites shrink the picture,** and its text falls to 5 or 6 px; only Sam Rose recomposes the diagram. Visualisation guides advise turning it upright, and side scrolling as a last resort.
 - **The shape of the diagram matters more than the tool:** every automatic layout put the eight steps in a band 940 to 1,625 px wide, so its text fell to 5 to 9 px in the column and 3 to 5 px on a phone. The hand-written layout weighs 0.9 KB gzipped, keeps 14 px everywhere, and takes the tokens with no override.
 - **Only inline SVG follows the tokens.** D2 needs `!important` on its palette classes and embeds about 5 KB of fonts; Mermaid needs a browser at build, keeps some fixed tints in the dark theme and repeats ids.
+- **Checked while building the page,** a vertical layout of 272 px left only 268 px in a 320 px computer window with a classic scrollbar and had to scroll; at 264 px it fits there, and the boxes, 176 px wide, still hold the longest label with its inner space.
 - **Pure Klein on the dark paper gives 1.72 to 1;** the accent for text (`--color-accent`) gives 9.46 in light and 9.15 in dark.
 
 | Option | Brand 20 | Legible 20 | Accessible 15 | Upkeep 15 | Effort 15 | Same output 10 | Weight 5 | Score |
@@ -86,7 +87,7 @@ S2 passes S1 only by placing rich graphs, which no diagram of the Practices page
 
 ### Widths and phones
 
-- **Two layouts for each diagram,** written at full size: a wide one (rows of four for a flow) and a vertical one 272 px wide that fits a 320 px phone.
+- **Two layouts for each diagram,** written at full size: a wide one (rows of four for a flow) and a vertical one 264 px wide that fits a 320 px window, even beside a classic 12 px scrollbar (a computer window narrowed to 320 px, or 1280 px zoomed to 400 %).
 - **The figure chooses from its own width** with a container query, not from the screen: the wide layout when it fits at full size, the vertical one below. A diagram is never scaled down.
 - **It sits in a figure of [0023](0023-article-layout.md),** usually the wide width, with its caption.
 
