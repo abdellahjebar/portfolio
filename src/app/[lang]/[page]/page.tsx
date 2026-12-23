@@ -5,6 +5,7 @@ import { isLocale, type Locale } from '@/lib/i18n';
 import { pageFor, pageKeys, pages } from '@/lib/routes';
 import { Contact } from '@/sections/contact/contact';
 import { PageOpening } from '@/sections/page-opening/page-opening';
+import { ProjectList } from '@/sections/project-list/project-list';
 import { FeedLink, WritingList } from '@/sections/writing-list/writing-list';
 import { Alternates } from '../alternates';
 
@@ -42,6 +43,7 @@ export default async function Page({ params }: PageProps<'/[lang]/[page]'>) {
         {key === 'writing' ? <FeedLink locale={locale} /> : null}
       </PageOpening>
       {key === 'writing' ? <WritingList locale={locale} /> : null}
+      {key === 'projects' ? <ProjectList locale={locale} /> : null}
     </main>
   );
 }
