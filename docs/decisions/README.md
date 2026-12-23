@@ -28,7 +28,7 @@ Each significant choice is recorded once: the context, the options compared, the
 | [0022](0022-header-and-phone-menu.md) | Header at 56 px and a Menu on phones | design | Accepted |
 | [0023](0023-article-layout.md) | Article layout: the column and its margins, an opening picture under the title | design | Accepted |
 | [0024](0024-article-pipeline.md) | How articles are written and built: MDX with a typed index, code block A, translated addresses, a full feed | technical | Accepted |
-| [0025](0025-home-page.md) | Home page: the name, an introduction, a peek of three items and a Klein square | design | Accepted, amended by 0026, 0031, 0032 |
+| [0025](0025-home-page.md) | Home page: the name, an introduction, a peek of three items and a Klein square | design | Accepted, amended by 0026, 0031, 0032, 0033 |
 | [0026](0026-project-page.md) | Project page: an article with its facts in the left margin | design | Accepted |
 | [0027](0027-list-pages.md) | List pages: Writing as text, Projects with pictures | design | Accepted, amended by 0032 |
 | [0028](0028-practices-page.md) | Practices page: a few principles, then the practices with their proof | design | Accepted, amended by 0030 |
@@ -36,3 +36,4 @@ Each significant choice is recorded once: the context, the options compared, the
 | [0030](0030-practices-by-domain.md) | Practices by domain: a list page, then one page per domain | design | Accepted, amended by 0032 |
 | [0031](0031-home-texts-now-and-footer.md) | Home page texts, a Now block, a link to Contact, and a footer without its first line | design | Accepted |
 | [0032](0032-empty-pages.md) | Empty pages: one line and a link to where the work lives, and placeholders as drafts | design | Accepted |
+| [0033](0033-klein-square-quote.md) | The Klein square holds a quote | design | Accepted |
