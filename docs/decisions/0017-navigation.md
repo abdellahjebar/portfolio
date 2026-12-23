@@ -1,6 +1,6 @@
 # 0017. Navigation: a fixed one-line header, a curtain footer, FR / EN at the top
 
-- Status: Accepted, amended by [0022](0022-header-and-phone-menu.md) (the header's height and its phone layout)
+- Status: Accepted, amended by [0022](0022-header-and-phone-menu.md) (the header's height and its phone layout), and by [0031](0031-home-texts-now-and-footer.md) (the footer without its first line)
 - Date: 2026-12-21
 - Category: design
 - Revisit when: the header needs a sixth entry, the site gains a third language, the fixed header hides content when zoomed or on a real phone, or the curtain footer gets in the way of a component that stacks above the page

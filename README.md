@@ -40,6 +40,7 @@ Personal portfolio and engineering notebook, in French and in English.
 | Practices page | A few principles, then the practices in four sections that follow the work, each with its why, its how, a public proof, a source and the principle it serves; nothing shown without a proof, see [decision 0028](docs/decisions/0028-practices-page.md) |
 | Diagram language | Diagrams drawn as inline SVG at build on the 4 px grid and in the tokens: 1 px ink strokes, one element in the accent, open chevrons, real text of 12 px or more, a wide and a vertical layout chosen by the figure's width, a text description, see [decision 0029](docs/decisions/0029-diagram-language.md) |
 | Practices by domain | Practices lists its principles and its domains, ordered by importance; each domain has its own page in the article layout, with its practices, a proof when there is one and "No public proof yet" when there is not, see [decision 0030](docs/decisions/0030-practices-by-domain.md) |
+| Home texts and footer | The owner's introduction, a "Contact →" link in place of the contact links, and a dated Now block beside the Klein square; the footer without its line naming the person, the fonts and the year, see [decision 0031](docs/decisions/0031-home-texts-now-and-footer.md) |
 
 Page structure and content are not decided yet. Every decision is recorded in [`docs/decisions`](docs/decisions/README.md).
 
