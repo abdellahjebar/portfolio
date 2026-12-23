@@ -1,7 +1,7 @@
 /*
- * The home page (decision 0025), on the page grid of 0010. The name across the grid; the introduction, the peek, the
- * links and the contacts in the narrow column of 0021 (full width on 4 columns, 1 to 6 on 8, 3 to 8 on 12); the
- * Klein square in columns 7 to 8 on 8 and 10 to 12 on 12, none on 4.
+ * The home page (decisions 0025 and 0031), on the page grid of 0010. The name across the grid; the introduction
+ * with its link to Contact and Now, the peek and the links in the narrow column of 0021 (full width on 4 columns,
+ * 1 to 6 on 8, 3 to 8 on 12); the Klein square in columns 7 to 8 on 8 and 10 to 12 on 12, none on 4.
  */
 
 .home {
@@ -163,14 +163,47 @@
   text-underline-offset: 0.2em;
 }
 
-.contacts {
+.intro > .more {
+  margin: 0;
+}
+
+/* Now (0031): a label, one paragraph, the month of the last update in the label style without capitals. */
+.now {
   margin-top: var(--spacing-rhythm-1);
+}
+
+.nowText {
+  margin: var(--spacing-rhythm-1) 0 0;
+}
+
+/* A link inside a sentence keeps its line's height (WCAG 2.5.8 exempts it from the target size). */
+.inline {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.inline:hover {
+  color: var(--color-accent);
+}
+
+.inline > span {
+  margin-left: 0.2em;
+}
+
+.updated {
+  margin: var(--spacing-3) 0 0;
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  font-weight: var(--font-weight-data);
+  line-height: var(--text-label--line-height);
 }
 
 @media (width >= 40rem) {
   .intro,
-  .peek,
-  .contacts {
+  .peek {
     grid-column: 1 / 7;
   }
 
@@ -228,8 +261,7 @@
 
 @media (width >= 80rem) {
   .intro,
-  .peek,
-  .contacts {
+  .peek {
     grid-column: 3 / 9;
   }
 

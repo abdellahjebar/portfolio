@@ -1,7 +1,9 @@
-// The home page (decisions 0025 and 0026) at the widths of decision 0011: the name across the grid, the narrow column, the
-// Klein square from 40 rem, the peek of the latest articles, the links, both themes, both languages, large text
-// and zoom.
+// The home page (decisions 0025, 0026 and 0031) at the widths of decision 0011: the name across the grid, the narrow
+// column with the introduction, the link to Contact and Now, the Klein square from 40 rem, the peek of the latest
+// articles, the links, both themes, both languages, large text and zoom.
 import { expect, test, type Page } from '@playwright/test';
+import { contact } from '../src/content/contact';
+import { getDictionary } from '../src/content/dictionaries';
 import { locales } from '../src/lib/i18n';
 import { pathFor, projectPath } from '../src/lib/routes';
 
@@ -71,15 +73,15 @@ test.describe('at every width', () => {
       const title = await box(page, 'main h1');
       const intro = await box(page, 'main [data-part="intro"]');
       const peek = await box(page, 'main section[aria-labelledby="peek"]');
-      const contacts = await box(page, 'main [data-part="contacts"]');
+      const now = await box(page, 'main section[aria-labelledby="now"]');
 
       // The name starts on the grid's edge; the rule spans the grid.
       expect(Math.abs(title.left - rule.left)).toBeLessThan(1);
-      // The introduction, the peek and the contacts share the narrow column.
-      for (const part of [peek, contacts]) {
-        expect(Math.abs(part.left - intro.left)).toBeLessThan(1);
-        expect(Math.abs(part.width - intro.width)).toBeLessThan(1);
-      }
+      // The introduction and the peek share the narrow column; Now sits inside the introduction, before the peek.
+      expect(Math.abs(peek.left - intro.left)).toBeLessThan(1);
+      expect(Math.abs(peek.width - intro.width)).toBeLessThan(1);
+      expect(Math.abs(now.left - intro.left)).toBeLessThan(1);
+      expect(now.bottom).toBeLessThanOrEqual(peek.top);
       // The peek: the project first on a phone; from 40 rem on the right, level with the first article.
       const project = await box(page, 'main li[data-kind="project"]');
       const first = await box(page, 'main li[data-kind="article"]');
@@ -145,12 +147,53 @@ for (const locale of locales) {
     await expect(
       page.locator('main section[aria-labelledby="peek"] > p a[href="' + writing + '"]'),
     ).toBeVisible();
+    // Every link that stands alone is 44 px high; a link inside a sentence keeps its line (0031, WCAG 2.5.8).
     for (const link of await page.locator('main a').all()) {
+      if (await link.evaluate((element) => /nowText/.test(element.parentElement?.className ?? '')))
+        continue;
       const height = (await link.boundingBox())?.height ?? 0;
       expect(height, await link.innerText()).toBeGreaterThanOrEqual(44);
     }
   });
+
+  test(`/${locale}/: the introduction, then Contact, then Now with its link and its month; no contact links`, async ({
+    page,
+  }) => {
+    const words = getDictionary(locale).home;
+    await page.goto(pathFor(locale));
+    const intro = page.locator('main [data-part="intro"]');
+    await expect(intro.locator('p').nth(0)).toHaveText(words.lead);
+    await expect(intro.locator('p').nth(1)).toHaveText(words.text);
+    const toContact = intro.locator(`a[href="${pathFor(locale, 'contact')}"]`);
+    await expect(toContact).toContainText(words.contact);
+    const now = intro.locator('section[aria-labelledby="now"]');
+    await expect(now.locator('h2')).toHaveText(words.now.label);
+    await expect(now.locator('p').first()).toContainText(words.now.before.trim());
+    await expect(now.locator('p').first()).toContainText(words.now.after.trim());
+    const link = now.locator('a');
+    await expect(link).toHaveCount(1);
+    await expect(link).toHaveAttribute('href', words.now.link.href);
+    expect(words.now.link.href.startsWith(`${contact.github}/`)).toBe(true);
+    expect(words.now.updated).toMatch(/^\d{4}-(0[1-9]|1[0-2])$/);
+    await expect(now.locator('time')).toHaveAttribute('datetime', words.now.updated);
+    // The order on the page: the two sentences, the link to Contact, Now, then the peek.
+    const order = await page
+      .locator('main [data-part="intro"] > *, main section[aria-labelledby="peek"]')
+      .evaluateAll((nodes) =>
+        nodes.map((node) => node.tagName + (node.querySelector('a') ? '+a' : '')),
+      );
+    expect(order).toEqual(['P', 'P', 'P+a', 'SECTION+a', 'SECTION+a']);
+    // The contact links stay on the Contact page and in the footer, not here.
+    await expect(page.locator(`main a[href="${contact.linkedin}"]`)).toHaveCount(0);
+    await expect(page.locator('main a[href^="mailto:"]')).toHaveCount(0);
+  });
 }
+
+test('both languages show the same month and the same link in Now', () => {
+  const [fr, en] = [getDictionary('fr').home.now, getDictionary('en').home.now];
+  expect(en.updated).toBe(fr.updated);
+  expect(en.link.href).toBe(fr.link.href);
+});
 
 for (const colorScheme of ['light', 'dark'] as const) {
   test(`in the ${colorScheme} theme: every text at 4.5:1 on its background, the square included`, async ({

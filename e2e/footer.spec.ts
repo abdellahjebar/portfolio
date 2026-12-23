@@ -1,4 +1,4 @@
-// The curtain footer of decision 0017 and the scrollbar beside it (0018).
+// The curtain footer of decision 0017, without its first line since 0031, and the scrollbar beside it (0018).
 import { expect, test, type Page } from '@playwright/test';
 
 const flat = {
@@ -196,4 +196,14 @@ test.describe('released', () => {
     await page.emulateMedia({ media: 'print' });
     await expect(footer(page)).toHaveCSS('position', 'static');
   });
+});
+
+test('the footer opens with its lists: no line naming the person, the fonts and the year (0031)', async ({
+  page,
+}) => {
+  await page.goto('/en/');
+  const first = footer(page).locator('div > *').first();
+  await expect(first).toHaveJSProperty('tagName', 'NAV');
+  await expect(footer(page)).not.toContainText('Satoshi');
+  await expect(footer(page)).not.toContainText(String(new Date().getFullYear()));
 });

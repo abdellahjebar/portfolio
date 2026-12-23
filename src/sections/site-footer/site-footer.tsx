@@ -1,6 +1,5 @@
-// The footer of every page (decision 0017): a curtain. The page slides up and uncovers it, on the Klein flat. A line
-// naming the person, the fonts and the year, two lists of links (the site's with the feed, 0027), then the name set
-// across the grid. Released on
+// The footer of every page (decisions 0017 and 0031): a curtain. The page slides up and uncovers it, on the Klein
+// flat. Two lists of links (the site's with the feed, 0027), then the name set across the grid. Released on
 // short screens and in print. The scrollbar beside it takes its colours (0018).
 import { PageLink } from '@/components/site-nav';
 import { ScrollbarTrack } from '@/components/scrollbar-track';
@@ -15,19 +14,11 @@ const pagesList: PageKey[] = ['projects', 'writing', 'practices', 'about'];
 /** The pages about the site itself, only linked from here. */
 const siteList: PageKey[] = ['colophon', 'contact'];
 
-/** The year of the build: the site is rebuilt at least once a year by its dependency updates. */
-const year = new Date().getFullYear();
-
 export function SiteFooter({ locale }: { locale: Locale }) {
   const texts = getDictionary(locale);
   return (
     <footer className={styles.footer} data-curtain="">
       <div className={styles.row}>
-        <p className={`${styles.small} ${styles.who}`}>
-          {texts.site.name}
-          <br />
-          {texts.footer.fonts} · {year}
-        </p>
         <nav className={styles.pages} aria-labelledby="footer-pages">
           <h2 id="footer-pages" className={styles.small}>
             {texts.footer.pages}

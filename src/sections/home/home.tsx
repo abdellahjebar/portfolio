@@ -1,18 +1,14 @@
-// The home page (decision 0025): the name across the grid, a rule, an introduction in the narrow column, a peek of
-// the latest work in pictures, links to all projects and all writing, then the contact links. A Klein square sits
-// beside the introduction from 40 rem. The peek: the project shown first (0026), then the two latest articles.
+// The home page (decisions 0025 and 0031): the name across the grid, a rule, the introduction in the narrow column
+// with a link to Contact and what the owner is doing now, then a peek of the latest work in pictures and links to all
+// projects and all writing. A Klein square sits beside the introduction from 40 rem. The peek: the project shown
+// first (0026), then the two latest articles.
 /* eslint-disable @next/next/no-img-element */
-import { ContactLinks } from '@/components/contact-links';
 import { latestArticles } from '@/content/articles';
-import { contact } from '@/content/contact';
 import { getDictionary } from '@/content/dictionaries';
 import { featuredProject } from '@/content/projects';
-import { protectedEmailLink } from '@/lib/email-link';
 import type { Locale } from '@/lib/i18n';
 import { articlePath, pathFor, projectPath } from '@/lib/routes';
 import styles from './home.module.css';
-
-const emailLink = protectedEmailLink(contact.email);
 
 /** "Dec 2026", "déc. 2026": the month and year of a date written yyyy-mm-dd. */
 function monthYear(locale: Locale, date: string): string {
@@ -21,6 +17,15 @@ function monthYear(locale: Locale, date: string): string {
     year: 'numeric',
     timeZone: 'UTC',
   }).format(new Date(`${date}T00:00:00Z`));
+}
+
+/** "December 2026", "décembre 2026": a month written yyyy-mm. */
+function month(locale: Locale, value: string): string {
+  return new Intl.DateTimeFormat(locale, {
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).format(new Date(`${value}-01T00:00:00Z`));
 }
 
 export async function Home({ locale }: { locale: Locale }) {
@@ -34,6 +39,33 @@ export async function Home({ locale }: { locale: Locale }) {
       <div className={styles.intro} data-part="intro">
         <p className={styles.lead}>{texts.home.lead}</p>
         <p className={styles.text}>{texts.home.text}</p>
+        <p className={styles.more}>
+          <a href={pathFor(locale, 'contact')}>
+            {texts.home.contact}
+            <span aria-hidden="true">→</span>
+          </a>
+        </p>
+        <section className={styles.now} aria-labelledby="now">
+          <h2 id="now" className={styles.label}>
+            {texts.home.now.label}
+          </h2>
+          <p className={styles.nowText}>
+            {texts.home.now.before}
+            <a href={texts.home.now.link.href} className={styles.inline}>
+              {texts.home.now.link.label}
+              <span aria-hidden="true">↗</span>
+            </a>
+            {texts.home.now.after}
+          </p>
+          <p className={styles.updated}>
+            <time dateTime={texts.home.now.updated}>
+              {texts.home.now.updatedLabel.replace(
+                '{month}',
+                month(locale, texts.home.now.updated),
+              )}
+            </time>
+          </p>
+        </section>
       </div>
       <div className={styles.square} data-part="square">
         <p className={styles.label}>{texts.home.square.label}</p>
@@ -118,9 +150,6 @@ export async function Home({ locale }: { locale: Locale }) {
           </a>
         </p>
       </section>
-      <div className={styles.contacts} data-part="contacts">
-        <ContactLinks emailHtml={emailLink} github={contact.github} linkedin={contact.linkedin} />
-      </div>
     </div>
   );
 }
