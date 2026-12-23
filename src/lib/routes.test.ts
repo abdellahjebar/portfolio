@@ -4,6 +4,7 @@ import {
   articlePath,
   defaultLocale,
   feedPath,
+  entryPath,
   locate,
   pageFor,
   pageKeys,
@@ -74,6 +75,16 @@ describe('page addresses (0020)', () => {
       entry: 'first-project',
     });
     expect(locate('/fr/projets/Mauvais_Nom/')).toBeUndefined();
+  });
+
+  it('read the address of a domain under Practices back (0030)', () => {
+    expect(entryPath('fr', 'practices', 'securite')).toBe('/fr/pratiques/securite/');
+    expect(locate('/en/practices/security/')).toEqual({
+      locale: 'en',
+      page: 'practices',
+      entry: 'security',
+    });
+    expect(locate('/fr/pratiques/Mauvais_Nom/')).toBeUndefined();
   });
 
   it('give nothing for an address outside the table', () => {
