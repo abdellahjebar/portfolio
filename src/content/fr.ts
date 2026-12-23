@@ -61,10 +61,20 @@ export const fr = {
     count: { one: 'pratique', other: 'pratiques' },
   },
   contact: { sentence: 'Au plaisir de vous lire.' },
-  // Home page (0025): the introduction and the Klein square are placeholders until they are written.
+  // Home page (0025, 0031): the owner's introduction, a link to Contact, and what he is doing now, dated by its
+  // month (yyyy-mm). The Klein square stays a placeholder until its content is chosen.
   home: {
-    lead: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.',
-    text: 'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.',
+    lead: "bonjour. Je suis ingénieur logiciel backend. J'aime l'architecture et la conception de systèmes, et j'ai un faible pour le design et les interfaces.",
+    text: "En dehors de la technique, j'écris des articles, je regarde des films et j'écoute beaucoup de musique.",
+    contact: 'Contact',
+    now: {
+      label: 'En ce moment',
+      before: 'Apprendre le design tactique et stratégique, et construire ',
+      link: { label: 'Paraphe', href: 'https://github.com/abdellahjebar/paraphe' },
+      after: ', un outil qui suit la validation des documents de chantier sans tableur.',
+      updated: '2026-12',
+      updatedLabel: 'Mis à jour en {month}',
+    },
     square: {
       label: 'Lorem',
       text: 'Lorem ipsum dolor sit amet. Consectetur adipiscing elit sed do.',

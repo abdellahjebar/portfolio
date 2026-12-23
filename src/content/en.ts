@@ -59,8 +59,17 @@ export const en: Dictionary = {
   },
   contact: { sentence: 'Happy to hear from you.' },
   home: {
-    lead: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.',
-    text: 'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.',
+    lead: "hi. I'm a backend software engineer who likes architecture and system design, with a soft spot for design and user interfaces.",
+    text: 'Other than tech, I enjoy writing articles, watching movies, and listening to a lot of music.',
+    contact: 'Contact',
+    now: {
+      label: 'Now',
+      before: 'Learning tactical and strategic design, and building ',
+      link: { label: 'Paraphe', href: 'https://github.com/abdellahjebar/paraphe' },
+      after: ', a tool that tracks the approval of construction documents without a spreadsheet.',
+      updated: '2026-12',
+      updatedLabel: 'Updated {month}',
+    },
     square: {
       label: 'Lorem',
       text: 'Lorem ipsum dolor sit amet. Consectetur adipiscing elit sed do.',
