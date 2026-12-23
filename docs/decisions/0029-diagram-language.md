@@ -1,6 +1,6 @@
 # 0029. Diagram language: drawn on the grid, in the tokens, made at build
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-23
 - Category: design
 - Revisit when: a diagram needs more than about twelve elements, a non-linear graph has to be placed (an architecture), or a text-to-diagram tool reaches a stable version that writes real text in the tokens

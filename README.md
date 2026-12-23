@@ -38,6 +38,7 @@ Personal portfolio and engineering notebook, in French and in English.
 | Project page | A project is an article with its facts in the left margin (year, role, tools, links), under the opening picture on smaller screens; the home page shows the project marked featured, else the newest; projects stay out of the feed, see [decision 0026](docs/decisions/0026-project-page.md) |
 | List pages | Writing lists its articles as text, the date in the left margin; Projects shows its projects with their pictures, two per row; a feed link in the footer, see [decision 0027](docs/decisions/0027-list-pages.md) |
 | Practices page | A few principles, then the practices in four sections that follow the work, each with its why, its how, a public proof, a source and the principle it serves; nothing shown without a proof, see [decision 0028](docs/decisions/0028-practices-page.md) |
+| Diagram language | Diagrams drawn as inline SVG at build on the 4 px grid and in the tokens: 1 px ink strokes, one element in the accent, open chevrons, real text of 12 px or more, a wide and a vertical layout chosen by the figure's width, a text description, see [decision 0029](docs/decisions/0029-diagram-language.md) |
 
 Page structure and content are not decided yet. Every decision is recorded in [`docs/decisions`](docs/decisions/README.md).
 
