@@ -203,10 +203,9 @@ for (const locale of locales) {
     for (const path of [pathFor(locale, 'practices'), domainPath(locale, withDiagram(locale))]) {
       await page.goto(path);
       for (const target of await page.locator('main a, main summary').all()) {
-        expect(
-          (await target.boundingBox())?.height ?? 0,
-          `${path}: ${await target.innerText()}`,
-        ).toBeGreaterThanOrEqual(44);
+        // Rounded to the hundredth: Firefox can report 43.99998 for a box of 44 px placed at a fractional position.
+        const height = Math.round(((await target.boundingBox())?.height ?? 0) * 100) / 100;
+        expect(height, `${path}: ${await target.innerText()}`).toBeGreaterThanOrEqual(44);
       }
     }
   });
