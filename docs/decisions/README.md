@@ -31,3 +31,4 @@ Each significant choice is recorded once: the context, the options compared, the
 | [0025](0025-home-page.md) | Home page: the name, an introduction, a peek of three items and a Klein square | design | Accepted |
 | [0026](0026-project-page.md) | Project page: an article with its facts in the left margin | design | Accepted |
 | [0027](0027-list-pages.md) | List pages: Writing as text, Projects with pictures | design | Accepted |
+| [0028](0028-practices-page.md) | Practices page: a few principles, then the practices with their proof | design | Accepted |

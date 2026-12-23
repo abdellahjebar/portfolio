@@ -37,6 +37,7 @@ Personal portfolio and engineering notebook, in French and in English.
 | Home page | The name across the grid, an introduction in the narrow column, a peek of three items in pictures (a project and the two latest articles), links to all projects and all writing, the contacts; a Klein square beside the introduction from 40 rem, see [decision 0025](docs/decisions/0025-home-page.md) |
 | Project page | A project is an article with its facts in the left margin (year, role, tools, links), under the opening picture on smaller screens; the home page shows the project marked featured, else the newest; projects stay out of the feed, see [decision 0026](docs/decisions/0026-project-page.md) |
 | List pages | Writing lists its articles as text, the date in the left margin; Projects shows its projects with their pictures, two per row; a feed link in the footer, see [decision 0027](docs/decisions/0027-list-pages.md) |
+| Practices page | A few principles, then the practices in four sections that follow the work, each with its why, its how, a public proof, a source and the principle it serves; nothing shown without a proof, see [decision 0028](docs/decisions/0028-practices-page.md) |
 
 Page structure and content are not decided yet. Every decision is recorded in [`docs/decisions`](docs/decisions/README.md).
 
