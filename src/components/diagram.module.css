@@ -1,0 +1,130 @@
+/*
+ * A flow diagram (decision 0029). Its place on the grid is set by the article, as a wide figure. Lines and text read
+ * the tokens, so the dark theme follows on its own; the accent is --color-accent, never --color-accent-fill, which
+ * stays true Klein in the dark theme and falls to 1.72 to 1 on the dark paper.
+ */
+
+/* The figure chooses its layout from its own width: the wide one needs 688 px at full size (wideWidth). */
+.figure {
+  container-type: inline-size;
+}
+
+.wide,
+.vertical {
+  color: var(--color-ink);
+}
+
+.vertical {
+  display: none;
+}
+
+/* Where the figure is narrower than the vertical layout (a 320 px window with a classic scrollbar: 268 px), the
+   drawing scrolls inside its figure rather than shrink or spill over the margin (WCAG 1.4.10 allows it for a
+   diagram). */
+.vertical {
+  overflow-x: auto;
+}
+
+@container (width < 688px) {
+  .wide {
+    display: none;
+  }
+
+  .vertical {
+    display: block;
+  }
+}
+
+.svg {
+  display: block;
+  max-width: none;
+  height: auto;
+  margin-inline: auto;
+}
+
+.box {
+  fill: var(--color-paper);
+  stroke: var(--color-ink);
+  stroke-width: 1;
+}
+
+/* The one element that matters: the accent and a heavier stroke, so colour is never the only sign (WCAG 1.4.1). */
+.box.accent {
+  stroke: var(--color-accent);
+  stroke-width: 2;
+}
+
+.label {
+  fill: var(--color-ink);
+  font-family: var(--font-text);
+  font-size: 14px;
+  font-weight: var(--font-weight-title);
+}
+
+.ref,
+.backLabel {
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.ref {
+  fill: var(--color-muted);
+}
+
+.link {
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-width: 1;
+}
+
+.back {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 1;
+}
+
+.backLabel {
+  fill: var(--color-accent);
+}
+
+.head,
+.headAccent {
+  fill: none;
+  stroke-width: 1.25;
+}
+
+.head {
+  stroke: var(--color-ink);
+}
+
+.headAccent {
+  stroke: var(--color-accent);
+}
+
+/* The text description: the same content as a list, under the caption. */
+.text {
+  color: var(--color-muted);
+  font-size: var(--text-data);
+  line-height: var(--text-data--line-height);
+}
+
+/* A list item keeps the disclosure triangle; its line is 44 px high (WCAG 2.5.5). */
+.text summary {
+  display: list-item;
+  width: fit-content;
+  line-height: 2.75rem;
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  font-size-adjust: 0.484;
+  letter-spacing: 0.02em;
+}
+
+.text ol {
+  margin: 0;
+  padding-left: var(--spacing-6);
+}
+
+.text p {
+  margin-top: var(--spacing-2);
+}
