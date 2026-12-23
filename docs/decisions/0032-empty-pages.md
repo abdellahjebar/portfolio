@@ -1,6 +1,6 @@
 # 0032. Empty pages: one line and a link to where the work lives, and placeholders as drafts
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-23
 - Category: design
 - Amends: [0025](0025-home-page.md) (the peek is hidden while nothing is published), [0027](0027-list-pages.md) (an empty list shows the empty state), [0030](0030-practices-by-domain.md) (Practices shows the empty state until a domain is published)

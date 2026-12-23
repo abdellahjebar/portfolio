@@ -1,6 +1,6 @@
 # 0030. Practices by domain: a list page, then one page per domain
 
-- Status: Accepted
+- Status: Accepted, amended by [0032](0032-empty-pages.md) (Practices shows the empty state until a domain is published)
 - Date: 2026-12-23
 - Category: design
 - Amends: [0028](0028-practices-page.md) (the four sections and the proof rule)
