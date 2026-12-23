@@ -24,7 +24,6 @@ async function shownDiagram(page: Page) {
         count: number;
         width: number;
         figure: number;
-        scrolls: boolean;
         smallest: number;
       }>((resolve) =>
         requestAnimationFrame(() =>
@@ -37,10 +36,6 @@ async function shownDiagram(page: Page) {
               count: shown.length,
               width: svg?.getBoundingClientRect().width ?? 0,
               figure: figure.getBoundingClientRect().width,
-              scrolls:
-                !!svg?.parentElement &&
-                getComputedStyle(svg.parentElement).overflowX === 'auto' &&
-                svg.parentElement.scrollWidth > svg.parentElement.clientWidth,
               smallest: Math.min(
                 ...Array.from(svg?.querySelectorAll('text') ?? []).map((text) =>
                   parseFloat(getComputedStyle(text).fontSize),
@@ -65,10 +60,9 @@ test.describe('at every width', () => {
       await noPageOverflow(page);
       const diagram = await shownDiagram(page);
       expect(diagram.count).toBe(1);
-      // The wide layout when the figure holds its 688 px, the vertical one of 272 px below; never scaled.
-      expect(diagram.width).toBe(diagram.figure >= 688 ? 688 : 272);
-      // Narrower than 272 px (320 px with a classic scrollbar), the drawing scrolls inside its figure.
-      if (diagram.width > diagram.figure) expect(diagram.scrolls).toBe(true);
+      // The wide layout when the figure holds its 688 px, the vertical one of 264 px below; never scaled.
+      expect(diagram.width).toBe(diagram.figure >= 688 ? 688 : 264);
+      expect(diagram.width).toBeLessThanOrEqual(diagram.figure);
       expect(diagram.smallest).toBeGreaterThanOrEqual(12);
     });
   }
@@ -217,7 +211,7 @@ test('on a phone: nothing sideways, the vertical diagram', async ({ page, isMobi
   test.skip(!isMobile, 'Phones only.');
   await page.goto('/en/practices/');
   await noPageOverflow(page);
-  expect((await shownDiagram(page)).width).toBe(272);
+  expect((await shownDiagram(page)).width).toBe(264);
 });
 
 test('the diagram never uses the fill accent, which fails on the dark paper', async ({ page }) => {

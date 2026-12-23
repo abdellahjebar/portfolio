@@ -18,13 +18,6 @@
   display: none;
 }
 
-/* Where the figure is narrower than the vertical layout (a 320 px window with a classic scrollbar: 268 px), the
-   drawing scrolls inside its figure rather than shrink or spill over the margin (WCAG 1.4.10 allows it for a
-   diagram). */
-.vertical {
-  overflow-x: auto;
-}
-
 @container (width < 688px) {
   .wide {
     display: none;

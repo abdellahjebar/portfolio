@@ -70,10 +70,10 @@ describe('the wide layout', () => {
 describe('the vertical layout', () => {
   const layout = verticalLayout(flow);
 
-  it('is 272 px wide, so it fits a 320 px phone with its margins', () => {
-    expect(layout.width).toBe(272);
-    expect(verticalWidth).toBe(272);
-    expect(layout.width).toBeLessThanOrEqual(320 - 2 * 20);
+  it('is 264 px wide, so it fits a 320 px window with its margins and a 12 px scrollbar', () => {
+    expect(layout.width).toBe(264);
+    expect(verticalWidth).toBe(264);
+    expect(layout.width).toBeLessThanOrEqual(320 - 2 * 20 - 12);
     expectOnGrid(layout);
     expectInside(layout);
   });

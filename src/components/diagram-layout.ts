@@ -1,6 +1,6 @@
 // The geometry of a flow diagram (decision 0029): where each box, link and way back goes, in two layouts written at
 // full size. A wide one, rows of four read left to right, each row joined to the next by a bend; and a vertical
-// one, 272 px wide, that fits a 320 px phone. Pure functions, so the rules are tested without a browser.
+// one, 264 px wide, that fits a 320 px window even beside a classic 12 px scrollbar. Pure functions, so the rules are tested without a browser.
 
 /** Every position falls on the 4 px base (0007). */
 export const unit = 4;
@@ -23,7 +23,7 @@ export const wideWidth = 2 * inset + wideColumns * wideBoxWidth + (wideColumns -
 const rowGap = 56;
 
 /** The vertical layout: one column of boxes and room on the right for the way back and its label. */
-export const verticalBoxWidth = 184;
+export const verticalBoxWidth = 176;
 const verticalGap = 28;
 const backReach = 28;
 const backLabelRoom = 48;
