@@ -1,6 +1,7 @@
 /*
- * The Practices page (decision 0028), over the article layout of 0023: numbered sections and practices, a practice's
- * facts as label and value in the style of a project's facts (0026), a soft rule between practices.
+ * The Practices pages (decisions 0028 and 0030), over the article layout of 0023: the domains as a list between thin
+ * rules in the style of the list pages (0027), numbered practices, a practice's facts as label and value in the style
+ * of a project's facts (0026), a soft rule between practices.
  */
 
 /* The history link in the margin, 44 px high (WCAG 2.5.5). */
@@ -24,6 +25,11 @@
 
 .link > span {
   margin-left: 0.35em;
+}
+
+.link > .back {
+  margin-right: 0.35em;
+  margin-left: 0;
 }
 
 .number {
@@ -53,7 +59,7 @@
   border-top: 1px solid var(--color-rule-soft);
 }
 
-.practice h3,
+.practice h2,
 .sub {
   margin: 0;
   font-size: var(--text-step-0);
@@ -110,4 +116,59 @@
   color: var(--color-muted);
   font-family: var(--font-mono);
   font-size: var(--text-data);
+}
+
+/* A practice without a public proof says so, in muted ink (0030). */
+.none {
+  color: var(--color-muted);
+}
+
+/* The domains: number, name, count on one line, the description under the name. */
+.domains {
+  margin: var(--spacing-rhythm-1) 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--color-rule-soft);
+}
+
+.domains li {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+  align-items: baseline;
+  column-gap: var(--spacing-4);
+  padding: var(--spacing-3) 0;
+  border-bottom: 1px solid var(--color-rule-soft);
+}
+
+.domains .number {
+  margin: 0;
+}
+
+.domain {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--color-ink);
+  font-size: var(--text-step-1);
+  line-height: var(--text-step-1--line-height);
+  letter-spacing: var(--text-step-1--letter-spacing);
+  text-decoration: none;
+}
+
+.domain:hover {
+  color: var(--color-accent);
+}
+
+.count {
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-data);
+  font-weight: var(--font-weight-data);
+  white-space: nowrap;
+}
+
+.domains p {
+  grid-column: 2 / -1;
+  margin: 0;
+  color: var(--color-muted);
 }

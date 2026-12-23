@@ -56,6 +56,10 @@ export const fr = {
     cited: 'Cités dans mes décisions',
     changes: 'Changements',
     textDescription: 'Description texte',
+    domains: 'Domaines',
+    all: 'Toutes les pratiques',
+    noProof: 'Pas encore de preuve publique',
+    count: { one: 'pratique', other: 'pratiques' },
   },
   contact: { sentence: 'Au plaisir de vous lire.' },
   // Home page (0025): the introduction and the Klein square are placeholders until they are written.
