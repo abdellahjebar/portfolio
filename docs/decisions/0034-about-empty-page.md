@@ -1,6 +1,6 @@
 # 0034. The About page shows the empty state, with a link to LinkedIn
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-24
 - Category: design
 - Amends: [0032](0032-empty-pages.md) (the About page is now covered)
