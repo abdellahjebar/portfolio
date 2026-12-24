@@ -60,7 +60,7 @@ export const en: Dictionary = {
   },
   contact: { sentence: 'Happy to hear from you.' },
   home: {
-    lead: "hi. I'm a backend software engineer who likes architecture and system design, with a soft spot for design and user interfaces.",
+    lead: "hi. I'm a software engineer who likes architecture and system design, with a soft spot for design and user interfaces.",
     text: 'Other than tech, I enjoy writing articles, watching movies, and listening to a lot of music.',
     contact: 'Contact',
     now: {

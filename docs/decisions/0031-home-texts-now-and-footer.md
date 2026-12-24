@@ -1,6 +1,6 @@
 # 0031. Home page texts, a Now block, a link to Contact, and a footer without its first line
 
-- Status: Accepted
+- Status: Accepted, amended by [0037](0037-introduction-and-colophon-line.md) (the introduction says "software engineer")
 - Date: 2026-12-23
 - Category: design
 - Amends: [0025](0025-home-page.md) (the introduction, a Now block, a link to Contact in place of the contact links), [0017](0017-navigation.md) (the footer loses its line naming the person, the fonts and the year)

@@ -66,7 +66,7 @@ export const fr = {
   // Home page (0025, 0031): the owner's introduction, a link to Contact, and what he is doing now, dated by its
   // month (yyyy-mm).
   home: {
-    lead: "bonjour. Je suis ingénieur logiciel backend. J'aime l'architecture et la conception de systèmes, et j'ai un faible pour le design et les interfaces.",
+    lead: "bonjour. Je suis ingénieur logiciel. J'aime l'architecture et la conception de systèmes, et j'ai un faible pour le design et les interfaces.",
     text: "En dehors de la technique, j'écris des articles, je regarde des films et j'écoute beaucoup de musique.",
     contact: 'Contact',
     now: {
@@ -87,8 +87,8 @@ export const fr = {
     allProjects: 'Tous les projets',
     allWriting: 'Tous les écrits',
   },
-  // Empty pages (0032, 0034): while nothing is published on a page, one line in the owner's words and a link to where the
-  // work lives. The Colophon line in French is the owner's to write: a placeholder until then.
+  // Empty pages (0032, 0034, 0037): while nothing is published on a page, one line in the owner's words and a link to
+  // where the work lives.
   empty: {
     label: 'Page en construction',
     writing: {
@@ -120,7 +120,7 @@ export const fr = {
       },
     },
     colophon: {
-      line: 'Lorem ipsum dolor sit amet.',
+      line: 'Ce musée est encore en test A/B.',
       link: {
         label: 'Tu peux le suivre dans le dépôt',
         href: 'https://github.com/abdellahjebar/portfolio',
