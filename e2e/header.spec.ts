@@ -279,6 +279,29 @@ test.describe('phone menu', () => {
     await expect.poll(() => behindIsInert(page)).toBe(false);
   });
 
+  test('the menu covers the old page until the new one is there', async ({ page, isMobile }) => {
+    await phoneScreen(page, isMobile);
+    // A slow network: the new page's content comes half a second after the choice.
+    await page.route('**/*.txt*', async (route) => {
+      await new Promise((resolve) => setTimeout(resolve, 500));
+      await route.continue();
+    });
+    await page.goto('/fr/projets/');
+    await summary(page).click();
+    await expect.poll(() => behindIsInert(page)).toBe(true);
+    // The title of the page in view at the moment the menu closes.
+    await menu(page).evaluate((details) => {
+      new MutationObserver(() => {
+        if (!(details as HTMLDetailsElement).open)
+          document.body.dataset.uncovered ??= document.querySelector('h1')?.textContent ?? '';
+      }).observe(details, { attributeFilter: ['open'] });
+    });
+    await page.locator('header details > div').getByRole('link', { name: 'Écrits' }).click();
+    await expect(menu(page)).not.toHaveAttribute('open');
+    await expect(page.locator('body')).toHaveAttribute('data-uncovered', 'Écrits');
+    await expect.poll(() => behindIsInert(page)).toBe(false);
+  });
+
   test('the keyboard opens it and moves into it', async ({ page, browserName, isMobile }) => {
     test.skip(browserName === 'webkit', 'WebKit does not move focus to links with Tab by default.');
     await phoneScreen(page, isMobile);
