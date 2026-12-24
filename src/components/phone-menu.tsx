@@ -3,9 +3,9 @@
 // The menu of the header on phones (decision 0022). A <details> element: MENU is its summary, so the menu opens and
 // closes without a script, and the page behind stops scrolling through CSS alone. This script adds only what HTML
 // cannot: the page behind out of reach (inert), Escape, the panel placed under the header, and closing the menu
-// when a page is chosen or the window becomes wide.
+// when the chosen page is there or the window becomes wide.
 import { usePathname } from 'next/navigation';
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useRef, type ReactNode } from 'react';
 
 export function PhoneMenu({
   label,
@@ -23,8 +23,8 @@ export function PhoneMenu({
   const menu = useRef<HTMLDetailsElement>(null);
   const pathname = usePathname();
 
-  // A new page closes the menu.
-  useEffect(() => {
+  // The new page closes the menu, before the browser paints it: the old page is never seen in between.
+  useLayoutEffect(() => {
     if (menu.current) menu.current.open = false;
   }, [pathname]);
 
@@ -52,9 +52,12 @@ export function PhoneMenu({
       details.open = false;
       summary?.focus();
     };
-    // Choosing a page closes the menu, also when it is the page being read.
+    // Choosing the page being read closes the menu at once. Any other page takes a moment to come: the menu stays
+    // over the old one until then.
     const onClick = (event: MouseEvent) => {
-      if (event.target instanceof Element && event.target.closest('a')) details.open = false;
+      const link = event.target instanceof Element ? event.target.closest('a') : null;
+      if (link?.origin === location.origin && link.pathname === location.pathname)
+        details.open = false;
     };
     const onWide = () => {
       if (wide.matches) details.open = false;
