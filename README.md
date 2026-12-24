@@ -49,6 +49,7 @@ Personal portfolio and engineering notebook, in French and in English.
 | Introduction and Colophon line | The introduction says "software engineer", without "backend"; the Colophon's empty state says "Ce musée est encore en test A/B." in French, see [decision 0037](docs/decisions/0037-introduction-and-colophon-line.md) |
 | CV | "CV (PDF)" at the end of the links of the Contact page, one PDF per language, without a phone number, see [decision 0038](docs/decisions/0038-cv-on-the-contact-page.md) |
 | Checks and merge | The browser tests run on several machines at the same time, and not at all when only documentation changes; GitHub merges a reviewed pull request once its checks pass, see [decision 0039](docs/decisions/0039-parallel-checks-and-auto-merge.md) |
+| Hosting | Cloudflare Workers serves the static files, on its free address until the site has its own domain; deployments are started by hand from `main`, see [decision 0040](docs/decisions/0040-hosting.md) |
 
 Page structure and content are not decided yet. Every decision is recorded in [`docs/decisions`](docs/decisions/README.md).
 
