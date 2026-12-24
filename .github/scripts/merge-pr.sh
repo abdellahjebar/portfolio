@@ -12,9 +12,12 @@ set -euo pipefail
 
 number="${1:?usage: merge-pr.sh <pull request number>}"
 
-state=$(gh pr view "$number" --json mergeStateStatus --jq .mergeStateStatus)
-if [ "$state" = "BEHIND" ]; then
-  echo "Pull request #$number is behind main: updating it."
+# The commits are compared directly: GitHub works out "behind" for a pull request a moment later, so just after another
+# merge it could still answer that all is well, and this one would wait for nothing.
+head=$(gh pr view "$number" --json headRefOid --jq .headRefOid)
+behind=$(gh api "repos/{owner}/{repo}/compare/main...$head" --jq .behind_by)
+if [ "$behind" -gt 0 ]; then
+  echo "Pull request #$number is behind main (commits: $behind): updating it."
   gh pr update-branch "$number"
 fi
 

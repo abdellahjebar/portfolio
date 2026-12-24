@@ -5,6 +5,7 @@ export interface FontManifest {
 
 export function sha256(buffer: Uint8Array): string;
 export function readZipEntry(archive: Buffer, name: string): Buffer;
+export function downloadArchive(url: string, pause?: number): Promise<Buffer>;
 export function ensureFonts(
   manifest: FontManifest,
   root?: string,
