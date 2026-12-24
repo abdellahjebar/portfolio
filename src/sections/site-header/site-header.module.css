@@ -64,9 +64,28 @@
   text-underline-offset: 0.3em;
 }
 
+/* The mark (0036): the letters "aj" 24 px high, from the j's dot to the foot of its hook, in the accent of each
+   theme. Its link keeps the name for screen readers, hidden from view. */
+.mark {
+  display: block;
+  width: auto;
+  height: 1.5rem;
+  color: var(--color-accent);
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 /* Under 40 rem the name reaches column 3, where MENU starts: two columns and two gutters of the four columns. At
    large text sizes it grows past it and the line wraps. */
 .name {
+  position: relative;
   min-width: calc((100% - 3 * var(--gutter)) / 2 + 2 * var(--gutter));
   max-width: 100%;
 }
