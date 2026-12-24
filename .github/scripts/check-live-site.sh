@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Checks a served copy of the site (decision 0040): its pages answer, an unknown address is a real 404, a page without
-# its final slash is redirected, and search engines are told not to list the free address.
+# its final slash is redirected, and nothing tells search engines to leave the site out.
 #   .github/scripts/check-live-site.sh <address without a final slash>
 set -euo pipefail
 
@@ -26,8 +26,8 @@ expect /og.png 200
 expect /en/no-such-page/ 404
 
 headers=$(curl --silent --head --max-time 10 "$site/en/" | tr -d '\r')
-if [[ "$site" == *.workers.dev ]] && ! grep -qi '^x-robots-tag:.*noindex' <<<"$headers"; then
-  echo "The free address does not tell search engines to leave it out."
+if grep -qi '^x-robots-tag:.*noindex' <<<"$headers"; then
+  echo "A header tells search engines to leave the site out."
   failed=1
 fi
 

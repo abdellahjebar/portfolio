@@ -6,8 +6,3 @@
 
 /*
   X-Content-Type-Options: nosniff
-
-# The free address is temporary: search engines may read it, but must not list it. The rule does not match the
-# site's own domain, once there is one.
-https://:worker.:account.workers.dev/*
-  X-Robots-Tag: noindex
