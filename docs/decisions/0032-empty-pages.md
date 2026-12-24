@@ -1,6 +1,6 @@
 # 0032. Empty pages: one line and a link to where the work lives, and placeholders as drafts
 
-- Status: Accepted, amended by [0034](0034-about-empty-page.md) (the About page shows the empty state)
+- Status: Accepted, amended by [0034](0034-about-empty-page.md) (the About page shows the empty state) and [0037](0037-introduction-and-colophon-line.md) (the Colophon's line in French)
 - Date: 2026-12-23
 - Category: design
 - Amends: [0025](0025-home-page.md) (the peek is hidden while nothing is published), [0027](0027-list-pages.md) (an empty list shows the empty state), [0030](0030-practices-by-domain.md) (Practices shows the empty state until a domain is published)

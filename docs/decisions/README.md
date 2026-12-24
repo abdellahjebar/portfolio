@@ -34,10 +34,10 @@ Each significant choice is recorded once: the context, the options compared, the
 | [0028](0028-practices-page.md) | Practices page: a few principles, then the practices with their proof | design | Accepted, amended by 0030 |
 | [0029](0029-diagram-language.md) | Diagram language: drawn on the grid, in the tokens, made at build | design | Accepted |
 | [0030](0030-practices-by-domain.md) | Practices by domain: a list page, then one page per domain | design | Accepted, amended by 0032 |
-| [0031](0031-home-texts-now-and-footer.md) | Home page texts, a Now block, a link to Contact, and a footer without its first line | design | Accepted |
-| [0032](0032-empty-pages.md) | Empty pages: one line and a link to where the work lives, and placeholders as drafts | design | Accepted, amended by 0034 |
+| [0031](0031-home-texts-now-and-footer.md) | Home page texts, a Now block, a link to Contact, and a footer without its first line | design | Accepted, amended by 0037 |
+| [0032](0032-empty-pages.md) | Empty pages: one line and a link to where the work lives, and placeholders as drafts | design | Accepted, amended by 0034, 0037 |
 | [0033](0033-klein-square-quote.md) | The Klein square holds a quote | design | Accepted |
 | [0034](0034-about-empty-page.md) | The About page shows the empty state, with a link to LinkedIn | design | Accepted |
 | [0035](0035-site-mark-and-icons.md) | The site's mark "aj" and its icons, social image and X | design | Accepted, amended by 0036 |
 | [0036](0036-mark-in-the-header.md) | The mark "aj" replaces the name in the header | design | Accepted |
-| [0037](0037-introduction-and-colophon-line.md) | "Software engineer" without "backend", and the Colophon's line in French | design | Proposed |
+| [0037](0037-introduction-and-colophon-line.md) | "Software engineer" without "backend", and the Colophon's line in French | design | Accepted |

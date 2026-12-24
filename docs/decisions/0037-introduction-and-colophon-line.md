@@ -1,6 +1,6 @@
 # 0037. "Software engineer" without "backend", and the Colophon's line in French
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-24
 - Category: design
 - Amends: [0031](0031-home-texts-now-and-footer.md) (the first sentence of the introduction) and [0032](0032-empty-pages.md) (the Colophon's line in French)
