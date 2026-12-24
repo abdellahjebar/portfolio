@@ -40,3 +40,4 @@ Each significant choice is recorded once: the context, the options compared, the
 | [0034](0034-about-empty-page.md) | The About page shows the empty state, with a link to LinkedIn | design | Accepted |
 | [0035](0035-site-mark-and-icons.md) | The site's mark "aj" and its icons, social image and X | design | Accepted, amended by 0036 |
 | [0036](0036-mark-in-the-header.md) | The mark "aj" replaces the name in the header | design | Accepted |
+| [0037](0037-introduction-and-colophon-line.md) | "Software engineer" without "backend", and the Colophon's line in French | design | Proposed |
