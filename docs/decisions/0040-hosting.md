@@ -1,6 +1,6 @@
 # 0040. Hosting: Cloudflare Workers, on its free address first
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-24
 - Category: technical
 - Revisit when: the site gets its own domain, the free plan changes, a deployment on every merge is wanted, or the host has a long outage
