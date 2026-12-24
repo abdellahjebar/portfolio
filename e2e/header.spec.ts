@@ -1,4 +1,4 @@
-// The header of decisions 0017 and 0022, at the widths of decision 0011, and the phone menu of 0022.
+// The header of decisions 0017, 0022 and 0036, at the widths of decision 0011, and the phone menu of 0022.
 import { expect, test, type Page } from '@playwright/test';
 
 const widths = [320, 360, 390, 639, 640, 768, 1024, 1279, 1280, 1440, 1920];
@@ -349,3 +349,35 @@ test.describe('position', () => {
     await expect(page.locator('header')).toHaveCSS('position', 'static');
   });
 });
+
+for (const colorScheme of ['light', 'dark'] as const) {
+  test(`in the ${colorScheme} theme: the header starts with the mark, 24 px high, in the accent, named Abdellah Jebar`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ colorScheme });
+    for (const path of ['/fr/', '/en/writing/']) {
+      await page.goto(path);
+      const link = page.locator('header > div > a').first();
+      await expect(link).toHaveAccessibleName('Abdellah Jebar');
+      await expect(link).toHaveAttribute('href', path.startsWith('/fr') ? '/fr/' : '/en/');
+      const mark = link.locator('svg');
+      await expect(mark).toHaveAttribute('aria-hidden', 'true');
+      expect((await mark.boundingBox())?.height).toBeCloseTo(24, 0);
+      // The name is read, never shown.
+      expect((await link.locator('span').boundingBox())?.width ?? 0).toBeLessThanOrEqual(1);
+      const [fill, accent] = await mark.evaluate((svg) => [
+        getComputedStyle(svg).color,
+        getComputedStyle(document.documentElement).getPropertyValue('--color-accent').trim(),
+      ]);
+      const probe = await page.evaluate((colour) => {
+        const element = document.createElement('i');
+        element.style.color = colour;
+        document.body.append(element);
+        const value = getComputedStyle(element).color;
+        element.remove();
+        return value;
+      }, accent);
+      expect(fill).toBe(probe);
+    }
+  });
+}

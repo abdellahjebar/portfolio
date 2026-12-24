@@ -1,5 +1,5 @@
-// The header of every page (decisions 0017 and 0022): a skip link, then one row of 56 px on the grid with the name,
-// the menu and FR / EN. Under 40 rem the four pages go behind the word MENU. Fixed at the top, released on short
+// The header of every page (decisions 0017, 0022 and 0036): a skip link, then one row of 56 px on the grid with the
+// mark "aj", the menu and FR / EN. Under 40 rem the four pages go behind the word MENU. Fixed at the top, released on short
 // screens and in print.
 import { PhoneMenu } from '@/components/phone-menu';
 import { LanguageSwitch, PageLink } from '@/components/site-nav';
@@ -9,6 +9,7 @@ import { projectAlternates } from '@/content/projects';
 import { contact } from '@/content/contact';
 import { getDictionary } from '@/content/dictionaries';
 import type { Locale } from '@/lib/i18n';
+import { markLetters, markLettersBox as box } from '@/lib/mark';
 import type { PageKey } from '@/lib/routes';
 import styles from './site-header.module.css';
 
@@ -31,8 +32,17 @@ export async function SiteHeader({ locale }: { locale: Locale }) {
       </a>
       <header className={styles.header}>
         <div className={styles.row}>
+          {/* The mark's letters in the accent, drawn, not read; the link is named by the hidden name. */}
           <PageLink locale={locale} className={`${styles.link} ${styles.name}`}>
-            {texts.site.name}
+            <svg
+              className={styles.mark}
+              viewBox={`${box.x} ${box.y} ${box.width} ${box.height}`}
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path fill="currentColor" d={markLetters} />
+            </svg>
+            <span className={styles.hidden}>{texts.site.name}</span>
           </PageLink>
           <nav className={styles.menu} aria-label={texts.nav.label}>
             <ul>
