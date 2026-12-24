@@ -25,7 +25,7 @@
     "test:browser": "playwright test",
     "test:browser:drafts": "node scripts/with-drafts.mjs playwright test",
     "check:size": "node scripts/check-size.mjs",
-    "check:host": "wrangler deploy --dry-run"
+    "check:host": "bash .github/scripts/rehearse-host.sh"
   },
   "dependencies": {
     "@mdx-js/loader": "3.1.1",

@@ -1,0 +1,12 @@
+// The site's first address, portfolio.abdellahjebar.workers.dev (decision 0040), sends every page to the same page at
+// the new one (decision 0041). It holds a redirect file and nothing else. Keep it at least a year: links to it are
+// out there.
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "portfolio",
+  "compatibility_date": "2026-12-10",
+  "assets": { "directory": "./files" },
+  "workers_dev": true,
+  "preview_urls": false,
+  "send_metrics": false,
+}

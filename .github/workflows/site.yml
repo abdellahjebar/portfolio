@@ -84,11 +84,9 @@ jobs:
         run: npm run build
       - name: Size budget
         run: npm run check:size
-      # Reads wrangler.jsonc and the built files the way a deployment does, and sends nothing (decision 0040).
-      - name: Host configuration
+      # Serves the build with the host's own engine and checks it as after a deployment; sends nothing (decision 0041).
+      - name: Rehearsal of the host
         run: npm run check:host
-        env:
-          WRANGLER_HIDE_BANNER: 'true'
 
   # The browser tests on the build (decision 0019), each build cut in three. "drafts" is the same site with its drafts
   # (decision 0032): the pages that need content are tested there.
