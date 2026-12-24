@@ -48,13 +48,16 @@ export function icoFromPng(png, size) {
   return Buffer.concat([header, png]);
 }
 
-/** The social image: the paper, the mark, the name in Satoshi. */
+/**
+ * The social image: the paper, the mark, the name in Satoshi. The bottom left corner stays empty: X lays the page's title
+ * over it (decision 0041).
+ */
 function socialHtml(fontUrl) {
   return `<!doctype html><html><head><style>
 @font-face { font-family: Satoshi; src: url(${fontUrl}) format('woff2'); font-weight: 300 900; }
 html, body { margin: 0; width: 1200px; height: 630px; background: ${paper}; }
 svg { position: absolute; left: 80px; top: 80px; width: 160px; height: 160px; }
-p { position: absolute; left: 76px; bottom: 64px; margin: 0; color: ${ink}; font: 500 128px/1 Satoshi;
+p { position: absolute; left: 76px; bottom: 112px; margin: 0; color: ${ink}; font: 500 128px/1 Satoshi;
     letter-spacing: -0.03em; }
 </style></head><body>${markSvg()}<p>Abdellah Jebar</p></body></html>`;
 }

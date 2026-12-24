@@ -1,0 +1,4 @@
+# Redirects, read by the host (decision 0041). Cloudflare does not serve this file.
+
+# Everyone is greeted in English (decision 0020). The page at / keeps its own redirect for any other host.
+/ /en/ 301
