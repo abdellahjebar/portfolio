@@ -73,13 +73,8 @@ jobs:
         run: npm run format
       - name: Tests
         run: npm test
-      # The fonts under the ITF licence are downloaded by `npm run build` (decision 0015); the cache avoids a
-      # download from Fontshare on every run, and its key changes when a checksum in scripts/fonts.json does.
-      - name: Cache the ITF fonts
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: fonts/itf
-          key: itf-fonts-${{ hashFiles('scripts/fonts.json') }}
+      # `npm run build` downloads the fonts under the ITF licence (decision 0015). They are not kept in a cache: anyone
+      # who can open a pull request can read one.
       - name: Static build
         run: npm run build
       - name: Size budget
@@ -129,13 +124,8 @@ jobs:
           cache: npm
       - name: Install the exact dependencies of the lockfile
         run: npm ci
-      # The fonts under the ITF licence are downloaded by `npm run build` (decision 0015); the cache avoids a
-      # download from Fontshare on every run, and its key changes when a checksum in scripts/fonts.json does.
-      - name: Cache the ITF fonts
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: fonts/itf
-          key: itf-fonts-${{ hashFiles('scripts/fonts.json') }}
+      # `npm run build` downloads the fonts under the ITF licence (decision 0015). They are not kept in a cache: anyone
+      # who can open a pull request can read one.
       - name: Static build
         run: npm run ${{ matrix.build-script }}
       - name: Browser tests

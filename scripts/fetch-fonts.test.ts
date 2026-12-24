@@ -2,7 +2,13 @@
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { ensureFonts, readZipEntry, sha256, type FontManifest } from './fetch-fonts.mjs';
+import {
+  downloadArchive,
+  ensureFonts,
+  readZipEntry,
+  sha256,
+  type FontManifest,
+} from './fetch-fonts.mjs';
 import { zip } from './zip-fixture';
 
 const font = Buffer.from('wOF2 font data '.repeat(200));
@@ -44,6 +50,36 @@ describe('readZipEntry', () => {
 
   it('fails on a missing entry', () => {
     expect(() => readZipEntry(archive, 'missing.woff2')).toThrow('is not in the archive');
+  });
+});
+
+describe('downloadArchive', () => {
+  const url = 'https://api.fontshare.com/v2/fonts/download/font';
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('tries again after a passing fault', async () => {
+    const answers = vi
+      .fn()
+      .mockRejectedValueOnce(new Error('network down'))
+      .mockResolvedValueOnce(new Response(null, { status: 503 }))
+      .mockResolvedValueOnce(new Response('archive'));
+    vi.stubGlobal('fetch', answers);
+    expect((await downloadArchive(url, 0)).toString()).toBe('archive');
+    expect(answers).toHaveBeenCalledTimes(3);
+  });
+
+  it('gives up after four tries', async () => {
+    const answers = vi.fn(async () => new Response(null, { status: 503 }));
+    vi.stubGlobal('fetch', answers);
+    await expect(downloadArchive(url, 0)).rejects.toThrow('HTTP 503');
+    expect(answers).toHaveBeenCalledTimes(4);
+  });
+
+  it('does not insist on an answer that will not change', async () => {
+    const answers = vi.fn(async () => new Response(null, { status: 404 }));
+    vi.stubGlobal('fetch', answers);
+    await expect(downloadArchive(url, 0)).rejects.toThrow('HTTP 404');
+    expect(answers).toHaveBeenCalledTimes(1);
   });
 });
 

@@ -62,10 +62,25 @@ function parseZipEntry(archive, name) {
 // Only Fontshare's official archives are downloaded, over HTTPS.
 const OFFICIAL_SOURCE = 'https://api.fontshare.com/v2/fonts/download/';
 
-async function downloadArchive(url) {
-  const response = await fetch(url);
-  if (!response.ok) throw new Error(`Download of ${url} failed: HTTP ${response.status}.`);
-  return Buffer.from(await response.arrayBuffer());
+// CI downloads the fonts on each of its machines: a passing fault of the network or of Fontshare is tried again. An
+// answer that will not change, such as 404, is not.
+const TRIES = 4;
+
+export async function downloadArchive(url, pause = 2000) {
+  for (let attempt = 1; ; attempt += 1) {
+    let problem;
+    let passing = true;
+    try {
+      const response = await fetch(url, { signal: AbortSignal.timeout(30_000) });
+      if (response.ok) return Buffer.from(await response.arrayBuffer());
+      problem = `HTTP ${response.status}`;
+      passing = response.status >= 500 || response.status === 429;
+    } catch (error) {
+      problem = error instanceof Error ? error.message : String(error);
+    }
+    if (!passing || attempt === TRIES) throw new Error(`Download of ${url} failed: ${problem}.`);
+    await new Promise((resolve) => setTimeout(resolve, pause * attempt));
+  }
 }
 
 // Checksum of the file already on disk, or null when there is none. Reading it directly, rather than checking

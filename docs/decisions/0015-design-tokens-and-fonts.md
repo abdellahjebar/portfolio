@@ -2,7 +2,7 @@
 
 - Status: Accepted
 - Date: 2026-12-21
-- Amended: 2026-12-21 ([#48](https://github.com/abdellahjebar/portfolio/issues/48)), states that it replaces the build-safety consequence of [0001](0001-typography.md)
+- Amended: 2026-12-21 ([#48](https://github.com/abdellahjebar/portfolio/issues/48)), states that it replaces the build-safety consequence of [0001](0001-typography.md); 2026-12-24 ([#155](https://github.com/abdellahjebar/portfolio/issues/155)), the CI no longer keeps the fonts in a cache
 - Category: technical
 - Revisit when: a second consumer needs the tokens (a design tool, an app, an email template), ITF changes its licence or stops the download, or the build host cannot reach Fontshare
 
@@ -75,7 +75,7 @@ Tokens:
 Fonts:
 
 - `scripts/fetch-fonts.mjs` downloads the Satoshi and Zodiak archives from Fontshare, extracts the variable WOFF2 files unchanged into `fonts/` (ignored by git), and checks each file's SHA-256 against `scripts/fonts.json`. A wrong checksum fails, so a new version of a font is a deliberate change of that file. Files already present with the right checksum are not downloaded again. No new dependency: the archive is read with Node's `zlib`.
-- `npm run build` runs the script first. In CI, `actions/cache` keeps `fonts/`, keyed by `scripts/fonts.json`.
+- `npm run build` runs the script first. In CI, `actions/cache` kept `fonts/` until 24 December 2026; since then each machine downloads them, because anyone who can open a pull request can read a cache.
 - `next/font/local` loads the files, with the weight ranges the records need (350 to 500, and 370 to 470 in the dark theme). Geist Mono comes from the `geist` package. All three are served from the site itself, with `font-display: swap` and the fallback metrics Next.js generates.
 - Upright styles only for now. Italics are added when content needs them (about 44 KB each).
 - The guard that rejects ITF font files in the repository stays.
@@ -86,7 +86,7 @@ Fonts:
 - No Tailwind class can contradict the records on colour, corners, shadows or spaces; a new value means changing the tokens file and its record.
 - Tokens keep the names of the records, so the tests read the CSS and compare it with the tables of the records directly.
 - The site sends no request to Fontshare or any other font service.
-- The build needs Fontshare once per change of `scripts/fonts.json`, or when the CI cache is empty. If Fontshare stops the download, P2 becomes the fallback.
+- The build needs Fontshare each time the fonts are not on the machine: on every run in CI, where a passing fault is tried again. If Fontshare stops the download, P2 becomes the fallback.
 - The host that builds the site (hosting record) must run the same script.
 - If a design tool needs the tokens one day, J2 can be added by generating the JSON from the same names.
 
