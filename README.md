@@ -44,6 +44,7 @@ Personal portfolio and engineering notebook, in French and in English.
 | Empty pages | While nothing is published, Writing, Projects, Practices and the Colophon show an icon, one line and a link to where the work lives; the home page hides its peek; placeholders become drafts, left out of the published site, see [decision 0032](docs/decisions/0032-empty-pages.md) |
 | Klein square | A quote by Alberto Brandolini in the Klein square of the home page, in Zodiak with a large opening mark, shown when the square is wide enough, see [decision 0033](docs/decisions/0033-klein-square-quote.md) |
 | About page | While its text is not written, the About page shows the empty state, with a link to LinkedIn, see [decision 0034](docs/decisions/0034-about-empty-page.md) |
+| Mark and icons | "aj" in lower case Geist Mono, paper on a Klein square, for the tab icon, the home-screen icons, the manifest and the social image, not in the header; X joins the contact links, see [decision 0035](docs/decisions/0035-site-mark-and-icons.md) |
 
 Page structure and content are not decided yet. Every decision is recorded in [`docs/decisions`](docs/decisions/README.md).
 
