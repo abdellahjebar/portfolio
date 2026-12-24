@@ -1,6 +1,6 @@
 # 0040. Hosting: Cloudflare Workers, on its free address first
 
-- Status: Accepted
+- Status: Accepted, amended by [0041](0041-pages-address.md) (Cloudflare Pages at `abdellahjebar.pages.dev`; `/` always leads to English)
 - Date: 2026-12-24
 - Category: technical
 - Revisit when: the site gets its own domain, the free plan changes, a deployment on every merge is wanted, or the host has a long outage

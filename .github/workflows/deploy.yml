@@ -1,6 +1,6 @@
 name: Deploy
 
-# Puts the site online at the host (decision 0040). Started by hand only, from main.
+# Puts the site online at the host (decisions 0040 and 0041). Started by hand only, from main.
 #
 # The site is built here and sent straight to the host: a build kept as an artifact would put the ITF fonts in a public
 # download (decision 0015). It is never sent from a Windows computer, where the build names some files differently.
@@ -30,7 +30,7 @@ jobs:
     timeout-minutes: 10
     environment:
       name: production
-      url: https://portfolio.abdellahjebar.workers.dev
+      url: https://abdellahjebar.pages.dev
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -43,9 +43,17 @@ jobs:
       - name: Static build
         run: npm run build
       - name: Send the site to the host
-        run: npx --no-install wrangler deploy
+        run: npx --no-install wrangler pages deploy --branch main
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       - name: Check the site online
-        run: bash .github/scripts/check-live-site.sh https://portfolio.abdellahjebar.workers.dev
+        run: bash .github/scripts/check-live-site.sh https://abdellahjebar.pages.dev
+      # Only once the site has passed: the old address never leads to a site that does not answer.
+      - name: Send the old address to the new one
+        run: npx --no-install wrangler deploy --config hosting/old-address/wrangler.jsonc
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      - name: Check the old address
+        run: bash .github/scripts/check-live-site.sh https://abdellahjebar.pages.dev https://portfolio.abdellahjebar.workers.dev

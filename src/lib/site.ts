@@ -1,6 +1,6 @@
-// The site's address: the host's free one until the site has its own domain (decision 0040). Pages use relative links;
+// The site's address: the host's free one until the site has its own domain (decision 0041). Pages use relative links;
 // feeds and the image shown when a link is shared need full addresses (0024, 0035).
-export const siteOrigin = 'https://portfolio.abdellahjebar.workers.dev';
+export const siteOrigin = 'https://abdellahjebar.pages.dev';
 
 // The mark's files (decision 0035), made by scripts/identity.mjs into public/: the same for every page.
 export const siteIcons = {

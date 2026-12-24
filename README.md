@@ -13,7 +13,7 @@ Personal portfolio and engineering notebook, in French and in English.
 | Styling | Tailwind CSS 4.3, design tokens in one file, see [decision 0012](docs/decisions/0012-framework-and-rendering.md) |
 | Design tokens and fonts | Tokens as CSS variables named after the records, no Tailwind defaults beside them; Satoshi and Zodiak downloaded from Fontshare at build and checked by checksum, never stored in the repository, see [decision 0015](docs/decisions/0015-design-tokens-and-fonts.md) |
 | Code structure | Five layers under `src/` (`app`, `sections`, `components`, `content`, `lib`), each importing only the layers below, checked by lint, see [decision 0016](docs/decisions/0016-code-structure.md) |
-| Hosting | Cloudflare, static files (to be confirmed when set up) |
+| Hosting | Cloudflare Pages, static files |
 | Languages | French and English under `/fr/` and `/en/`, one typed text file per language, see [decision 0013](docs/decisions/0013-languages-and-urls.md); the root sends to English, see [decision 0020](docs/decisions/0020-default-language-and-addresses.md) |
 | Typography | Geist Mono, Satoshi and Zodiak, one role each, see decisions [0001](docs/decisions/0001-typography.md) and [0004](docs/decisions/0004-typography-roles.md) |
 | Colour | Papier clair `#F4F1E8` with a single Klein blue accent `#002FA7`, provisional, see [decision 0002](docs/decisions/0002-colour.md) |
@@ -49,7 +49,7 @@ Personal portfolio and engineering notebook, in French and in English.
 | Introduction and Colophon line | The introduction says "software engineer", without "backend"; the Colophon's empty state says "Ce musée est encore en test A/B." in French, see [decision 0037](docs/decisions/0037-introduction-and-colophon-line.md) |
 | CV | "CV (PDF)" at the end of the links of the Contact page, one PDF per language, without a phone number, see [decision 0038](docs/decisions/0038-cv-on-the-contact-page.md) |
 | Checks and merge | The browser tests run on several machines at the same time, and not at all when only documentation changes; GitHub merges a reviewed pull request once its checks pass, see [decision 0039](docs/decisions/0039-parallel-checks-and-auto-merge.md) |
-| Hosting | Cloudflare Workers serves the static files, on its free address until the site has its own domain; deployments are started by hand from `main`, see [decision 0040](docs/decisions/0040-hosting.md) |
+| Hosting | Cloudflare Pages serves the static files at `abdellahjebar.pages.dev` until the site has its own domain; deployments are started by hand from `main`, see [decision 0040](docs/decisions/0040-hosting.md) and [decision 0041](docs/decisions/0041-pages-address.md) |
 
 Page structure and content are not decided yet. Every decision is recorded in [`docs/decisions`](docs/decisions/README.md).
 
