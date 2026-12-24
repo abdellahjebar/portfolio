@@ -45,6 +45,7 @@ Personal portfolio and engineering notebook, in French and in English.
 | Klein square | A quote by Alberto Brandolini in the Klein square of the home page, in Zodiak with a large opening mark, shown when the square is wide enough, see [decision 0033](docs/decisions/0033-klein-square-quote.md) |
 | About page | While its text is not written, the About page shows the empty state, with a link to LinkedIn, see [decision 0034](docs/decisions/0034-about-empty-page.md) |
 | Mark and icons | "aj" in lower case Geist Mono, paper on a Klein square, for the tab icon, the home-screen icons, the manifest and the social image, not in the header; X joins the contact links, see [decision 0035](docs/decisions/0035-site-mark-and-icons.md) |
+| Mark in the header | The header starts with "aj", the letters alone at 24 px in the accent, in place of the name, see [decision 0036](docs/decisions/0036-mark-in-the-header.md) |
 
 Page structure and content are not decided yet. Every decision is recorded in [`docs/decisions`](docs/decisions/README.md).
 

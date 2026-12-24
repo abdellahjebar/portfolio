@@ -1,6 +1,6 @@
 # 0036. The mark "aj" replaces the name in the header
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-24
 - Category: design
 - Amends: [0022](0022-header-and-phone-menu.md) (the header starts with the mark, not the name) and [0035](0035-site-mark-and-icons.md) (the mark appears in the header)
