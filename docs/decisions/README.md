@@ -41,3 +41,4 @@ Each significant choice is recorded once: the context, the options compared, the
 | [0035](0035-site-mark-and-icons.md) | The site's mark "aj" and its icons, social image and X | design | Accepted, amended by 0036 |
 | [0036](0036-mark-in-the-header.md) | The mark "aj" replaces the name in the header | design | Accepted |
 | [0037](0037-introduction-and-colophon-line.md) | "Software engineer" without "backend", and the Colophon's line in French | design | Accepted |
+| [0038](0038-cv-on-the-contact-page.md) | The CV on the Contact page, one PDF per language | design | Proposed |

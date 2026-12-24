@@ -37,6 +37,17 @@ for (const locale of locales) {
       await expect(x).toHaveAttribute('rel', 'me');
     });
 
+    test('leads to the CV in the language of the page', async ({ page, request }) => {
+      await page.goto(path);
+      const cv = page.locator('main').getByRole('link', { name: 'CV (PDF)', exact: true });
+      await expect(cv).toBeVisible();
+      await expect(cv).toHaveAttribute('href', `/cv/abdellah-jebar-cv-${locale}.pdf`);
+      const response = await request.get(contact.cv[locale]);
+      expect(response.status()).toBe(200);
+      expect(response.headers()['content-type']).toBe('application/pdf');
+      expect((await response.body()).subarray(0, 5).toString()).toBe('%PDF-');
+    });
+
     test('places the address alone under 40 rem and first in the line from 40 rem', async ({
       page,
     }) => {
