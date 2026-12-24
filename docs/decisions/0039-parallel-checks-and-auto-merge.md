@@ -1,6 +1,6 @@
 # 0039. Shorter checks: browser tests in parallel, none for documentation, and auto-merge
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-24
 - Category: technical
 - Amends: [0019](0019-browser-tests.md) (where the browser tests run in CI)

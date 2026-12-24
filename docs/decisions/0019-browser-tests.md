@@ -1,6 +1,6 @@
 # 0019. Browser tests: Playwright Test on the built site, in three engines
 
-- Status: Accepted
+- Status: Accepted, amended by [0039](0039-parallel-checks-and-auto-merge.md) (the browser tests run on several machines in CI)
 - Date: 2026-12-21
 - Category: technical
 - Revisit when: the suite takes more than a few minutes in CI, components need tests in a real browser on their own (then Vitest's browser mode, which runs on Playwright), the site gains screenshots worth comparing, or Playwright stops supporting one of the three engines
