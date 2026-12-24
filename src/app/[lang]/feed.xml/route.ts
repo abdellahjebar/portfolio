@@ -80,6 +80,7 @@ ${article.frontmatter.subjects.map((subject) => `    <category term="${escape(su
   <id>urn:uuid:${uuidV5(`feed:${lang}`)}</id>
   <title>${escape(words.feed)}</title>
   <author><name>${escape(site.name)}</name></author>
+  <icon>${siteOrigin}/apple-touch-icon.png</icon>
   <link rel="self" type="application/atom+xml" href="${siteOrigin}/${lang}/feed.xml"/>
   <link rel="alternate" type="text/html" href="${siteOrigin}/${lang}/"/>
   <updated>${articles[0]?.frontmatter.date ?? '2026-01-01'}T00:00:00Z</updated>

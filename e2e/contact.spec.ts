@@ -30,6 +30,11 @@ for (const locale of locales) {
       );
       await expect(page.locator('main a[href="https://github.com/abdellahjebar"]')).toBeVisible();
       await expect(page.locator(`main a[href="${contact.linkedin}"]`)).toBeVisible();
+      // X (0035), named without its arrow, the owner's own profile.
+      const x = page.locator(`main a[href="${contact.x}"]`);
+      await expect(x).toBeVisible();
+      await expect(x).toHaveAccessibleName('X');
+      await expect(x).toHaveAttribute('rel', 'me');
     });
 
     test('places the address alone under 40 rem and first in the line from 40 rem', async ({

@@ -3,6 +3,8 @@ export const fr = {
   site: {
     name: 'Abdellah Jebar',
     description: "Portfolio et carnet d'ingénierie.",
+    // The text of the social image (0035).
+    socialAlt: 'Le signe « aj », en papier sur un carré bleu Klein, et le nom Abdellah Jebar.',
   },
   // Header (0017, 0022): the skip link, the name of the menu for screen readers, the word that opens it on phones.
   nav: { skip: 'Aller au contenu', label: 'Navigation principale', menu: 'Menu' },
@@ -85,7 +87,7 @@ export const fr = {
     allProjects: 'Tous les projets',
     allWriting: 'Tous les écrits',
   },
-  // Empty pages (0032): while nothing is published on a page, one line in the owner's words and a link to where the
+  // Empty pages (0032, 0034): while nothing is published on a page, one line in the owner's words and a link to where the
   // work lives. The Colophon line in French is the owner's to write: a placeholder until then.
   empty: {
     label: 'Page en construction',
@@ -108,6 +110,13 @@ export const fr = {
       link: {
         label: 'Tu peux lire mes fiches de décision ici',
         href: 'https://github.com/abdellahjebar/portfolio/tree/main/docs/decisions',
+      },
+    },
+    about: {
+      line: 'Je construis encore cette page.',
+      link: {
+        label: 'Tu peux me trouver sur LinkedIn',
+        href: 'https://www.linkedin.com/in/abdellah-jebar-929a70223/',
       },
     },
     colophon: {

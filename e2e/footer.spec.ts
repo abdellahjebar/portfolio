@@ -67,7 +67,7 @@ test('waits behind the page and is uncovered at the end', async ({ page }) => {
   expect(top).toBeGreaterThan(0);
 });
 
-test('links the pages, the site pages, GitHub and the feed, each 44 px high', async ({
+test('links the pages, the site pages, GitHub, X and the feed, each 44 px high', async ({
   page,
   request,
 }) => {
@@ -81,6 +81,7 @@ test('links the pages, the site pages, GitHub and the feed, each 44 px high', as
     'Colophon',
     'Contact',
     /GitHub/,
+    /X/,
     /Flux RSS/,
   ]);
   // The feed of the page's language (0027), named without its arrow.

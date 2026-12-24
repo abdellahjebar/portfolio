@@ -14,7 +14,12 @@ export function Contact({ locale }: { locale: Locale }) {
   return (
     <>
       <p className={styles.sentence}>{texts.contact.sentence}</p>
-      <ContactLinks emailHtml={emailLink} github={contact.github} linkedin={contact.linkedin} />
+      <ContactLinks
+        emailHtml={emailLink}
+        github={contact.github}
+        linkedin={contact.linkedin}
+        x={contact.x}
+      />
     </>
   );
 }
