@@ -43,3 +43,4 @@ Each significant choice is recorded once: the context, the options compared, the
 | [0037](0037-introduction-and-colophon-line.md) | "Software engineer" without "backend", and the Colophon's line in French | design | Accepted |
 | [0038](0038-cv-on-the-contact-page.md) | The CV on the Contact page, one PDF per language | design | Accepted |
 | [0039](0039-parallel-checks-and-auto-merge.md) | Shorter checks: browser tests in parallel, none for documentation, and auto-merge | technical | Accepted |
+| [0040](0040-hosting.md) | Hosting: Cloudflare Workers, on its free address first | technical | Proposed |

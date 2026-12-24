@@ -1,0 +1,13 @@
+# Response headers, read by the host (decision 0040). Cloudflare does not serve this file.
+
+# Next.js names these files after their content: a changed file gets a new name.
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/*
+  X-Content-Type-Options: nosniff
+
+# The free address is temporary: search engines may read it, but must not list it. The rule does not match the
+# site's own domain, once there is one.
+https://:worker.:account.workers.dev/*
+  X-Robots-Tag: noindex

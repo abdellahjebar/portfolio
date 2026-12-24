@@ -1,0 +1,51 @@
+name: Deploy
+
+# Puts the site online at the host (decision 0040). Started by hand only, from main.
+#
+# The site is built here and sent straight to the host: a build kept as an artifact would put the ITF fonts in a public
+# download (decision 0015). It is never sent from a Windows computer, where the build names some files differently.
+#
+# Needs an environment named "production", limited to main, with two secrets: CLOUDFLARE_ACCOUNT_ID and
+# CLOUDFLARE_API_TOKEN.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One deployment at a time, never stopped halfway.
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+env:
+  NEXT_TELEMETRY_DISABLED: '1'
+  WRANGLER_HIDE_BANNER: 'true'
+
+jobs:
+  deploy:
+    name: deploy
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment:
+      name: production
+      url: https://portfolio.abdellahjebar.workers.dev
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+      - name: Install the exact dependencies of the lockfile
+        run: npm ci
+      - name: Static build
+        run: npm run build
+      - name: Send the site to the host
+        run: npx --no-install wrangler deploy
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      - name: Check the site online
+        run: bash .github/scripts/check-live-site.sh https://portfolio.abdellahjebar.workers.dev

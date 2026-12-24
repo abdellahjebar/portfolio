@@ -3,6 +3,7 @@ node_modules/
 .next/
 out/
 dist/
+.wrangler/
 *.tsbuildinfo
 
 # Browser test results and reports (decision 0019)

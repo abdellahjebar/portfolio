@@ -1,0 +1,19 @@
+// The host's configuration (decision 0040): Cloudflare serves the files of out/, with no code of ours on its side.
+// Response headers are in public/_headers, which the build copies to out/.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "portfolio",
+  "compatibility_date": "2026-12-10",
+  "assets": {
+    "directory": "./out",
+    // Every page is a folder with an index.html (decision 0012): /fr is redirected to /fr/.
+    "html_handling": "auto-trailing-slash",
+    // An unknown address answers 404.html, with status 404.
+    "not_found_handling": "404-page",
+  },
+  // The free address: portfolio.abdellahjebar.workers.dev.
+  "workers_dev": true,
+  // No public address for each version sent: only the site itself is served.
+  "preview_urls": false,
+  "send_metrics": false,
+}
