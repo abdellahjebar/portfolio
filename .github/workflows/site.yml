@@ -140,8 +140,14 @@ jobs:
         run: npm run ${{ matrix.build-script }}
       - name: Browser tests
         run: npm run ${{ matrix.test-script }} -- --shard=${{ matrix.shard }}/3
-      - name: Keep the browser test report
+      # The traces of failed tests hold a copy of the fonts, and anyone can download the report of a public repository.
+      # If they cannot be taken out, the report is not published.
+      - name: Take the fonts out of the report
+        id: strip
         if: failure()
+        run: node scripts/strip-report-fonts.mjs playwright-report test-results
+      - name: Keep the browser test report
+        if: failure() && steps.strip.outcome == 'success'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: playwright-report-${{ matrix.build }}-${{ matrix.shard }}
