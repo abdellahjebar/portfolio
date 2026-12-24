@@ -68,6 +68,8 @@ export function domain(
     intro: `${lorem} ${loremHow}`,
     updated: '2026-12-23',
     practices,
+    // A placeholder stays out of the published build until its words are written (0032).
+    draft: true,
     ...more,
   };
 }

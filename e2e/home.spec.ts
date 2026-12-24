@@ -1,12 +1,15 @@
 // The home page (decisions 0025, 0026 and 0031) at the widths of decision 0011: the name across the grid, the narrow
 // column with the introduction, the link to Contact and Now, the Klein square from 40 rem, the peek of the latest
-// articles, the links, both themes, both languages, large text and zoom.
+// articles, the links, both themes, both languages, large text and zoom. The peek is there only when something is
+// published (0032): its tests run on the build with drafts, and the published build checks it is absent. The square
+// holds a quote (0033).
 import { expect, test, type Page } from '@playwright/test';
 import { contact } from '../src/content/contact';
 import { getDictionary } from '../src/content/dictionaries';
 import { locales } from '../src/lib/i18n';
 import { pathFor, projectPath } from '../src/lib/routes';
 
+const drafts = process.env.PORTFOLIO_DRAFTS === '1';
 const widths = [320, 360, 390, 639, 640, 768, 1024, 1279, 1280, 1440, 1920];
 
 type Box = {
@@ -72,26 +75,30 @@ test.describe('at every width', () => {
       const rule = await box(page, 'main [data-part="rule"]');
       const title = await box(page, 'main h1');
       const intro = await box(page, 'main [data-part="intro"]');
-      const peek = await box(page, 'main section[aria-labelledby="peek"]');
       const now = await box(page, 'main section[aria-labelledby="now"]');
 
       // The name starts on the grid's edge; the rule spans the grid.
       expect(Math.abs(title.left - rule.left)).toBeLessThan(1);
-      // The introduction and the peek share the narrow column; Now sits inside the introduction, before the peek.
-      expect(Math.abs(peek.left - intro.left)).toBeLessThan(1);
-      expect(Math.abs(peek.width - intro.width)).toBeLessThan(1);
       expect(Math.abs(now.left - intro.left)).toBeLessThan(1);
-      expect(now.bottom).toBeLessThanOrEqual(peek.top);
-      // The peek: the project first on a phone; from 40 rem on the right, level with the first article.
-      const project = await box(page, 'main li[data-kind="project"]');
-      const first = await box(page, 'main li[data-kind="article"]');
-      if (!eight) {
-        expect(project.bottom).toBeLessThanOrEqual(first.top);
-        expect(Math.abs(project.left - first.left)).toBeLessThan(1);
+      if (drafts) {
+        // The introduction and the peek share the narrow column; Now sits inside the introduction, before the peek.
+        const peek = await box(page, 'main section[aria-labelledby="peek"]');
+        expect(Math.abs(peek.left - intro.left)).toBeLessThan(1);
+        expect(Math.abs(peek.width - intro.width)).toBeLessThan(1);
+        expect(now.bottom).toBeLessThanOrEqual(peek.top);
+        // The peek: the project first on a phone; from 40 rem on the right, level with the first article.
+        const project = await box(page, 'main li[data-kind="project"]');
+        const first = await box(page, 'main li[data-kind="article"]');
+        if (!eight) {
+          expect(project.bottom).toBeLessThanOrEqual(first.top);
+          expect(Math.abs(project.left - first.left)).toBeLessThan(1);
+        } else {
+          expect(project.left).toBeGreaterThan(first.right);
+          expect(Math.abs(project.top - first.top)).toBeLessThan(1);
+          expect(Math.abs(project.right - peek.right)).toBeLessThan(1);
+        }
       } else {
-        expect(project.left).toBeGreaterThan(first.right);
-        expect(Math.abs(project.top - first.top)).toBeLessThan(1);
-        expect(Math.abs(project.right - peek.right)).toBeLessThan(1);
+        await expect(page.locator('main section[aria-labelledby="peek"]')).toHaveCount(0);
       }
 
       if (!eight) {
@@ -108,16 +115,54 @@ test.describe('at every width', () => {
         expect(Math.abs(square.right - rule.right)).toBeLessThan(1);
         expect(Math.abs(square.top - intro.top)).toBeLessThan(1);
         expect(square.left).toBeGreaterThan(intro.right);
+        // The quote (0033) when the square can hold it, under 190 px inside it left out: the square stays flat.
+        const quote = page.locator('main [data-part="square"] figure');
+        const inside = await page.locator('main [data-part="square"]').evaluate((element) => {
+          const style = getComputedStyle(element);
+          return (
+            element.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight)
+          );
+        });
+        if (inside < 190) await expect(quote).toBeHidden();
+        else {
+          await expect(quote).toBeVisible();
+          const shown = await box(page, 'main [data-part="square"] figure');
+          expect(shown.bottom).toBeLessThanOrEqual(square.bottom);
+          expect(shown.right).toBeLessThanOrEqual(square.right);
+        }
+        expect(inside >= 190 || width < 1280).toBe(true);
       }
     });
   }
 });
 
 for (const locale of locales) {
+  test(`/${locale}/: the quote in the square, in English, with its author`, async ({ page }) => {
+    test.skip(Boolean(test.info().project.use.isMobile), 'The square is drawn from 40 rem.');
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(pathFor(locale));
+    const words = getDictionary('en').home.square;
+    const figure = page.locator('main [data-part="square"] figure');
+    await expect(figure).toHaveAttribute('lang', 'en');
+    await expect(figure.locator('blockquote')).toHaveText(`“${words.quote}`);
+    await expect(figure.locator('figcaption')).toHaveText(words.author);
+    // The opening mark is drawn, not read.
+    await expect(figure.locator('blockquote [aria-hidden="true"]')).toHaveText('“');
+    expect(getDictionary(locale).home.square).toEqual(words);
+  });
+
+  test(`/${locale}/: nothing published, no peek (0032)`, async ({ page }) => {
+    test.skip(drafts, 'The build with drafts has a peek.');
+    await page.goto(pathFor(locale));
+    await expect(page.locator('main section[aria-labelledby="peek"]')).toHaveCount(0);
+    await expect(page.locator('main img')).toHaveCount(0);
+  });
+
   test(`/${locale}/: the peek shows the project, then the latest articles, newest first; every link is 44 px high`, async ({
     page,
     request,
   }) => {
+    test.skip(!drafts, 'The peek needs published entries: the build with drafts has them.');
     await page.goto(pathFor(locale));
     const peek = page.locator('main section[aria-labelledby="peek"] li');
     await expect(peek).toHaveCount(3);
@@ -182,7 +227,7 @@ for (const locale of locales) {
       .evaluateAll((nodes) =>
         nodes.map((node) => node.tagName + (node.querySelector('a') ? '+a' : '')),
       );
-    expect(order).toEqual(['P', 'P', 'P+a', 'SECTION+a', 'SECTION+a']);
+    expect(order).toEqual(['P', 'P', 'P+a', 'SECTION+a', ...(drafts ? ['SECTION+a'] : [])]);
     // The contact links stay on the Contact page and in the footer, not here.
     await expect(page.locator(`main a[href="${contact.linkedin}"]`)).toHaveCount(0);
     await expect(page.locator('main a[href^="mailto:"]')).toHaveCount(0);
@@ -219,7 +264,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
         return getComputedStyle(document.body).backgroundColor;
       };
       let lowest = 21;
-      for (const element of Array.from(main.querySelectorAll('p, h1, h2, a, time'))) {
+      for (const element of Array.from(main.querySelectorAll('p, h1, h2, a, time, figcaption'))) {
         if (!element.textContent?.trim()) continue;
         const text = luminance(rgb(getComputedStyle(element).color));
         const background = luminance(rgb(backgroundOf(element)));
@@ -261,6 +306,12 @@ test.describe('large text and zoom', () => {
     await page.goto('/en/');
     await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
     await noPageOverflow(page);
+    const quote = page.locator('main [data-part="square"] figure');
+    if (await quote.isVisible()) {
+      const square = await box(page, 'main [data-part="square"]');
+      const shown = await box(page, 'main [data-part="square"] figure');
+      expect(shown.bottom).toBeLessThanOrEqual(square.bottom);
+    }
   });
 });
 

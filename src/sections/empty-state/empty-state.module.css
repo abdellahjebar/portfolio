@@ -1,0 +1,46 @@
+/*
+ * Empty page (decision 0032): under the page's title, centred across the content area on every screen, an icon in
+ * muted ink, one line, then a link at least 44 px high. The last word of the link keeps its arrow on its line.
+ */
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-3);
+  min-height: 55svh;
+  max-width: calc(var(--container-content) + 2 * var(--margin));
+  margin-inline: auto;
+  padding: var(--spacing-section) max(var(--margin), env(safe-area-inset-right))
+    var(--spacing-section) max(var(--margin), env(safe-area-inset-left));
+  text-align: center;
+}
+
+.empty p {
+  max-width: 34ch;
+  margin: 0;
+  color: var(--color-ink);
+  font-size: var(--text-step-0);
+  line-height: var(--text-step-0--line-height);
+  text-wrap: balance;
+}
+
+.icon {
+  flex: none;
+  color: var(--color-muted);
+}
+
+.link {
+  display: inline;
+  padding-block: 11px;
+  color: var(--color-ink);
+  line-height: 2;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.end {
+  white-space: nowrap;
+}

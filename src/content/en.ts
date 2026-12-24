@@ -70,13 +70,43 @@ export const en: Dictionary = {
       updated: '2026-12',
       updatedLabel: 'Updated {month}',
     },
+    // The Klein square (0033): a quote, in English on both versions, and its author.
     square: {
-      label: 'Lorem',
-      text: 'Lorem ipsum dolor sit amet. Consectetur adipiscing elit sed do.',
+      quote:
+        "It's developers' (mis)understanding, not domain experts' knowledge, that gets released in production.",
+      author: 'Alberto Brandolini',
     },
     peek: 'Peek',
     allProjects: 'All projects',
     allWriting: 'All writing',
+  },
+  empty: {
+    label: 'Page under construction',
+    writing: {
+      line: "I'm still building this.",
+      link: {
+        label: 'You can find my writing on Hashnode',
+        href: 'https://hashnode.com/@jebarAbdellah',
+      },
+    },
+    projects: {
+      line: "I'm still building this.",
+      link: { label: 'You can find my work on GitHub', href: 'https://github.com/abdellahjebar' },
+    },
+    practices: {
+      line: "I'm still building this.",
+      link: {
+        label: 'You can find my decision records here',
+        href: 'https://github.com/abdellahjebar/portfolio/tree/main/docs/decisions',
+      },
+    },
+    colophon: {
+      line: 'Still A/B testing this museum.',
+      link: {
+        label: 'You can follow it in the repository',
+        href: 'https://github.com/abdellahjebar/portfolio',
+      },
+    },
   },
   placeholder:
     'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',

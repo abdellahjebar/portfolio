@@ -5,8 +5,10 @@ import type { MDXContent } from 'mdx/types';
 import type { StaticImageData } from 'next/image';
 import { z } from 'zod';
 import { locales, type Locale } from '@/lib/i18n';
+import { published } from '@/lib/drafts';
 import { articlePath } from '@/lib/routes';
 import {
+  checkDrafts,
   checkNames,
   entryIds,
   findWithNeighbours,
@@ -25,6 +27,8 @@ export const frontmatterSchema = z.strictObject({
   date: z.iso.date(),
   subjects: z.array(z.string().min(1)).min(1),
   cover: z.strictObject({ alt: z.string().min(1) }).optional(),
+  /** Left out of the published build (0032). */
+  draft: z.boolean().optional(),
 });
 
 export type Frontmatter = z.infer<typeof frontmatterSchema>;
@@ -72,13 +76,14 @@ async function loadArticle(id: string, locale: Locale): Promise<Article> {
   return { id, locale, frontmatter, Content: compiled.default, cover };
 }
 
-/** Every article in every language, checked. */
+/** Every article in every language, checked; drafts only in the build with drafts (0032). */
 async function allArticles(): Promise<Article[]> {
   const all = await Promise.all(
     articleIds().flatMap((id) => locales.map((each) => loadArticle(id, each))),
   );
   checkSlugs(all);
-  return all;
+  checkDrafts('articles', all);
+  return published(all, (article) => article.frontmatter.draft === true);
 }
 
 /** The articles of a language, newest first. */

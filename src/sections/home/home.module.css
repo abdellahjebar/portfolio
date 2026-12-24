@@ -226,8 +226,45 @@
     overflow: hidden;
   }
 
-  .square .label {
-    color: inherit;
+  /* The quote (0033): it follows the square's width, from 16 px to about 22 px, the opening mark large above it and
+     the author's name at the bottom. Under 190 px inside the square (11.875 rem, so enlarged text hides it sooner) it is left out and the square stays flat. */
+  .square {
+    container: square / inline-size;
+  }
+
+  .quote {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--spacing-3);
+    margin: 0;
+  }
+
+  .quote blockquote {
+    margin: 0;
+  }
+
+  .quote blockquote p {
+    margin: 0;
+    font-family: var(--font-voice);
+    font-size: clamp(1rem, 6.6cqi, 1.4rem);
+    font-weight: var(--font-weight-voice);
+    line-height: 1.25;
+    text-wrap: pretty;
+  }
+
+  .mark {
+    display: block;
+    height: 0.45em;
+    font-size: 3em;
+    line-height: 0.6;
+  }
+
+  @container square (width < 11.875rem) {
+    .quote {
+      display: none;
+    }
   }
 
   /* The articles stacked on the left half of the column, the project on the right with its picture above its

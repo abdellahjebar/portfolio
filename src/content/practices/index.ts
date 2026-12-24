@@ -4,6 +4,7 @@
 // used twice, or a language that says something the other does not, stops the build. The words are placeholders
 // until the owner writes them; the diagram and the proofs are real.
 import { z } from 'zod';
+import { published } from '@/lib/drafts';
 import { locales, type Locale } from '@/lib/i18n';
 import { entryPath, pathFor, slugPattern } from '@/lib/routes';
 import { parseWith } from '../collection';
@@ -89,6 +90,8 @@ export function domainSchema(locale: Locale) {
     updated: z.iso.date(),
     diagram: diagramSchema.optional(),
     practices: z.array(practiceSchema(locale)).min(1),
+    /** Left out of the published build (0032). */
+    draft: z.boolean().optional(),
   });
 }
 
@@ -161,6 +164,7 @@ export function checkSameShape(all: Record<string, Practices>): void {
       domains: domains.map((domain) => ({
         file: domain.file,
         updated: domain.updated,
+        draft: domain.draft === true,
         practices: domain.practices.map((p) => [
           p.proof ? p.proof.href.replace(/^\/[a-z]+\/[a-z]+\//, '/writing/') : null,
           p.serves,
@@ -215,10 +219,23 @@ function domainsIn(locale: Locale): Record<string, unknown> {
   return Object.fromEntries(Object.entries(sources).map(([file, value]) => [file, value[locale]]));
 }
 
-const all = Object.fromEntries(
+const checked = Object.fromEntries(
   locales.map((locale) => [locale, parsePractices(locale, rawPages[locale], domainsIn(locale))]),
 ) as Record<Locale, Practices>;
-checkSameShape(all);
+checkSameShape(checked);
+
+/** What a build shows (0032): drafts only in the build with drafts, the others numbered again in order. */
+export function publishedPractices(practices: Practices, drafts?: boolean): Practices {
+  const domains = published(practices.domains, (domain) => domain.draft === true, drafts);
+  return {
+    page: practices.page,
+    domains: domains.map((domain, i) => ({ ...domain, number: i + 1 })),
+  };
+}
+
+const all = Object.fromEntries(
+  locales.map((locale) => [locale, publishedPractices(checked[locale])]),
+) as Record<Locale, Practices>;
 
 export function getPractices(locale: Locale): Practices {
   return all[locale];
@@ -237,7 +254,7 @@ export function getDomain(locale: Locale, slug: string): Domain | undefined {
 /** Each domain's address in every language, keyed by each of its addresses: names are translated. */
 export function domainAlternates(): Record<string, Record<Locale, string>> {
   const pairs: Record<string, Record<Locale, string>> = {};
-  for (const file of Object.keys(sources)) {
+  for (const { file } of all.en.domains) {
     const paths = Object.fromEntries(
       locales.map((locale) => {
         const domain = all[locale].domains.find((d) => d.file === file) as Domain;

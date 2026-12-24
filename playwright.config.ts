@@ -1,13 +1,24 @@
 // Browser tests (decision 0019): Playwright Test on the built site, served from out/ by scripts/serve-out.mjs.
-// Run `npm run build` first. Three engines on a computer screen, two on a phone screen.
+// Run `npm run build` first. Three engines on a computer screen, two on a phone screen. Two builds are tested
+// (decision 0032): the published one, then, with `npm run build:drafts` and `npm run test:browser:drafts`, the one with
+// the drafts, where the pages that need content (articles, projects, lists, Practices, the peek) are checked.
 import { defineConfig, devices } from '@playwright/test';
 
 const port = 4173;
 const ci = Boolean(process.env.CI);
+const drafts = process.env.PORTFOLIO_DRAFTS === '1';
+// The specs that need published entries: they run on the build with drafts only.
+const content = [
+  '**/article.spec.ts',
+  '**/project.spec.ts',
+  '**/lists.spec.ts',
+  '**/practices.spec.ts',
+];
 
 export default defineConfig({
   testDir: 'e2e',
-  testMatch: '**/*.spec.ts',
+  testMatch: drafts ? [...content, '**/home.spec.ts'] : '**/*.spec.ts',
+  testIgnore: drafts ? [] : content,
   fullyParallel: true,
   forbidOnly: ci,
   // No retries: a test that passes on its second try hides a real problem (0019, trustworthy).

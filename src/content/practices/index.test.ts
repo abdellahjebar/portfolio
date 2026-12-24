@@ -14,6 +14,7 @@ import {
   getPractices,
   history,
   parsePractices,
+  publishedPractices,
   repository,
   type Practices,
 } from './index';
@@ -37,6 +38,25 @@ function withFirst(change: (domain: Raw) => void, locale: Locale = 'en') {
   change(first);
   return () => parsePractices(locale, page(locale), all);
 }
+
+describe('drafts (0032)', () => {
+  for (const locale of locales) {
+    it(`${locale}: the placeholder domains are drafts, left out of the published build`, () => {
+      expect(publishedPractices(getPractices(locale), false).domains).toEqual([]);
+    });
+  }
+
+  it('numbers the published domains again in order', () => {
+    const written = getPractices('en');
+    const [first, second, ...rest] = written.domains;
+    const mixed = {
+      page: written.page,
+      domains: [{ ...first!, draft: true }, { ...second!, draft: false }, ...rest],
+    };
+    const shown = publishedPractices(mixed, false).domains;
+    expect(shown.map((domain) => [domain.file, domain.number])).toEqual([[second!.file, 1]]);
+  });
+});
 
 describe('the pages as written', () => {
   for (const locale of locales) {

@@ -13,6 +13,8 @@
     "fonts": "node scripts/fetch-fonts.mjs",
     "predev": "npm run fonts",
     "build": "next build",
+    "postbuild": "node scripts/drop-reserved.mjs",
+    "build:drafts": "npm run fonts && node scripts/with-drafts.mjs next build && node scripts/drop-reserved.mjs",
     "prebuild": "npm run fonts",
     "typecheck": "next typegen && tsc --noEmit",
     "lint": "eslint .",
@@ -20,6 +22,7 @@
     "format:write": "prettier --write .",
     "test": "vitest run",
     "test:browser": "playwright test",
+    "test:browser:drafts": "node scripts/with-drafts.mjs playwright test",
     "check:size": "node scripts/check-size.mjs"
   },
   "dependencies": {
