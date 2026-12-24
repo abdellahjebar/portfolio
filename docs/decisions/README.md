@@ -24,7 +24,7 @@ Each significant choice is recorded once: the context, the options compared, the
 | [0018](0018-site-defaults.md) | Site defaults: no bounce, Klein selection, a drawn scrollbar, a steady layout | design | Accepted |
 | [0019](0019-browser-tests.md) | Browser tests: Playwright Test on the built site, in three engines | technical | Accepted |
 | [0020](0020-default-language-and-addresses.md) | Default language and addresses: English at `/`, page addresses in each language | technical | Accepted |
-| [0021](0021-page-opening-and-contact.md) | Page opening and contact page: a title and a narrow column, an address and two links | design | Accepted |
+| [0021](0021-page-opening-and-contact.md) | Page opening and contact page: a title and a narrow column, an address and two links | design | Accepted, amended by 0025, 0035 |
 | [0022](0022-header-and-phone-menu.md) | Header at 56 px and a Menu on phones | design | Accepted |
 | [0023](0023-article-layout.md) | Article layout: the column and its margins, an opening picture under the title | design | Accepted |
 | [0024](0024-article-pipeline.md) | How articles are written and built: MDX with a typed index, code block A, translated addresses, a full feed | technical | Accepted |
@@ -38,3 +38,4 @@ Each significant choice is recorded once: the context, the options compared, the
 | [0032](0032-empty-pages.md) | Empty pages: one line and a link to where the work lives, and placeholders as drafts | design | Accepted, amended by 0034 |
 | [0033](0033-klein-square-quote.md) | The Klein square holds a quote | design | Accepted |
 | [0034](0034-about-empty-page.md) | The About page shows the empty state, with a link to LinkedIn | design | Accepted |
+| [0035](0035-site-mark-and-icons.md) | The site's mark "aj" and its icons, social image and X | design | Accepted |

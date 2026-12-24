@@ -1,6 +1,6 @@
 # 0021. Page opening and contact page: a title and a narrow column, an address and two links
 
-- Status: Accepted, amended by [0025](0025-home-page.md) (the home page's title spans the grid)
+- Status: Accepted, amended by [0025](0025-home-page.md) (the home page's title spans the grid) and [0035](0035-site-mark-and-icons.md) (X joins GitHub and LinkedIn)
 - Date: 2026-12-22
 - Category: design
 - Revisit when: the site needs a contact form (a server or a form service, see [0012](0012-framework-and-rendering.md)), the address moves to the site's own domain, spam reaches the published address, or a page needs a wider opening than the narrow column

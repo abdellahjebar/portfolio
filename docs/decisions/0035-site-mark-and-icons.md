@@ -1,6 +1,6 @@
 # 0035. The site's mark "aj" and its icons, social image and X
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-24
 - Category: design
 - Amends: [0021](0021-page-opening-and-contact.md) (X joins GitHub and LinkedIn on the Contact page)
