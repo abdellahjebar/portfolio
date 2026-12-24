@@ -67,6 +67,24 @@ export function checkNames(kind: Kind, entries: Entry[]): void {
   }
 }
 
+/**
+ * Fails when an entry is a draft in one language and not in the other (0032): a draft leaves the published build in
+ * both languages at once.
+ */
+export function checkDrafts(
+  kind: Kind,
+  entries: Entry<{ slug: string; date: string; draft?: boolean | undefined }>[],
+): void {
+  const drafts = new Set(entries.filter((e) => e.frontmatter.draft).map((e) => e.id));
+  for (const entry of entries) {
+    if (drafts.has(entry.id) && !entry.frontmatter.draft) {
+      throw new Error(
+        `content/${kind}/${entry.id}/${entry.locale}.mdx: a draft in another language, not in this one.`,
+      );
+    }
+  }
+}
+
 /** Entries by date, the newest first; a copy, the list given is not changed. */
 export function newestFirst<T extends Pick<Entry, 'frontmatter'>>(entries: T[]): T[] {
   return [...entries].sort((a, b) => b.frontmatter.date.localeCompare(a.frontmatter.date));

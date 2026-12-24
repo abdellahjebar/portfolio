@@ -6,6 +6,7 @@ import {
   parseFrontmatter,
   type Frontmatter,
 } from './articles';
+import { checkDrafts } from './collection';
 
 const valid: Frontmatter = {
   title: 'Lorem ipsum',
@@ -40,7 +41,7 @@ describe('article frontmatter (0024)', () => {
   });
 
   it('refuses a field it does not know', () => {
-    expect(() => parseFrontmatter('a.mdx', { ...valid, draft: true })).toThrow();
+    expect(() => parseFrontmatter('a.mdx', { ...valid, author: 'someone' })).toThrow();
   });
 });
 
@@ -86,5 +87,24 @@ describe('the newest articles (0025)', () => {
     const list = [dated('2026-01-01'), dated('2026-02-01')];
     newestFirst(list);
     expect(list.map((each) => each.frontmatter.date)).toEqual(['2026-01-01', '2026-02-01']);
+  });
+});
+
+describe('drafts (0032)', () => {
+  const entry = (locale: 'fr' | 'en', draft?: boolean) => ({
+    id: 'a',
+    locale,
+    frontmatter: { slug: 'a', date: '2026-12-01', ...(draft === undefined ? {} : { draft }) },
+  });
+
+  it('may be drafts in both languages, or in none', () => {
+    expect(() => checkDrafts('articles', [entry('fr', true), entry('en', true)])).not.toThrow();
+    expect(() => checkDrafts('articles', [entry('fr'), entry('en', false)])).not.toThrow();
+  });
+
+  it('refuses an entry that is a draft in one language only', () => {
+    expect(() => checkDrafts('articles', [entry('fr', true), entry('en')])).toThrow(
+      /content\/articles\/a\/en\.mdx/,
+    );
   });
 });

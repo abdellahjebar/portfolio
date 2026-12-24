@@ -5,8 +5,10 @@ import type { MDXContent } from 'mdx/types';
 import type { StaticImageData } from 'next/image';
 import { z } from 'zod';
 import { locales, type Locale } from '@/lib/i18n';
+import { published } from '@/lib/drafts';
 import { projectPath } from '@/lib/routes';
 import {
+  checkDrafts,
   checkNames,
   entryIds,
   findWithNeighbours,
@@ -33,6 +35,8 @@ export const projectSchema = z.strictObject({
     .refine((links) => links.repository ?? links.site, 'give a repository, a site or both')
     .optional(),
   featured: z.boolean().optional(),
+  /** Left out of the published build (0032). */
+  draft: z.boolean().optional(),
 });
 
 export type ProjectFrontmatter = z.infer<typeof projectSchema>;
@@ -100,14 +104,15 @@ async function loadProject(id: string, locale: Locale): Promise<Project> {
   };
 }
 
-/** Every project in every language, checked. */
+/** Every project in every language, checked; drafts only in the build with drafts (0032). */
 async function allProjects(): Promise<Project[]> {
   const all = await Promise.all(
     projectIds().flatMap((id) => locales.map((each) => loadProject(id, each))),
   );
   checkNames('projects', all);
   checkFeatured(all);
-  return all;
+  checkDrafts('projects', all);
+  return published(all, (project) => project.frontmatter.draft === true);
 }
 
 /** The projects of a language, newest first. */

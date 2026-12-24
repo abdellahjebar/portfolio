@@ -36,7 +36,10 @@ export async function generateStaticParams() {
       })),
     ]),
   );
-  return all.flat();
+  const params = all.flat();
+  // With nothing published (0032) there is no entry, and a static export refuses a route with no page at all. One
+  // address that no name can take (names have no "_") is given instead: it answers "not found", like any other.
+  return params.length > 0 ? params : [{ lang: 'en', page: pages.writing.en, slug: '_' }];
 }
 
 async function resolve(params: PageProps<'/[lang]/[page]/[slug]'>['params']) {

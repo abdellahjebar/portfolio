@@ -69,6 +69,11 @@ jobs:
       # Browser tests on the build (decision 0019), with the browsers of the image.
       - name: Browser tests
         run: npm run test:browser
+      # The same site with its drafts (decision 0032): the pages that need content are tested there.
+      - name: Static build with drafts
+        run: npm run build:drafts
+      - name: Browser tests with drafts
+        run: npm run test:browser:drafts
       - name: Keep the browser test report
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

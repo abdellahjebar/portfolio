@@ -62,7 +62,7 @@ export const fr = {
   },
   contact: { sentence: 'Au plaisir de vous lire.' },
   // Home page (0025, 0031): the owner's introduction, a link to Contact, and what he is doing now, dated by its
-  // month (yyyy-mm). The Klein square stays a placeholder until its content is chosen.
+  // month (yyyy-mm).
   home: {
     lead: "bonjour. Je suis ingénieur logiciel backend. J'aime l'architecture et la conception de systèmes, et j'ai un faible pour le design et les interfaces.",
     text: "En dehors de la technique, j'écris des articles, je regarde des films et j'écoute beaucoup de musique.",
@@ -75,13 +75,48 @@ export const fr = {
       updated: '2026-12',
       updatedLabel: 'Mis à jour en {month}',
     },
+    // The Klein square (0033): a quote, in English on both versions, and its author.
     square: {
-      label: 'Lorem',
-      text: 'Lorem ipsum dolor sit amet. Consectetur adipiscing elit sed do.',
+      quote:
+        "It's developers' (mis)understanding, not domain experts' knowledge, that gets released in production.",
+      author: 'Alberto Brandolini',
     },
     peek: 'Aperçu',
     allProjects: 'Tous les projets',
     allWriting: 'Tous les écrits',
+  },
+  // Empty pages (0032): while nothing is published on a page, one line in the owner's words and a link to where the
+  // work lives. The Colophon line in French is the owner's to write: a placeholder until then.
+  empty: {
+    label: 'Page en construction',
+    writing: {
+      line: 'Je construis encore cette page.',
+      link: {
+        label: 'Tu peux lire mes articles sur Hashnode',
+        href: 'https://hashnode.com/@jebarAbdellah',
+      },
+    },
+    projects: {
+      line: 'Je construis encore cette page.',
+      link: {
+        label: 'Tu peux voir mon travail sur GitHub',
+        href: 'https://github.com/abdellahjebar',
+      },
+    },
+    practices: {
+      line: 'Je construis encore cette page.',
+      link: {
+        label: 'Tu peux lire mes fiches de décision ici',
+        href: 'https://github.com/abdellahjebar/portfolio/tree/main/docs/decisions',
+      },
+    },
+    colophon: {
+      line: 'Lorem ipsum dolor sit amet.',
+      link: {
+        label: 'Tu peux le suivre dans le dépôt',
+        href: 'https://github.com/abdellahjebar/portfolio',
+      },
+    },
   },
   placeholder:
     'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
