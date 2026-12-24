@@ -1,6 +1,6 @@
 # 0041. Free address: Cloudflare Pages, so that LinkedIn shows the site's card
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-24
 - Category: technical
 - Amends: [0040](0040-hosting.md) (the service, the address and what `/` answers)
