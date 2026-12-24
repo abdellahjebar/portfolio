@@ -3,6 +3,11 @@ name: Site
 # Checks the site on every pull request and on main: types, lint, format, tests, the static build, its size
 # budget, the browser tests on the build, and that no font file under the ITF licence is tracked. Can also be
 # started by hand.
+#
+# The browser tests run on several machines at the same time, and are left out when a pull request changes
+# documentation only (decision 0039). The ruleset of main requires one check, "site": the last job, which passes only
+# when the others did. Each machine builds the site itself: a build shared as an artifact would put the ITF fonts in a
+# public download.
 on:
   push:
     branches: [main]
@@ -20,19 +25,32 @@ env:
   NEXT_TELEMETRY_DISABLED: '1'
 
 jobs:
-  site:
-    name: site
+  changes:
+    name: changes
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
-    # Playwright's own image (decision 0019): its browsers and their system libraries are already installed, so no
-    # step downloads them from the Ubuntu mirror, which sometimes slowed down past the job's time limit. Its tag
-    # follows @playwright/test in package.json (checked below); the digest pins the exact image.
-    container:
-      image: mcr.microsoft.com/playwright:v1.66.0-noble@sha256:34fd38488e4367bb217f88795119f8f07eb2822ee8684d7f24d3430945319bbe
-      options: --ipc=host
-    env:
-      # Firefox refuses to start as root when HOME belongs to another user (Playwright's CI guide).
-      HOME: /root
+    timeout-minutes: 5
+    outputs:
+      docs-only: ${{ steps.compare.outputs.docs-only }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      # On main and by hand, everything runs.
+      - name: Find whether only documentation changes
+        id: compare
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          docs_only=false
+          if [ "$EVENT" = pull_request ]; then docs_only=$(bash .github/scripts/docs-only.sh); fi
+          echo "Documentation only: $docs_only"
+          echo "docs-only=$docs_only" >> "$GITHUB_OUTPUT"
+
+  checks:
+    name: checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -66,20 +84,83 @@ jobs:
         run: npm run build
       - name: Size budget
         run: npm run check:size
-      # Browser tests on the build (decision 0019), with the browsers of the image.
+
+  # The browser tests on the build (decision 0019), each build cut in three. "drafts" is the same site with its drafts
+  # (decision 0032): the pages that need content are tested there.
+  browser:
+    name: browser (${{ matrix.build }}, ${{ matrix.shard }}/3)
+    needs: changes
+    if: needs.changes.outputs.docs-only == 'false'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        build: [published, drafts]
+        shard: [1, 2, 3]
+        include:
+          - build: published
+            build-script: build
+            test-script: test:browser
+          - build: drafts
+            build-script: build:drafts
+            test-script: test:browser:drafts
+    # Playwright's own image (decision 0019): its browsers and their system libraries are already installed, so no
+    # step downloads them from the Ubuntu mirror, which sometimes slowed down past the job's time limit. Its tag
+    # follows @playwright/test in package.json (checked above); the digest pins the exact image.
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.0-noble@sha256:34fd38488e4367bb217f88795119f8f07eb2822ee8684d7f24d3430945319bbe
+      options: --ipc=host
+    env:
+      # Firefox refuses to start as root when HOME belongs to another user (Playwright's CI guide).
+      HOME: /root
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Install the exact dependencies of the lockfile
+        run: npm ci
+      # The fonts under the ITF licence are downloaded by `npm run build` (decision 0015); the cache avoids a
+      # download from Fontshare on every run, and its key changes when a checksum in scripts/fonts.json does.
+      - name: Cache the ITF fonts
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: fonts/itf
+          key: itf-fonts-${{ hashFiles('scripts/fonts.json') }}
+      - name: Static build
+        run: npm run ${{ matrix.build-script }}
       - name: Browser tests
-        run: npm run test:browser
-      # The same site with its drafts (decision 0032): the pages that need content are tested there.
-      - name: Static build with drafts
-        run: npm run build:drafts
-      - name: Browser tests with drafts
-        run: npm run test:browser:drafts
+        run: npm run ${{ matrix.test-script }} -- --shard=${{ matrix.shard }}/3
       - name: Keep the browser test report
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: playwright-report
+          name: playwright-report-${{ matrix.build }}-${{ matrix.shard }}
           path: |
             playwright-report/
             test-results/
           retention-days: 14
+
+  # The one check the ruleset of main requires. It always runs: a required check that is skipped counts as passed.
+  site:
+    name: site
+    needs: [changes, checks, browser]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Pass only when every job did
+        env:
+          CHANGES: ${{ needs.changes.result }}
+          CHECKS: ${{ needs.checks.result }}
+          BROWSER: ${{ needs.browser.result }}
+          DOCS_ONLY: ${{ needs.changes.outputs.docs-only }}
+        run: |
+          echo "changes: $CHANGES, checks: $CHECKS, browser: $BROWSER, documentation only: $DOCS_ONLY"
+          [ "$CHANGES" = success ] && [ "$CHECKS" = success ] || exit 1
+          [ "$BROWSER" = success ] && exit 0
+          [ "$BROWSER" = skipped ] && [ "$DOCS_ONLY" = true ]

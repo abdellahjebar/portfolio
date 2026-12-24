@@ -22,7 +22,7 @@ Each significant choice is recorded once: the context, the options compared, the
 | [0016](0016-code-structure.md) | Code structure: five layers under `src/`, imports checked by lint | technical | Accepted |
 | [0017](0017-navigation.md) | Navigation: a fixed one-line header, a curtain footer, FR / EN at the top | design | Accepted, amended by 0022, 0031 |
 | [0018](0018-site-defaults.md) | Site defaults: no bounce, Klein selection, a drawn scrollbar, a steady layout | design | Accepted |
-| [0019](0019-browser-tests.md) | Browser tests: Playwright Test on the built site, in three engines | technical | Accepted |
+| [0019](0019-browser-tests.md) | Browser tests: Playwright Test on the built site, in three engines | technical | Accepted, amended by 0039 |
 | [0020](0020-default-language-and-addresses.md) | Default language and addresses: English at `/`, page addresses in each language | technical | Accepted |
 | [0021](0021-page-opening-and-contact.md) | Page opening and contact page: a title and a narrow column, an address and two links | design | Accepted, amended by 0025, 0035, 0038 |
 | [0022](0022-header-and-phone-menu.md) | Header at 56 px and a Menu on phones | design | Accepted, amended by 0036 |
@@ -42,3 +42,4 @@ Each significant choice is recorded once: the context, the options compared, the
 | [0036](0036-mark-in-the-header.md) | The mark "aj" replaces the name in the header | design | Accepted |
 | [0037](0037-introduction-and-colophon-line.md) | "Software engineer" without "backend", and the Colophon's line in French | design | Accepted |
 | [0038](0038-cv-on-the-contact-page.md) | The CV on the Contact page, one PDF per language | design | Accepted |
+| [0039](0039-parallel-checks-and-auto-merge.md) | Shorter checks: browser tests in parallel, none for documentation, and auto-merge | technical | Accepted |
