@@ -26,9 +26,10 @@ export async function generateMetadata({ params }: LayoutProps<'/[lang]'>): Prom
   const { site, article } = getDictionary(lang);
   // A page's title is followed by the name: "Projets · Abdellah Jebar"; the home page has the name alone.
   // Every page announces its language's feed, so a feed reader finds it from any address (0024). The mark's icons,
-  // the manifest and the social image are the same everywhere (0035); addresses start from the site's origin.
+  // the manifest and the social image are the same everywhere (0035). Only the social image takes a full address:
+  // a base address would also turn the feed link and the icons into full addresses.
+  const image = { ...socialImage, url: `${siteOrigin}${socialImage.url}`, alt: site.socialAlt };
   return {
-    metadataBase: new URL(siteOrigin),
     title: { default: site.name, template: `%s · ${site.name}` },
     description: site.description,
     icons: siteIcons,
@@ -37,9 +38,9 @@ export async function generateMetadata({ params }: LayoutProps<'/[lang]'>): Prom
       type: 'website',
       siteName: site.name,
       locale: lang === 'fr' ? 'fr_FR' : 'en_US',
-      images: [{ ...socialImage, alt: site.socialAlt }],
+      images: [image],
     },
-    twitter: { card: 'summary_large_image', images: [{ ...socialImage, alt: site.socialAlt }] },
+    twitter: { card: 'summary_large_image', images: [image] },
     alternates: {
       types: { 'application/atom+xml': [{ url: feedPath(lang), title: article.feed }] },
     },
