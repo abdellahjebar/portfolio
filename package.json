@@ -11,6 +11,7 @@
   "scripts": {
     "dev": "next dev",
     "fonts": "node scripts/fetch-fonts.mjs",
+    "identity": "npm run fonts && node scripts/identity.mjs",
     "predev": "npm run fonts",
     "build": "next build",
     "postbuild": "node scripts/drop-reserved.mjs",

@@ -1,5 +1,5 @@
-// Empty pages (decision 0032), on the published build: while nothing is published on Writing, Projects, Practices
-// or the Colophon, each shows under its title an icon, one line and a link to where the work lives; drafts have no
+// Empty pages (decisions 0032 and 0034), on the published build: while nothing is published on Writing, Projects,
+// Practices, the Colophon or About, each shows under its title an icon, one line and a link to where the work lives; drafts have no
 // page, no entry in a list or a feed. Both languages, from 320 px, large text and zoom.
 import { expect, test } from '@playwright/test';
 import { getDictionary } from '../src/content/dictionaries';
@@ -11,7 +11,7 @@ test.skip(
   'The build with drafts has content on these pages.',
 );
 
-const empty = ['writing', 'projects', 'practices', 'colophon'] as const;
+const empty = ['writing', 'projects', 'practices', 'colophon', 'about'] as const;
 
 for (const locale of locales) {
   const texts = getDictionary(locale);

@@ -51,6 +51,12 @@ export function SiteFooter({ locale }: { locale: Locale }) {
                 <span aria-hidden="true"> ↗</span>
               </a>
             </li>
+            {/* The owner's X profile (0035), with the mark as his picture. */}
+            <li>
+              <a href={contact.x} className={styles.link} rel="me">
+                X<span aria-hidden="true"> ↗</span>
+              </a>
+            </li>
             {/* The feed of writing (0024), offered here on every page (0027). */}
             <li>
               <a href={feedPath(locale)} className={styles.link} type="application/atom+xml">

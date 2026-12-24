@@ -36,7 +36,8 @@ export async function generateMetadata({ params }: PageProps<'/[lang]/[page]'>):
   return { title: texts.pages[key].title, description: texts.pages[key].description };
 }
 
-/** Whether a page has nothing published yet (0032). The Colophon has no content of its own until it is written. */
+/** Whether a page has nothing published yet (0032). The Colophon and About (0034) have no content of their own until
+ * they are written. */
 async function isEmpty(locale: Locale, key: PageKey): Promise<boolean> {
   switch (key) {
     case 'writing':
@@ -46,6 +47,7 @@ async function isEmpty(locale: Locale, key: PageKey): Promise<boolean> {
     case 'practices':
       return getPractices(locale).domains.length === 0;
     case 'colophon':
+    case 'about':
       return true;
     default:
       return false;
@@ -55,13 +57,10 @@ async function isEmpty(locale: Locale, key: PageKey): Promise<boolean> {
 // Every page opens the same way (0021). A page with nothing published shows its title, then an icon, one line and a
 // link to where the work lives (0032). Contact has its content; Writing and Projects list their entries under the
 // opening (0027); Practices is laid out as an article, its title and margin included, and lists its domains (0028,
-// 0030); About keeps lorem ipsum until it is decided.
+// 0030).
 export default async function Page({ params }: PageProps<'/[lang]/[page]'>) {
   const { locale, key, texts } = await resolve(params);
-  if (
-    (key === 'writing' || key === 'projects' || key === 'practices' || key === 'colophon') &&
-    (await isEmpty(locale, key))
-  )
+  if (key !== 'contact' && (await isEmpty(locale, key)))
     return (
       <main id="content">
         <Alternates locale={locale} page={key} />

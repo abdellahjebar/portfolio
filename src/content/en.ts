@@ -5,6 +5,7 @@ export const en: Dictionary = {
   site: {
     name: 'Abdellah Jebar',
     description: 'Portfolio and engineering notebook.',
+    socialAlt: 'The mark “aj”, paper on a Klein blue square, and the name Abdellah Jebar.',
   },
   nav: { skip: 'Skip to content', label: 'Main navigation', menu: 'Menu' },
   footer: {
@@ -98,6 +99,13 @@ export const en: Dictionary = {
       link: {
         label: 'You can find my decision records here',
         href: 'https://github.com/abdellahjebar/portfolio/tree/main/docs/decisions',
+      },
+    },
+    about: {
+      line: "I'm still building this.",
+      link: {
+        label: 'You can find me on LinkedIn',
+        href: 'https://www.linkedin.com/in/abdellah-jebar-929a70223/',
       },
     },
     colophon: {
