@@ -7,7 +7,13 @@ set -euo pipefail
 
 export WRANGLER_SEND_METRICS=false WRANGLER_HIDE_BANNER=true CLOUDFLARE_CF_FETCH_ENABLED=false
 logs=$(mktemp -d)
-trap 'kill $(jobs -p) 2>/dev/null || true' EXIT
+
+# Each engine starts programs of its own: with job control, each gets a process group, and the whole group is stopped.
+set -m
+stop() {
+  for group in $(jobs -p); do kill -- "-$group" 2>/dev/null || true; done
+}
+trap stop EXIT
 
 # ready <log>: waits until the engine says it listens. One engine at a time: started together, they pick the same
 # internal port and one of them stops.
