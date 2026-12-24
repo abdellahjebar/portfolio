@@ -19,6 +19,7 @@ export function Contact({ locale }: { locale: Locale }) {
         github={contact.github}
         linkedin={contact.linkedin}
         x={contact.x}
+        cv={contact.cv[locale]}
       />
     </>
   );
