@@ -1,6 +1,6 @@
 # 0038. The CV on the Contact page, one PDF per language
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-24
 - Category: design
 - Amends: [0021](0021-page-opening-and-contact.md) (a link to the CV joins the contact links)
